@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 14:25:27 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:28:17 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Saturday 28 November</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-11-28</guid>
+      <pubDate>Sat, 28 Nov 2026 23:59:00 GMT</pubDate>
+      <description>The client scaffold tool got new options for specifying specifications and output locations, plus documentation and bug fixes. The website received more uploaded files, an updated PDF, and a public brochure viewer link. Repositories: openapi-client-scaffold, gnus.github.io, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Friday 27 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-27</guid>
       <pubDate>Fri, 27 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain network added regression tests for malformed block parameters and improved database retry logic. The SDK now rejects a second instance using the same data directory and reads job data fully. The processing manager added validation for block parameters on the job‑cost path. Repositories: SuperGenius, GeniusSDK, SGProcessingManager, rlp_enodes.</description>
+      <description>New tests were added for handling malformed block parameters and database retry logic was improved. The SDK now prevents multiple instances using the same data folder and reads job data more reliably. Processing manager added validation for block parameters in cost calculations. Repositories: SuperGenius, GeniusSDK, SGProcessingManager, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 26 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-26</guid>
       <pubDate>Thu, 26 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The wallet incorporated shared AI rules from the development agent. The AI system adjusted its multinode tests to use the loopback address. Repositories: GeniusWallet, GeniusCognitiveSystem, rlp_enodes.</description>
+      <description>The wallet application adopted shared AI rules. Multinode tests in the cognitive system were reconfigured to use the loopback address. Repositories: GeniusWallet, GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 25 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-25</guid>
       <pubDate>Wed, 25 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain network introduced security threat verification, cleaned up old requirement files and archived milestone data. The AI system switched all build pipelines to self‑hosted runners and merged related updates. Repositories: GeniusNetwork, GeniusCognitiveSystem.</description>
+      <description>Security threat verification was added and session records were fixed in the network component, along with cleanup of old milestone files. The cognitive system’s build process was locked to self‑hosted runners. Repositories: GeniusNetwork, GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 24 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-24</guid>
       <pubDate>Tue, 24 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain network applied several fixes and upgraded dispatch components, the AI system added a new architecture‑review skill and updated related documents, and the SDK refreshed generated model documentation. Repositories: GeniusNetwork, SuperGenius, GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
+      <description>Various fixes and upgrades were applied to network dispatch builds and test tags. An architecture‑review capability was added to the cognitive system and its docs were updated. The C++ scaffolding tool refreshed its generated models. Repositories: GeniusNetwork, SuperGenius, GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 23 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-23</guid>
       <pubDate>Mon, 23 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain network fixed build stubs and updated documentation, while the AI system added a test fix for MSVC/clang. An automated scaffold update was recorded for the SDK tools. Repositories: GeniusNetwork, SuperGenius, GeniusCognitiveSystem, openapi-client-scaffold.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Sunday 22 November</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-11-22</guid>
-      <pubDate>Sun, 22 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The wallet fixed startup messages and disabled rename until the name actually changes, and added safeguards for the quiz and rename actions. The blockchain network fixed record cleanup, upgraded a network phase, and added tests to reproduce funding reservation leaks. Repositories: GeniusWallet, SuperGenius.</description>
+      <description>Fixes were applied to iOS test tags and missing build components in the network area, and documentation was added. A test fix for MSVC/clang was merged into the cognitive system. Repositories: GeniusNetwork, SuperGenius, GeniusCognitiveSystem, openapi-client-scaffold.</description>
     </item>
   </channel>
 </rss>
