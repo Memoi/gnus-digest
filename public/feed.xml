@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:08:58 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 05:26:29 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Wednesday 2 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-02</guid>
+      <pubDate>Wed, 02 Dec 2026 23:59:00 GMT</pubDate>
+      <description>Only automated processes ran for the blockchain component. Repositories: rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Tuesday 1 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated processes ran for the blockchain network component. Repositories: rlp_enodes.</description>
+      <description>Only automated processes ran for the blockchain component. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 30 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-30</guid>
       <pubDate>Mon, 30 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The SDK added a Python code generator and refined its generator settings, and a C++ scaffolding tool restored legacy Get and Scan behavior. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>A new Python code generator was added and a test adjustment refined generator settings. Legacy Get and Scan behavior was restored. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 29 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-29</guid>
       <pubDate>Sun, 29 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The SDK now distinguishes read misses from failures and updated its storage API usage. A website received new uploaded files. Repositories: openapi-cpp-scaffolding, gnus.github.io, rlp_enodes.</description>
+      <description>Read operations were improved to differentiate misses from failures, and main code was updated for the storage API. Files were uploaded to the website. Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 28 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-28</guid>
       <pubDate>Sat, 28 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The SDK introduced repeatable specification options, refined build targets, and improved documentation. The website added more files, refreshed a PDF, and set up a public brochure viewer with a placeholder file. Repositories: openapi-client-scaffold, gnus.github.io.</description>
+      <description>New options for specifying and validating specifications were added, and TypeScript/JavaScript build targets were isolated. Additional files were uploaded, the GSM paper PDF was refreshed, and a public brochure viewer was prepared. Repositories: openapi-client-scaffold, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 27 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-27</guid>
       <pubDate>Fri, 27 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain component added tests for malformed block parameters, made database initialization retry on failure, and ensured account‑list updates are atomic. The SDK prevented a second instance in the same directory and improved JSON handling. A processing manager added validation for block parameters on the job‑cost path. Repositories: SuperGenius, GeniusSDK, SGProcessingManager.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Thursday 26 November</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-11-26</guid>
-      <pubDate>Thu, 26 Nov 2026 23:59:00 GMT</pubDate>
-      <description>The wallet incorporated shared AI rules, and the cognitive system adjusted its tests to use the loopback address. Repositories: GeniusWallet, GeniusCognitiveSystem.</description>
+      <description>Regression tests were added for malformed block parameters, GlobalDB initialization now retries after failure, and account-list rewrites are now atomic. The SDK now rejects a second instance using the same data directory and fully reads job JSON. Block parameters are now validated on the job-cost path. Repositories: SuperGenius, GeniusSDK, SGProcessingManager.</description>
     </item>
   </channel>
 </rss>
