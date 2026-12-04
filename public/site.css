@@ -2271,6 +2271,7 @@ body:where(.release-page) {
 :where(body.release-page) .release-badge { display:inline-block;flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:10px;line-height:1.35;font-weight:700;color:var(--mute);white-space:nowrap }
 :where(body.release-page) .release-badge.complete,:where(body.release-page) .release-badge.reported-complete { color:var(--good);border-color:var(--good) }
 :where(body.release-page) .release-badge.not-launched { color:var(--bad);border-color:var(--bad) }
+:where(body.release-page) .release-badge.in-progress { color:#2563EB;border-color:#2563EB;background:rgba(37,99,235,.08) }
 :where(body.release-page) .release-card-refs { display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px }
 :where(body.release-page) .release-table-wrap { overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px }
 :where(body.release-page) table { width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums }
