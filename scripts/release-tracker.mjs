@@ -69,7 +69,34 @@ async function repoSnapshot(repo) {
   }
 }
 
-export function buildReleaseTracker(repositories, checkedAt = new Date()) {
+
+async function sourceLastModified(source) {
+  try {
+    if (source.id === 'gcs') {
+      const path = `/repos/${ORG}/GeniusCognitiveSystem/commits?path=.planning/workstreams/app/ROADMAP.md&per_page=1`;
+      const commits = await github(path);
+      return commits?.[0]?.commit?.committer?.date || commits?.[0]?.commit?.author?.date || null;
+    }
+    if (source.id === 'org') {
+      const organisation = await github(`/orgs/${ORG}`);
+      return organisation.updated_at || null;
+    }
+    const response = await fetch(source.url, {
+      method: 'HEAD',
+      redirect: 'follow',
+      signal: AbortSignal.timeout(8000),
+      headers: { 'User-Agent': 'gnus-digest-release-tracker' },
+    });
+    const value = response.headers.get('last-modified');
+    const parsed = value ? new Date(value) : null;
+    return parsed && Number.isFinite(parsed.getTime()) ? parsed.toISOString() : null;
+  } catch {
+    // A missing server timestamp is reported honestly; checkedAt remains available.
+    return null;
+  }
+}
+
+export function buildReleaseTracker(repositories, checkedAt = new Date(), sourceModified = {}) {
   return {
     schemaVersion: 1,
     checkedAt: checkedAt.toISOString(),
@@ -110,11 +137,11 @@ export function buildReleaseTracker(repositories, checkedAt = new Date()) {
     ],
     repositories,
     sources: [
-      { id: 'roadmap', title: 'Official Public Roadmap', url: SOURCES.roadmap, sourceDate: 'October 2026' },
-      { id: 'status', title: 'Official Platform Status', url: SOURCES.status, sourceDate: '2026-10-08' },
-      { id: 'gcs', title: 'GCS App Workstream Roadmap (GitHub)', url: SOURCES.gcs, sourceDate: 'repository document' },
-      { id: 'org', title: 'GeniusVentures GitHub organisation', url: SOURCES.org, sourceDate: 'live repository metadata' },
-      { id: 'deepDive', title: 'GNUS.ai Technical Deep Dive', url: SOURCES.deepDive, sourceDate: 'reviewed 2026-10-09' },
+      { id: 'roadmap', title: 'Official Public Roadmap', url: SOURCES.roadmap, sourceDate: 'October 2026', lastModifiedAt: sourceModified.roadmap || null },
+      { id: 'status', title: 'Official Platform Status', url: SOURCES.status, sourceDate: '2026-10-08', lastModifiedAt: sourceModified.status || null },
+      { id: 'gcs', title: 'GCS App Workstream Roadmap (GitHub)', url: SOURCES.gcs, sourceDate: 'repository document', lastModifiedAt: sourceModified.gcs || null },
+      { id: 'org', title: 'GeniusVentures GitHub organisation', url: SOURCES.org, sourceDate: 'live repository metadata', lastModifiedAt: sourceModified.org || null },
+      { id: 'deepDive', title: 'GNUS.ai Technical Deep Dive', url: SOURCES.deepDive, sourceDate: 'reviewed 2026-10-09', lastModifiedAt: sourceModified.deepDive || null },
     ],
     methodology: [
       'Repository pushed dates and published releases are fetched from the public GitHub API on each daily build.',
@@ -127,6 +154,9 @@ export function buildReleaseTracker(repositories, checkedAt = new Date()) {
 }
 
 export async function fetchReleaseTracker(now = new Date()) {
-  const repositories = await Promise.all(REPOSITORIES.map(repoSnapshot));
-  return buildReleaseTracker(repositories, now);
+  const [repositories, sourceModifiedEntries] = await Promise.all([
+    Promise.all(REPOSITORIES.map(repoSnapshot)),
+    Promise.all(Object.entries(SOURCES).map(async ([id, url]) => [id, await sourceLastModified({ id, url })])),
+  ]);
+  return buildReleaseTracker(repositories, now, Object.fromEntries(sourceModifiedEntries));
 }

@@ -51,6 +51,7 @@
         </tbody>
       </table>
     </div>
+    <div id="holdersMobile" class="holders-mobile-cards" aria-label="Top 50 holders"></div>
   </section>
 
   <section class="panel">
@@ -114,6 +115,39 @@
       </tr>
     `).join('') || '<tr><td colspan="5">No matching address.</td></tr>';
 
+    $('holdersMobile').innerHTML = holders.map(h => {
+      const type = ['Wallet', 'Smart Contract', 'GNUS Multisig'].includes(h.holderType)
+        ? h.holderType : 'Unknown';
+      const description = h.holderDescription && h.holderDescription !== h.holderType
+        ? escapeHTML(h.holderDescription) : '';
+      const address = escapeHTML(h.address);
+      const href = escapeHTML(explorerAddress(network, h.address));
+
+      return `
+        <article class="holder-card">
+          <div class="holder-card__top">
+            <strong>#${escapeHTML(h.rank)}</strong>
+            <span>${escapeHTML(type)}</span>
+          </div>
+          <div class="holder-card__field">
+            <span class="holder-card__label">Address</span>
+            <a href="${href}" target="_blank" rel="noopener">${address}</a>
+          </div>
+          ${description ? `<div class="holder-card__description">${description}</div>` : ''}
+          <div class="holder-card__stats">
+            <div>
+              <span class="holder-card__label">GNUS</span>
+              <strong>${number(h.gnus)}</strong>
+            </div>
+            <div>
+              <span class="holder-card__label">Reference block</span>
+              <strong>${Number(h.referenceBlock).toLocaleString('en-US')}</strong>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('') || '<div class="inventory-empty">No matching address.</div>';
+
     renderInventories();
   }
 
@@ -148,36 +182,73 @@
       const balance = number(item.gnus);
       const rank = escapeHTML(item.rank);
       const block = escapeHTML(Number(item.referenceBlock).toLocaleString('en-US'));
+      const implementation = escapeHTML(item.delegatedImplementation || '—');
 
-      let detail = role;
-      if (kind === 'eip7702') {
-        detail = `Delegates to <span class="address-cell">${escapeHTML(item.delegatedImplementation || '—')}</span>`;
-      }
+      const detail = kind === 'eip7702'
+        ? `Delegates to <span class="address-cell">${implementation}</span>`
+        : role;
 
-      return `
-        <tr>
-          <td>${networkName}</td>
-          <td class="rank">#${rank}</td>
-          <td class="address-cell"><a href="${href}" target="_blank" rel="noopener">${address}</a></td>
-          <td>${detail}</td>
-          <td class="num">${balance}</td>
-          <td class="num">${block}</td>
-        </tr>
-      `;
-    }).join('');
+      const mobileDetail = kind === 'eip7702'
+        ? `Delegates to ${implementation}`
+        : role;
+
+      return {
+        row: `
+          <tr>
+            <td>${networkName}</td>
+            <td class="rank">#${rank}</td>
+            <td class="address-cell"><a href="${href}" target="_blank" rel="noopener">${address}</a></td>
+            <td>${detail}</td>
+            <td class="num">${balance}</td>
+            <td class="num">${block}</td>
+          </tr>
+        `,
+        card: `
+          <article class="inventory-card">
+            <div class="inventory-card__top">
+              <strong>${networkName}</strong>
+              <span>#${rank}</span>
+            </div>
+            <div class="inventory-card__field">
+              <span class="inventory-card__label">Address</span>
+              <a class="address-cell" href="${href}" target="_blank" rel="noopener">${address}</a>
+            </div>
+            <div class="inventory-card__field">
+              <span class="inventory-card__label">${kind === 'eip7702' ? 'Delegated implementation' : 'Identification'}</span>
+              <span class="inventory-card__detail">${mobileDetail}</span>
+            </div>
+            <div class="inventory-card__stats">
+              <div>
+                <span class="inventory-card__label">GNUS</span>
+                <strong>${balance}</strong>
+              </div>
+              <div>
+                <span class="inventory-card__label">Reference block</span>
+                <strong>${block}</strong>
+              </div>
+            </div>
+          </article>
+        `
+      };
+    });
 
     return `
-      <table class="inventory-table">
-        <thead>
-          <tr>
-            <th>Network</th><th>Rank</th><th>Address</th>
-            <th>${kind === 'eip7702' ? 'Delegated implementation' : 'Identification'}</th>
-            <th style="text-align:right">GNUS</th>
-            <th style="text-align:right">Reference block</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
+      <div class="inventory-desktop">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Network</th><th>Rank</th><th>Address</th>
+              <th>${kind === 'eip7702' ? 'Delegated implementation' : 'Identification'}</th>
+              <th style="text-align:right">GNUS</th>
+              <th style="text-align:right">Reference block</th>
+            </tr>
+          </thead>
+          <tbody>${rows.map(item => item.row).join('')}</tbody>
+        </table>
+      </div>
+      <div class="inventory-mobile-cards">
+        ${rows.map(item => item.card).join('')}
+      </div>
     `;
   }
 
@@ -232,117 +303,7 @@ document.getElementById('toTop').addEventListener('click', () => window.scrollTo
 }));
 </script>
 
-<script>
-/* HOLDERS_DYNAMIC_COLUMN_WIDTHS */
-(() => {
-  function sizeTable(table, wrapper) {
-    if (!table || !wrapper || !table.rows.length) return;
 
-    const clone = table.cloneNode(true);
-    clone.classList.add('holders-measure-clone');
-    clone.querySelectorAll('colgroup').forEach(node => node.remove());
-
-    Object.assign(clone.style, {
-      position: 'absolute',
-      visibility: 'hidden',
-      pointerEvents: 'none',
-      left: '-100000px',
-      top: '0',
-      width: 'max-content',
-      minWidth: '0',
-      maxWidth: 'none',
-      tableLayout: 'auto'
-    });
-
-    wrapper.appendChild(clone);
-
-    const cells = Array.from(clone.rows[0].cells);
-    const widths = cells.map(cell => cell.getBoundingClientRect().width);
-    clone.remove();
-
-    if (!widths.length || widths.some(width => !Number.isFinite(width) || width <= 0)) return;
-
-    const naturalWidth = widths.reduce((sum, width) => sum + width, 0);
-    const targetWidth = Math.max(naturalWidth, wrapper.clientWidth);
-    const extraPerColumn = Math.max(0, targetWidth - naturalWidth) / widths.length;
-
-    let colgroup = table.querySelector(':scope > colgroup');
-    if (!colgroup) {
-      colgroup = document.createElement('colgroup');
-      table.insertBefore(colgroup, table.firstChild);
-    }
-
-    while (colgroup.children.length < widths.length) {
-      colgroup.appendChild(document.createElement('col'));
-    }
-    while (colgroup.children.length > widths.length) {
-      colgroup.lastElementChild.remove();
-    }
-
-    widths.forEach((width, index) => {
-      colgroup.children[index].style.width =
-        `${width + extraPerColumn}px`;
-    });
-
-    table.style.width = `${targetWidth}px`;
-    table.style.minWidth = '0';
-    table.style.maxWidth = 'none';
-    table.style.tableLayout = 'fixed';
-  }
-
-  function updateAll() {
-    document.querySelectorAll('.holders-page .panel .table-wrap').forEach(wrapper => {
-      const table = wrapper.querySelector(':scope > table');
-      if (table) sizeTable(table, wrapper);
-    });
-  }
-
-  let scheduled = false;
-  function scheduleUpdate() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      updateAll();
-    });
-  }
-
-  function init() {
-    updateAll();
-
-    document.querySelectorAll('.holders-page .panel .table-wrap').forEach(wrapper => {
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(scheduleUpdate).observe(wrapper);
-      }
-    });
-
-    new MutationObserver(records => {
-      const relevant = records.some(record =>
-        [...record.addedNodes, ...record.removedNodes].some(node =>
-          node.nodeType === 1 &&
-          !node.classList.contains('holders-measure-clone') &&
-          node.tagName !== 'COLGROUP' &&
-          node.tagName !== 'COL'
-        )
-      );
-      if (relevant) scheduleUpdate();
-    }).observe(document.querySelector('.holders-page main') || document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    window.addEventListener('resize', scheduleUpdate);
-    setTimeout(scheduleUpdate, 300);
-    setTimeout(scheduleUpdate, 1000);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
-  } else {
-    init();
-  }
-})();
-</script>
 
 </body>
 </html>

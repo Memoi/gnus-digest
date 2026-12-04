@@ -57,6 +57,11 @@
 
   <h2>GCS application workstream</h2>
   <p class="section-intro">Progress copied from the linked GCS app roadmap snapshot. It covers the app workstream, not every GCS subsystem.</p>
+  <section class="gcs-progress" aria-label="Overall GCS application workstream progress">
+    <div class="gcs-progress-top"><strong id="gcsProgressLabel">—</strong><span id="gcsProgressPercent">—</span></div>
+    <div class="gcs-progress-track" role="progressbar" aria-label="GCS phases completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="gcsProgressBar"><span id="gcsProgressFill"></span></div>
+    <p class="muted" id="gcsProgressNote">Completed phases out of all listed phases; this is not a measure of every GCS subsystem.</p>
+  </section>
   <div class="release-table-wrap">
     <table>
       <thead><tr><th>Phase</th><th>Status</th><th>Plans</th><th>Completion date</th></tr></thead>
@@ -139,9 +144,20 @@
       gates.append(card);
     }
 
+    const phaseList = data.gcsAppProgress || [];
+    const completedPhases = phaseList.filter(phase => phase.status === 'complete').length;
+    const phaseTotal = phaseList.length;
+    const phasePercent = phaseTotal ? Math.round(completedPhases / phaseTotal * 100) : 0;
+    $('gcsProgressLabel').textContent = `${completedPhases} of ${phaseTotal} phases completed`;
+    $('gcsProgressPercent').textContent = `${phasePercent}%`;
+    $('gcsProgressFill').style.width = `${phasePercent}%`;
+    $('gcsProgressBar').setAttribute('aria-valuemax', String(phaseTotal));
+    $('gcsProgressBar').setAttribute('aria-valuenow', String(completedPhases));
+    $('gcsProgressNote').textContent = 'Counts completed phases only; this does not imply that every GCS subsystem or public-launch gate is complete.';
+
     const phases = $('gcsPhases');
     phases.replaceChildren();
-    for (const phase of data.gcsAppProgress || []) {
+    for (const phase of phaseList) {
       const tr = document.createElement('tr');
       tr.append(el('td', phase.phase));
       const statusCell = document.createElement('td'); statusCell.append(badge(phase.status)); tr.append(statusCell);
@@ -154,7 +170,13 @@
     repos.replaceChildren();
     for (const repo of data.repositories || []) {
       const tr = document.createElement('tr');
-      const nameCell = document.createElement('td'); nameCell.append(link(repo.url, repo.name));
+      const nameCell = document.createElement('td');
+      nameCell.append(link(repo.url, repo.name));
+      const actions = el('div', null, 'repo-actions');
+      actions.append(link(repo.url, 'Code'));
+      actions.append(link(`${repo.url}/releases`, 'Releases'));
+      actions.append(link(`${repo.url}/issues`, 'Issues / PRs'));
+      nameCell.append(actions);
       if (repo.error) nameCell.append(el('small', 'Metadata unavailable: ' + repo.error, 'release-error'));
       tr.append(nameCell, el('td', repo.role), el('td', date(repo.pushedAt)));
       const releaseCell = document.createElement('td');
@@ -170,7 +192,11 @@
     sources.replaceChildren();
     for (const source of data.sources || []) {
       const item = el('div', null, 'source-item');
-      item.append(link(source.url, source.title), el('span', source.sourceDate || ''));
+      const details = el('div', null, 'source-dates');
+      details.append(el('span', `Source date: ${source.sourceDate || 'not stated'}`));
+      details.append(el('span', `Last checked: ${dateTime(data.checkedAt)}`));
+      details.append(el('span', source.lastModifiedAt ? `Last modified: ${dateTime(source.lastModifiedAt)}` : 'Last modified: not exposed by source'));
+      item.append(link(source.url, source.title), details);
       sources.append(item);
     }
     const method = $('methodology');

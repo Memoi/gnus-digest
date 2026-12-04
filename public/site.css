@@ -2166,45 +2166,6 @@ main > .status.muted[style*="margin:8px 0 12px"] {
 }
 
 
-/* Holders: full-width tables with evenly distributed columns */
-.holders-page .panel .table-wrap {
-  display: block;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-
-.holders-page .panel .table-wrap > table {
-  width: max-content;
-  min-width: 0;
-  table-layout: auto;
-}
-
-.holders-page .panel .table-wrap th,
-.holders-page .panel .table-wrap td {
-  padding: 10px 12px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  vertical-align: top;
-}
-
-@media (max-width: 900px) {
-  .holders-page .panel .table-wrap > .inventory-table {
-    min-width: 900px;
-  }
-}
-
-/* Holders: let content determine column widths */
-.holders-page .panel .table-wrap th:nth-child(3),
-.holders-page .panel .table-wrap td:nth-child(3),
-.holders-page .panel .table-wrap th:nth-child(4),
-.holders-page .panel .table-wrap td:nth-child(4) {
-  white-space: nowrap;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
 /* Liquidity: align Pool column to the left */
 #trade th:nth-child(2),
 #trade td:nth-child(2) {
@@ -2311,4 +2272,319 @@ body:where(.release-page) {
   :where(body.release-page) .estimate-scenarios { grid-template-columns:1fr }
   :where(body.release-page) .release-card-top { flex-direction:column }
   :where(body.release-page) .source-item { flex-direction:column;gap:2px }
+}
+
+
+/* Release tracker improvements: GCS progress, repository shortcuts and source freshness */
+:where(body.release-page) .gcs-progress {
+  padding:14px 16px;margin:0 0 12px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px
+}
+:where(body.release-page) .gcs-progress-top {
+  display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px
+}
+:where(body.release-page) .gcs-progress-top strong { font-size:14px }
+:where(body.release-page) .gcs-progress-top span { color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums }
+:where(body.release-page) .gcs-progress-track {
+  height:9px;overflow:hidden;border-radius:99px;background:var(--line)
+}
+:where(body.release-page) .gcs-progress-track span {
+  display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width .25s ease
+}
+:where(body.release-page) .gcs-progress p { margin:8px 0 0 }
+:where(body.release-page) .repo-actions { display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font-size:11px }
+:where(body.release-page) .repo-actions a { white-space:nowrap }
+:where(body.release-page) .source-item { align-items:flex-start;flex-direction:column }
+:where(body.release-page) .source-dates { display:grid;gap:2px;color:var(--mute);font-size:10px;overflow-wrap:anywhere }
+:where(body.release-page) .source-dates span { white-space:normal }
+@media(max-width:700px) {
+  :where(body.release-page) .gcs-progress { padding:12px }
+  :where(body.release-page) .repo-actions { gap:5px 9px }
+}
+
+/* Mobile: convert the two data tables into stacked cards (no horizontal scrolling). */
+@media (max-width:700px) {
+  :where(body.release-page) .release-table-wrap {
+    overflow-x:hidden;
+    padding:8px;
+  }
+  :where(body.release-page) .release-table-wrap table,
+  :where(body.release-page) .release-table-wrap tbody {
+    display:block;
+    width:100%;
+  }
+  :where(body.release-page) .release-table-wrap thead {
+    position:absolute;
+    width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  :where(body.release-page) .release-table-wrap tbody tr {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 12px;
+    padding:7px 10px;
+    margin:0 0 8px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    min-width:0;
+  }
+  :where(body.release-page) .release-table-wrap tbody tr:last-child { margin-bottom:0 }
+  :where(body.release-page) .release-table-wrap td {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:7px 0;
+    border:0;
+    overflow-wrap:anywhere;
+    white-space:normal;
+  }
+  :where(body.release-page) .release-table-wrap td::before {
+    display:block;
+    margin-bottom:3px;
+    color:var(--mute);
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.045em;
+    line-height:1.3;
+    text-transform:uppercase;
+  }
+  /* GCS phase table: Phase / Status / Plans / Completion date */
+  :where(body.release-page) #gcsPhases td:nth-child(1)::before { content:"Phase" }
+  :where(body.release-page) #gcsPhases td:nth-child(2)::before { content:"Status" }
+  :where(body.release-page) #gcsPhases td:nth-child(3)::before { content:"Plans" }
+  :where(body.release-page) #gcsPhases td:nth-child(4)::before { content:"Completion date" }
+  /* GitHub repository table: five columns become labelled card fields. */
+  :where(body.release-page) #repositories td:nth-child(1)::before { content:"Repository" }
+  :where(body.release-page) #repositories td:nth-child(2)::before { content:"Role" }
+  :where(body.release-page) #repositories td:nth-child(3)::before { content:"Last pushed" }
+  :where(body.release-page) #repositories td:nth-child(4)::before { content:"Latest published release" }
+  :where(body.release-page) #repositories td:nth-child(5)::before { content:"Open issues / PRs" }
+  :where(body.release-page) #repositories td:nth-child(1),
+  :where(body.release-page) #repositories td:nth-child(4) { grid-column:1 / -1 }
+  :where(body.release-page) #repositories .repo-actions { flex-wrap:wrap }
+}
+
+
+
+
+/* =====================================================
+   HOLDERS — RESPONSIVE LAYOUT
+   Desktop: tables / Mobile: dedicated cards
+   ===================================================== */
+
+.holders-page .panel .table-wrap {
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  overflow-x:auto;
+  box-sizing:border-box;
+}
+
+.holders-page .panel .table-wrap > table {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+
+.holders-page .panel .table-wrap th,
+.holders-page .panel .table-wrap td {
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  vertical-align:top;
+}
+
+.holders-page .panel .table-wrap td.num {
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:normal;
+}
+
+.holders-page .panel .table-wrap .address-cell,
+.holders-page #holders td:nth-child(2) {
+  overflow-wrap:anywhere;
+  word-break:break-all;
+}
+
+.holders-page .inventory-desktop {
+  display:block;
+  width:100%;
+  min-width:0;
+}
+
+.holders-page .inventory-desktop > .inventory-table {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  table-layout:fixed;
+  white-space:normal;
+}
+
+.holders-page .inventory-table th,
+.holders-page .inventory-table td {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+.holders-page .holders-mobile-cards,
+.holders-page .inventory-mobile-cards {
+  display:none;
+}
+
+.holders-page .holder-card,
+.holders-page .inventory-card {
+  min-width:0;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+  box-sizing:border-box;
+}
+
+.holders-page .holder-card__top,
+.holders-page .inventory-card__top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.holders-page .holder-card__top span,
+.holders-page .inventory-card__top span {
+  color:var(--mute);
+  font-size:12px;
+  font-weight:650;
+}
+
+.holders-page .holder-card__field,
+.holders-page .inventory-card__field {
+  display:grid;
+  gap:5px;
+  min-width:0;
+  margin-top:10px;
+}
+
+.holders-page .holder-card__label,
+.holders-page .inventory-card__label {
+  color:var(--mute);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.05em;
+  line-height:1.3;
+  text-transform:uppercase;
+}
+
+.holders-page .holder-card__field a,
+.holders-page .inventory-card__field a {
+  min-width:0;
+  font-family:ui-monospace,monospace;
+  font-size:12px;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+}
+
+.holders-page .holder-card__description {
+  margin-top:7px;
+  color:var(--mute);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.holders-page .inventory-card__detail {
+  min-width:0;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.holders-page .holder-card__stats,
+.holders-page .inventory-card__stats {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px solid var(--line);
+}
+
+.holders-page .holder-card__stats > div,
+.holders-page .inventory-card__stats > div {
+  display:grid;
+  gap:5px;
+  min-width:0;
+}
+
+.holders-page .holder-card__stats strong,
+.holders-page .inventory-card__stats strong {
+  min-width:0;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+
+@media (min-width:701px) {
+  .holders-page .holders-mobile-cards,
+  .holders-page .inventory-mobile-cards {
+    display:none !important;
+  }
+
+  .holders-page .inventory-desktop {
+    display:block !important;
+  }
+}
+
+@media (max-width:700px) {
+  .holders-page .panel .table-wrap {
+    overflow:visible;
+    border:0;
+    background:transparent;
+  }
+
+  .holders-page .panel .table-wrap > table {
+    display:none !important;
+  }
+
+  .holders-page .holders-mobile-cards,
+  .holders-page .inventory-mobile-cards {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    width:100%;
+    min-width:0;
+  }
+
+  .holders-page .inventory-desktop {
+    display:none !important;
+  }
+
+  .holders-page .holder-card,
+  .holders-page .inventory-card {
+    width:100%;
+    max-width:100%;
+  }
+}
+
+
+/* Holders: prevent the contract address from overflowing on mobile */
+@media (max-width:700px) {
+  .holders-page main > .status.muted[style*="margin:8px 0 12px"] {
+    align-items:flex-start;
+    gap:6px 12px;
+  }
+
+  .holders-page #contract {
+    display:block;
+    flex:1 1 100%;
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:break-all;
+    line-height:1.5;
+  }
 }
