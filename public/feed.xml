@@ -5,49 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 05:26:29 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 06:13:57 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Thursday 3 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 23:59:00 GMT</pubDate>
+      <description>CI runner setup scripts for macOS and Ubuntu were added, installing Temurin JDK; Docker installation problems on Windows were fixed, Chocolatey installation was upgraded, and macOS setup now preserves JAVA_HOME and LANG and adds an ATL install. Repositories: GeniusNetwork, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Wednesday 2 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-02</guid>
       <pubDate>Wed, 02 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated processes ran for the blockchain component. Repositories: rlp_enodes.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Tuesday 1 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated processes ran for the blockchain component. Repositories: rlp_enodes.</description>
+      <description>Only automated processes ran on this day. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 30 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-30</guid>
       <pubDate>Mon, 30 Nov 2026 23:59:00 GMT</pubDate>
-      <description>A new Python code generator was added and a test adjustment refined generator settings. Legacy Get and Scan behavior was restored. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
+      <description>A Python generator target was added to the client scaffold and the generator configuration was simplified to pin only the Python entry. Legacy Get and Scan behavior was restored in the C++ scaffolding tool. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 29 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-29</guid>
       <pubDate>Sun, 29 Nov 2026 23:59:00 GMT</pubDate>
-      <description>Read operations were improved to differentiate misses from failures, and main code was updated for the storage API. Files were uploaded to the website. Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
+      <description>The scaffolding tool now distinguishes read misses from read failures and main.cpp was updated for the 02.1 GSM storage API. Files were uploaded to the website. Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 28 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-28</guid>
       <pubDate>Sat, 28 Nov 2026 23:59:00 GMT</pubDate>
-      <description>New options for specifying and validating specifications were added, and TypeScript/JavaScript build targets were isolated. Additional files were uploaded, the GSM paper PDF was refreshed, and a public brochure viewer was prepared. Repositories: openapi-client-scaffold, gnus.github.io.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Friday 27 November</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-11-27</guid>
-      <pubDate>Fri, 27 Nov 2026 23:59:00 GMT</pubDate>
-      <description>Regression tests were added for malformed block parameters, GlobalDB initialization now retries after failure, and account-list rewrites are now atomic. The SDK now rejects a second instance using the same data directory and fully reads job JSON. Block parameters are now validated on the job-cost path. Repositories: SuperGenius, GeniusSDK, SGProcessingManager.</description>
+      <description>New command‑line options for spec directories, validation, output, extra specs, and Dart Dio package names were added, and TS/JS build targets were scoped with Dart Dio packages completed; documentation was updated accordingly. Files were uploaded, the GSM paper PDF was refreshed, and a public GSM brochure viewer with a publication link and a placeholder file were prepared. Repositories: openapi-client-scaffold, gnus.github.io.</description>
     </item>
   </channel>
 </rss>
