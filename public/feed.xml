@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 22:12:26 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 22:48:23 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Thursday 3 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-03</guid>
       <pubDate>Thu, 03 Dec 2026 23:59:00 GMT</pubDate>
-      <description>7 commits across 1 repo in 1 domain: Blockchain &amp; network (added, fixed). 47 automated commits (rlp_enodes). Repositories: GeniusNetwork, rlp_enodes.</description>
+      <description>Scripts were added to set up automated testing on macOS and Ubuntu and to install a Java runtime. Installation problems with Docker on Windows were fixed, and the setup was upgraded to use a package manager and to keep environment variables across sessions. Repositories: GeniusNetwork, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 2 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-02</guid>
       <pubDate>Wed, 02 Dec 2026 23:59:00 GMT</pubDate>
-      <description>7 automated commits (rlp_enodes). Repositories: rlp_enodes.</description>
+      <description>No visible changes were made; only automated background tasks ran. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 30 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-30</guid>
       <pubDate>Mon, 30 Nov 2026 23:59:00 GMT</pubDate>
-      <description>4 commits across 2 repos in 1 domain: SDK &amp; developer tools (added, test work). Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
+      <description>A Python code generator was added and its configuration was simplified. An older behavior for Get and Scan operations was restored in the SDK. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 29 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-29</guid>
       <pubDate>Sun, 29 Nov 2026 23:59:00 GMT</pubDate>
-      <description>3 commits across 2 repos in 2 domains: SDK &amp; developer tools (added, fixed), Other (added). Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
+      <description>The SDK now tells the difference between a missing read and a read failure, and it was updated to work with the latest GSM storage interface. New files were uploaded to the public site. Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 28 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-28</guid>
       <pubDate>Sat, 28 Nov 2026 23:59:00 GMT</pubDate>
-      <description>12 commits across 2 repos in 2 domains: SDK &amp; developer tools (added, fixed), Other (added, docs). Repositories: openapi-client-scaffold, gnus.github.io.</description>
+      <description>The SDK added several new command‑line options for handling specifications, improved documentation, and isolated build targets for TypeScript/JavaScript. New files were uploaded, the GSM paper PDF was refreshed, and a public brochure viewer was prepared. Repositories: openapi-client-scaffold, gnus.github.io.</description>
     </item>
   </channel>
 </rss>

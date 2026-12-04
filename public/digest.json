@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:12:26.387Z",
+  "generatedAt": "2026-12-04T22:48:23.695Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
@@ -65,7 +65,8 @@
           "GeniusNetwork: Fixed: docker installation issues on windows",
           "GeniusNetwork: Upgraded: to install chocolatey",
           "GeniusNetwork: Updated: setup-macos: persist JAVA_HOME + LANG to login-shell profiles; ATL install (+1 more)"
-        ]
+        ],
+        "summary": "Automation scripts were added to provision testing runners on macOS and Ubuntu and to install Java, while Docker installation on Windows was fixed and the setup was upgraded to use a package manager and preserve environment settings."
       },
       {
         "name": "SDK & developer tools",
@@ -88,7 +89,8 @@
           "openapi-client-scaffold: Added: python generator target",
           "openapi-client-scaffold: Test work: drop the package-name generator set pin; pin only the python generator entry in the generators table",
           "openapi-cpp-scaffolding: Fixed: restore legacy Get and Scan behaviour"
-        ]
+        ],
+        "summary": "The SDK gained a Python generator, new options for specification handling, clearer distinction of read errors, and a simplified permission check, along with expanded documentation and testing utilities."
       }
     ],
     "byType": {
@@ -102,7 +104,8 @@
     "headline": "12 commits by 2 contributors across 3 repos. Most active: GeniusNetwork (7), openapi-client-scaffold (3), openapi-cpp-scaffolding (2). Plus 100 automated commits.",
     "dataThrough": "2026-12-04",
     "complete": false,
-    "newcomers": []
+    "newcomers": [],
+    "summary": "This week saw several improvements to the blockchain infrastructure and to the developer tools. New scripts were introduced to automate testing setup and to install required software, while existing installation processes were fixed and upgraded. The SDK received new code generators, clearer handling of read errors, and a range of new command‑line options and documentation updates."
   },
   "days": [
     {
@@ -131,9 +134,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 46,
+          "commits": 47,
           "human": 0,
-          "automated": 46,
+          "automated": 47,
           "branches": [
             "main"
           ],
@@ -141,8 +144,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 46,
-              "text": "Automated updates (46 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 47,
+              "text": "Automated updates (47 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -168,20 +171,21 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 46,
+          "automated": 47,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 46
+              "automated": 47
             }
           ],
           "labels": []
         }
       ],
-      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (refactored). 46 automated commits (rlp_enodes).",
+      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (refactored). 47 automated commits (rlp_enodes).",
       "commits": 1,
-      "automated": 46
+      "automated": 47,
+      "summary": "A permission check in the developer tools was simplified."
     },
     {
       "date": "2026-12-03",
@@ -272,7 +276,8 @@
       ],
       "headline": "7 commits across 1 repo in 1 domain: Blockchain & network (added, fixed). 47 automated commits (rlp_enodes).",
       "commits": 7,
-      "automated": 47
+      "automated": 47,
+      "summary": "Scripts were added to set up automated testing on macOS and Ubuntu and to install a Java runtime. Installation problems with Docker on Windows were fixed, and the setup was upgraded to use a package manager and to keep environment variables across sessions."
     },
     {
       "date": "2026-12-02",
@@ -281,9 +286,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 7,
+          "commits": 6,
           "human": 0,
-          "automated": 7,
+          "automated": 6,
           "branches": [
             "main"
           ],
@@ -291,8 +296,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 7,
-              "text": "Automated updates (7 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 6,
+              "text": "Automated updates (6 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -303,20 +308,21 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 7,
+          "automated": 6,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 7
+              "automated": 6
             }
           ],
           "labels": []
         }
       ],
-      "headline": "7 automated commits (rlp_enodes).",
+      "headline": "6 automated commits (rlp_enodes).",
       "commits": 0,
-      "automated": 7
+      "automated": 6,
+      "summary": "No visible changes were made; only automated background tasks ran."
     },
     {
       "date": "2026-12-01",
@@ -405,7 +411,8 @@
       ],
       "headline": "4 commits across 2 repos in 1 domain: SDK & developer tools (added, test work).",
       "commits": 4,
-      "automated": 0
+      "automated": 0,
+      "summary": "A Python code generator was added and its configuration was simplified. An older behavior for Get and Scan operations was restored in the SDK."
     },
     {
       "date": "2026-11-29",
@@ -492,7 +499,8 @@
       ],
       "headline": "3 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added).",
       "commits": 3,
-      "automated": 0
+      "automated": 0,
+      "summary": "The SDK now tells the difference between a missing read and a read failure, and it was updated to work with the latest GSM storage interface. New files were uploaded to the public site."
     },
     {
       "date": "2026-11-28",
@@ -609,7 +617,8 @@
       ],
       "headline": "12 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added, docs).",
       "commits": 12,
-      "automated": 0
+      "automated": 0,
+      "summary": "The SDK added several new command‑line options for handling specifications, improved documentation, and isolated build targets for TypeScript/JavaScript. New files were uploaded, the GSM paper PDF was refreshed, and a public brochure viewer was prepared."
     }
   ],
   "archiveWeek": {
@@ -911,7 +920,7 @@
     "mergedPrsTotal": 817
   },
   "readiness": {
-    "fetchedAt": "2026-12-04T22:12:34.807Z",
+    "fetchedAt": "2026-12-04T22:48:31.642Z",
     "staleDays": 60,
     "pages": [
       {
@@ -1242,7 +1251,7 @@
         "author": "braianxde",
         "draft": false,
         "updated": "2026-07-15T22:42:26Z",
-        "idleDays": 141
+        "idleDays": 142
       },
       {
         "repo": "diamonds-devcontainer",
@@ -1615,6 +1624,8 @@
       "mergedPrs": 817
     }
   ],
+  "aiModel": "openai/gpt-oss-120b",
+  "ai": "openai/gpt-oss-120b",
   "telegramPosted": "2026-12-04",
   "telegramLastHash": "bc25d4487c6c5d4cfb93bf36e564ac490fde587c",
   "telegramWarned": null
