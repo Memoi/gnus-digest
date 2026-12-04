@@ -2641,3 +2641,100 @@ body:where(.release-page) {
     line-height:1.5;
   }
 }
+
+
+/* Fine spacing adjustments: release navigation and holders columns */
+
+/* Mainnet Release: compact main navigation, like the other pages */
+:where(body.release-page) main > nav:not(.jump) {
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+/* Holders: create a clearer separation between Address and Type */
+.holders-page .holders-top-table {
+  table-layout: fixed;
+}
+
+.holders-page .holders-top-table th:nth-child(1),
+.holders-page .holders-top-table td:nth-child(1) {
+  width: 7%;
+}
+
+.holders-page .holders-top-table th:nth-child(2),
+.holders-page .holders-top-table td:nth-child(2) {
+  width: 38%;
+  padding-right: 24px;
+}
+
+.holders-page .holders-top-table th:nth-child(3),
+.holders-page .holders-top-table td:nth-child(3) {
+  width: 20%;
+  padding-left: 24px;
+}
+
+.holders-page .holders-top-table th:nth-child(4),
+.holders-page .holders-top-table td:nth-child(4) {
+  width: 17%;
+}
+
+.holders-page .holders-top-table th:nth-child(5),
+.holders-page .holders-top-table td:nth-child(5) {
+  width: 18%;
+}
+
+/* Final spacing and address wrapping corrections */
+
+/* Release main navigation: match the spacing used on other pages */
+:where(body.release-page) main > nav[aria-label="Main navigation"] {
+  column-gap: 0;
+  row-gap: 6px;
+}
+
+:where(body.release-page) main > nav[aria-label="Main navigation"] a {
+  margin-right: 14px;
+}
+
+/* Holders: keep full wallet addresses on one line on desktop */
+@media (min-width: 701px) {
+  .holders-page .inventory-table .address-cell,
+  .holders-page .inventory-table .address-cell a,
+  .holders-page .inventory-table td:nth-child(3),
+  .holders-page #holders td:nth-child(2),
+  .holders-page #holders td:nth-child(2) a {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+}
+
+/* Holders inventories: prevent address and delegated implementation overlap */
+.holders-page .inventory-desktop {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.holders-page .inventory-desktop .inventory-table {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  table-layout: auto;
+  white-space: nowrap;
+}
+
+.holders-page .inventory-desktop .inventory-table th,
+.holders-page .inventory-desktop .inventory-table td {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.holders-page .inventory-desktop .inventory-table td.address-cell {
+  min-width: 330px;
+}
+
+.holders-page .inventory-desktop .inventory-table td:nth-child(4) {
+  min-width: 220px;
+}
