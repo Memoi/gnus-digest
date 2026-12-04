@@ -695,14 +695,23 @@ box-sizing:border-box
 
 
 body:where(.archive-page) {
-margin:0;padding:20px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.5 Georgia,"Times New Roman",serif
 }
 
 
 
 
 :where(body.archive-page) main {
-max-width:760px;margin:0 auto
+    width:100%;
+    max-width:1600px;
+    margin:0 auto;
+    padding:28px 20px 60px
 }
 
 
@@ -722,8 +731,13 @@ color:var(--mute);font:13px system-ui,sans-serif;margin:0 0 18px
 
 
 
-:where(body.archive-page) nav {
-font:14px system-ui,sans-serif;margin:0 0 18px
+:where(body.archive-page) main > nav:not(.jump) {
+display:flex;
+flex-wrap:wrap;
+column-gap:0;
+row-gap:6px;
+font:14px system-ui,sans-serif;
+margin:0 0 22px
 }
 
 
@@ -926,6 +940,12 @@ scroll-margin-top: 12px;
 
 
 
+
+@media (max-width:700px) {
+  :where(body.archive-page) main {
+    padding:20px 12px 40px;
+  }
+}
 
 /* =====================================================
    LIQUIDITY-PAGE — STYLES SPECIFIQUES
@@ -2737,4 +2757,9 @@ body:where(.release-page) {
 
 .holders-page .inventory-desktop .inventory-table td:nth-child(4) {
   min-width: 220px;
+}
+
+html:has(body.archive-page) {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
 }

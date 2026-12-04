@@ -1,23 +1,15 @@
 {
-  "generatedAt": "2026-12-04T06:13:57.352Z",
+  "generatedAt": "2026-12-04T22:12:26.387Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
-    "from": "2026-11-28",
-    "to": "2026-12-04",
-    "commits": 27,
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "commits": 12,
     "automated": 100,
-    "repos": 4,
-    "contributors": 4,
+    "repos": 3,
+    "contributors": 2,
     "contributorList": [
-      {
-        "login": "braianxde",
-        "commits": 15,
-        "repos": [
-          "openapi-client-scaffold",
-          "openapi-cpp-scaffolding"
-        ]
-      },
       {
         "login": "itsafuu",
         "commits": 7,
@@ -26,17 +18,11 @@
         ]
       },
       {
-        "login": "Super-Genius",
-        "commits": 4,
+        "login": "braianxde",
+        "commits": 5,
         "repos": [
-          "gnus.github.io"
-        ]
-      },
-      {
-        "login": "henriqueaklein",
-        "commits": 1,
-        "repos": [
-          "gnus.github.io"
+          "openapi-client-scaffold",
+          "openapi-cpp-scaffolding"
         ]
       }
     ],
@@ -45,47 +31,19 @@
     "ciBuilds": 0,
     "topRepos": [
       {
-        "name": "openapi-client-scaffold",
-        "commits": 11
-      },
-      {
         "name": "GeniusNetwork",
         "commits": 7
       },
       {
-        "name": "gnus.github.io",
-        "commits": 5
+        "name": "openapi-client-scaffold",
+        "commits": 3
       },
       {
         "name": "openapi-cpp-scaffolding",
-        "commits": 4
+        "commits": 2
       }
     ],
     "domains": [
-      {
-        "name": "SDK & developer tools",
-        "commits": 15,
-        "automated": 0,
-        "repos": [
-          {
-            "name": "openapi-client-scaffold",
-            "commits": 11,
-            "automated": 0
-          },
-          {
-            "name": "openapi-cpp-scaffolding",
-            "commits": 4,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "openapi-cpp-scaffolding: Refactored: one public permission check",
-          "openapi-client-scaffold: Added: python generator target",
-          "openapi-client-scaffold: Test work: drop the package-name generator set pin; pin only the python generator entry in the generators table",
-          "openapi-cpp-scaffolding: Fixed: restore legacy Get and Scan behaviour"
-        ],
-        "summary": "New generator targets, command‑line options, and permission check refactoring were added, and legacy behavior was restored, enhancing the SDK and developer tooling."
-      },
       {
         "name": "Blockchain & network",
         "commits": 7,
@@ -107,42 +65,44 @@
           "GeniusNetwork: Fixed: docker installation issues on windows",
           "GeniusNetwork: Upgraded: to install chocolatey",
           "GeniusNetwork: Updated: setup-macos: persist JAVA_HOME + LANG to login-shell profiles; ATL install (+1 more)"
-        ],
-        "summary": "CI runner provisioning scripts for macOS and Ubuntu were introduced, Docker installation on Windows was fixed, and package installation processes were upgraded and refined."
+        ]
       },
       {
-        "name": "Other",
+        "name": "SDK & developer tools",
         "commits": 5,
         "automated": 0,
         "repos": [
           {
-            "name": "gnus.github.io",
-            "commits": 5,
+            "name": "openapi-client-scaffold",
+            "commits": 3,
+            "automated": 0
+          },
+          {
+            "name": "openapi-cpp-scaffolding",
+            "commits": 2,
             "automated": 0
           }
         ],
         "highlights": [
-          "gnus.github.io: Added: files via upload",
-          "gnus.github.io: Docs: refresh GSM paper PDF from 5f293f935697",
-          "gnus.github.io: Updated: prepare public GSM brochure viewer and publication link; create .dummy"
-        ],
-        "summary": "Files were uploaded to the website, the GSM paper PDF was refreshed, and a public GSM brochure viewer with a publication link and a placeholder file were set up."
+          "openapi-cpp-scaffolding: Refactored: one public permission check",
+          "openapi-client-scaffold: Added: python generator target",
+          "openapi-client-scaffold: Test work: drop the package-name generator set pin; pin only the python generator entry in the generators table",
+          "openapi-cpp-scaffolding: Fixed: restore legacy Get and Scan behaviour"
+        ]
       }
     ],
     "byType": {
       "refactored": 1,
-      "fixed": 7,
-      "added": 8,
+      "fixed": 2,
+      "added": 3,
       "upgraded": 1,
-      "updated": 5,
-      "tests": 3,
-      "docs": 2
+      "updated": 3,
+      "tests": 2
     },
-    "headline": "27 commits by 4 contributors across 4 repos. Most active: openapi-client-scaffold (11), GeniusNetwork (7), gnus.github.io (5). Plus 100 automated commits.",
-    "newcomers": [
-      "henriqueaklein"
-    ],
-    "summary": "The SDK and developer tools saw several enhancements, including new Python generation support, additional command‑line options, and a refactoring of permission checks. The blockchain and network area added CI runner scripts, fixed Docker issues, and improved macOS setup and package installations. Miscellaneous updates refreshed documentation and added new files to the public website."
+    "headline": "12 commits by 2 contributors across 3 repos. Most active: GeniusNetwork (7), openapi-client-scaffold (3), openapi-cpp-scaffolding (2). Plus 100 automated commits.",
+    "dataThrough": "2026-12-04",
+    "complete": false,
+    "newcomers": []
   },
   "days": [
     {
@@ -171,9 +131,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 13,
+          "commits": 46,
           "human": 0,
-          "automated": 13,
+          "automated": 46,
           "branches": [
             "main"
           ],
@@ -181,8 +141,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 13,
-              "text": "Automated updates (13 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 46,
+              "text": "Automated updates (46 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -208,21 +168,20 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 13,
+          "automated": 46,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 13
+              "automated": 46
             }
           ],
           "labels": []
         }
       ],
-      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (refactored). 13 automated commits (rlp_enodes).",
+      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (refactored). 46 automated commits (rlp_enodes).",
       "commits": 1,
-      "automated": 13,
-      "summary": "A permission check was refactored in the C++ scaffolding tool."
+      "automated": 46
     },
     {
       "date": "2026-12-03",
@@ -313,8 +272,7 @@
       ],
       "headline": "7 commits across 1 repo in 1 domain: Blockchain & network (added, fixed). 47 automated commits (rlp_enodes).",
       "commits": 7,
-      "automated": 47,
-      "summary": "CI runner setup scripts for macOS and Ubuntu were added, installing Temurin JDK; Docker installation problems on Windows were fixed, Chocolatey installation was upgraded, and macOS setup now preserves JAVA_HOME and LANG and adds an ATL install."
+      "automated": 47
     },
     {
       "date": "2026-12-02",
@@ -323,9 +281,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 40,
+          "commits": 7,
           "human": 0,
-          "automated": 40,
+          "automated": 7,
           "branches": [
             "main"
           ],
@@ -333,8 +291,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 40,
-              "text": "Automated updates (40 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 7,
+              "text": "Automated updates (7 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -345,21 +303,20 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 40,
+          "automated": 7,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 40
+              "automated": 7
             }
           ],
           "labels": []
         }
       ],
-      "headline": "40 automated commits (rlp_enodes).",
+      "headline": "7 automated commits (rlp_enodes).",
       "commits": 0,
-      "automated": 40,
-      "summary": "Only automated processes ran on this day."
+      "automated": 7
     },
     {
       "date": "2026-12-01",
@@ -448,8 +405,7 @@
       ],
       "headline": "4 commits across 2 repos in 1 domain: SDK & developer tools (added, test work).",
       "commits": 4,
-      "automated": 0,
-      "summary": "A Python generator target was added to the client scaffold and the generator configuration was simplified to pin only the Python entry. Legacy Get and Scan behavior was restored in the C++ scaffolding tool."
+      "automated": 0
     },
     {
       "date": "2026-11-29",
@@ -536,8 +492,7 @@
       ],
       "headline": "3 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added).",
       "commits": 3,
-      "automated": 0,
-      "summary": "The scaffolding tool now distinguishes read misses from read failures and main.cpp was updated for the 02.1 GSM storage API. Files were uploaded to the website."
+      "automated": 0
     },
     {
       "date": "2026-11-28",
@@ -654,10 +609,227 @@
       ],
       "headline": "12 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added, docs).",
       "commits": 12,
-      "automated": 0,
-      "summary": "New command‑line options for spec directories, validation, output, extra specs, and Dart Dio package names were added, and TS/JS build targets were scoped with Dart Dio packages completed; documentation was updated accordingly. Files were uploaded, the GSM paper PDF was refreshed, and a public GSM brochure viewer with a publication link and a placeholder file were prepared."
+      "automated": 0
     }
   ],
+  "archiveWeek": {
+    "from": "2026-11-23",
+    "to": "2026-11-29",
+    "commits": 107,
+    "automated": 1,
+    "repos": 10,
+    "contributors": 5,
+    "contributorList": [
+      {
+        "login": "itsafuu",
+        "commits": 43,
+        "repos": [
+          "GeniusNetwork",
+          "SuperGenius",
+          "thirdparty"
+        ]
+      },
+      {
+        "login": "braianxde",
+        "commits": 36,
+        "repos": [
+          "GeniusSDK",
+          "GeniusWallet",
+          "SGProcessingManager",
+          "SuperGenius",
+          "openapi-client-scaffold",
+          "openapi-cpp-scaffolding"
+        ]
+      },
+      {
+        "login": "Super-Genius",
+        "commits": 26,
+        "repos": [
+          "GeniusCognitiveSystem",
+          "GeniusNetwork",
+          "gnus.github.io"
+        ]
+      },
+      {
+        "login": "carlosgonzalez-ul",
+        "commits": 1,
+        "repos": [
+          "openapi-cpp-scaffolding"
+        ]
+      },
+      {
+        "login": "henriqueaklein",
+        "commits": 1,
+        "repos": [
+          "gnus.github.io"
+        ]
+      }
+    ],
+    "unlinkedCommits": 0,
+    "releases": 0,
+    "ciBuilds": 20,
+    "topRepos": [
+      {
+        "name": "GeniusNetwork",
+        "commits": 49
+      },
+      {
+        "name": "SuperGenius",
+        "commits": 27
+      },
+      {
+        "name": "openapi-client-scaffold",
+        "commits": 8
+      },
+      {
+        "name": "GeniusSDK",
+        "commits": 6
+      },
+      {
+        "name": "GeniusCognitiveSystem",
+        "commits": 6
+      }
+    ],
+    "domains": [
+      {
+        "name": "Blockchain & network",
+        "commits": 76,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusNetwork",
+            "commits": 49,
+            "automated": 0
+          },
+          {
+            "name": "SuperGenius",
+            "commits": 27,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "SuperGenius: Test work: NW-20: regression test for malformed block parameters on the cost path; red tests reproducing the staging certification halt (both red at this…",
+          "SuperGenius: Updated: NW-17: retry GlobalDB initialization after a failed open; NW-21: make account-list rewrite atomic and fail loudly (+14 more)",
+          "GeniusNetwork: Added: security threat verification",
+          "GeniusNetwork: Fixed: STATE session record for milestone summary + repair stale position fields (phase 19, 7/…"
+        ]
+      },
+      {
+        "name": "SDK & developer tools",
+        "commits": 18,
+        "automated": 1,
+        "repos": [
+          {
+            "name": "openapi-client-scaffold",
+            "commits": 8,
+            "automated": 1
+          },
+          {
+            "name": "GeniusSDK",
+            "commits": 6,
+            "automated": 0
+          },
+          {
+            "name": "openapi-cpp-scaffolding",
+            "commits": 3,
+            "automated": 0
+          },
+          {
+            "name": "thirdparty",
+            "commits": 1,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "openapi-cpp-scaffolding: Added: distinguish read misses from read failures",
+          "openapi-cpp-scaffolding: Fixed: adapt main.cpp to the 02.1 GSM storage API",
+          "openapi-client-scaffold: Added: repeatable --spec-dir and spec validation; --output-dir, --extra-spec and dart-dio pubName options",
+          "openapi-client-scaffold: Fixed: scope the TS/JS CMake build targets to their own generator; finish dart-dio packages inside the generator (+2 more)"
+        ]
+      },
+      {
+        "name": "Other",
+        "commits": 6,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "gnus.github.io",
+            "commits": 5,
+            "automated": 0
+          },
+          {
+            "name": "SGProcessingManager",
+            "commits": 1,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "gnus.github.io: Added: files via upload",
+          "gnus.github.io: Docs: refresh GSM paper PDF from 5f293f935697",
+          "gnus.github.io: Updated: prepare public GSM brochure viewer and publication link; create .dummy",
+          "SGProcessingManager: Updated: NW-20: validate block parameters on the job-cost path"
+        ]
+      },
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 6,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 6,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Test work: bind multinode tests to loopback, not 0.0.0.0",
+          "GeniusCognitiveSystem: Build/release: pin all build lanes to self-hosted runners, no hosted fallback",
+          "GeniusCognitiveSystem: Updated: merge origin/develop: pick up self-hosted runner pinning (#27) for final CI validation",
+          "GeniusCognitiveSystem: Added: architecture-review skill and register it for GSD agents"
+        ]
+      },
+      {
+        "name": "Wallet & apps",
+        "commits": 1,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusWallet",
+            "commits": 1,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusWallet: Updated: take the shared AI rules from GeniusDevAgent"
+        ]
+      }
+    ],
+    "byType": {
+      "updated": 28,
+      "added": 8,
+      "fixed": 18,
+      "tests": 10,
+      "build": 3,
+      "docs": 31,
+      "upgraded": 9
+    },
+    "headline": "107 commits by 5 contributors across 10 repos. Most active: GeniusNetwork (49), SuperGenius (27), openapi-client-scaffold (8). Plus 1 automated commit. 20 CI builds published.",
+    "dataThrough": "2026-11-29",
+    "complete": true,
+    "repoNames": [
+      "GeniusCognitiveSystem",
+      "GeniusNetwork",
+      "GeniusSDK",
+      "GeniusWallet",
+      "SGProcessingManager",
+      "SuperGenius",
+      "gnus.github.io",
+      "openapi-client-scaffold",
+      "openapi-cpp-scaffolding",
+      "thirdparty"
+    ],
+    "releaseItems": []
+  },
   "builder": "v27",
   "prs": {
     "prsOpened": 6,
@@ -739,7 +911,7 @@
     "mergedPrsTotal": 817
   },
   "readiness": {
-    "fetchedAt": "2026-12-04T06:14:06.901Z",
+    "fetchedAt": "2026-12-04T22:12:34.807Z",
     "staleDays": 60,
     "pages": [
       {
@@ -1020,7 +1192,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 455
+        "idleDays": 456
       },
       {
         "repo": "Banxa",
@@ -1030,7 +1202,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 440
+        "idleDays": 441
       },
       {
         "repo": "gnus-dao-website",
@@ -1060,7 +1232,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 141
+        "idleDays": 142
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1090,7 +1262,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 91
+        "idleDays": 92
       },
       {
         "repo": "SuperGenius",
@@ -1100,7 +1272,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 76
+        "idleDays": 77
       },
       {
         "repo": "GeniusNetwork",
@@ -1110,22 +1282,22 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 64
+        "idleDays": 65
       }
     ]
   },
   "ci": {
     "total": 105,
-    "success": 95,
-    "failure": 10,
-    "rate": 90,
+    "success": 96,
+    "failure": 9,
+    "rate": 91,
     "repos": [
       {
         "name": "rlp_enodes",
         "total": 100,
-        "success": 90,
-        "failure": 10,
-        "rate": 90,
+        "success": 91,
+        "failure": 9,
+        "rate": 91,
         "topFailing": "Update Bootstrap Node Lists"
       },
       {
@@ -1436,15 +1608,13 @@
     },
     {
       "date": "2026-12-04",
-      "commits": 27,
+      "commits": 12,
       "openIssues": 210,
       "openPrs": 32,
       "closedIssues": 393,
       "mergedPrs": 817
     }
   ],
-  "aiModel": "openai/gpt-oss-120b",
-  "ai": "openai/gpt-oss-120b",
   "telegramPosted": "2026-12-04",
   "telegramLastHash": "bc25d4487c6c5d4cfb93bf36e564ac490fde587c",
   "telegramWarned": null

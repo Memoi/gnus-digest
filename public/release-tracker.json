@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04T12:48:40.745Z",
+  "checkedAt": "2026-12-04T22:12:26.387Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -231,31 +231,36 @@
       "id": "roadmap",
       "title": "Official Public Roadmap",
       "url": "https://docs.gnus.ai/about-gnus.ai/public-roadmap/",
-      "sourceDate": "October 2026"
+      "sourceDate": "October 2026",
+      "lastModifiedAt": null
     },
     {
       "id": "status",
       "title": "Official Platform Status",
       "url": "https://docs.gnus.ai/about-gnus.ai/release-status/",
-      "sourceDate": "2026-10-08"
+      "sourceDate": "2026-10-08",
+      "lastModifiedAt": null
     },
     {
       "id": "gcs",
       "title": "GCS App Workstream Roadmap (GitHub)",
       "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem/blob/main/.planning/workstreams/app/ROADMAP.md",
-      "sourceDate": "repository document"
+      "sourceDate": "repository document",
+      "lastModifiedAt": "2026-09-28T18:57:15Z"
     },
     {
       "id": "org",
       "title": "GeniusVentures GitHub organisation",
       "url": "https://github.com/GeniusVentures",
-      "sourceDate": "live repository metadata"
+      "sourceDate": "live repository metadata",
+      "lastModifiedAt": "2026-06-19T22:00:33Z"
     },
     {
       "id": "deepDive",
       "title": "GNUS.ai Technical Deep Dive",
       "url": "https://docs.gnus.ai/resources/faqs/technical-deep-dive-how-gnus.ai-works/",
-      "sourceDate": "reviewed 2026-10-09"
+      "sourceDate": "reviewed 2026-10-09",
+      "lastModifiedAt": null
     }
   ],
   "methodology": [

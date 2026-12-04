@@ -38,23 +38,138 @@ export function updateLiquidityHistory(history, snap, max = 400) {
   return history.filter(h => h.date !== snap.date).concat(snap).sort((a, b) => a.date.localeCompare(b.date)).slice(-max);
 }
 
-/* ---------------- archive des journées ---------------- */
-// Une entrée par journée COMPLÈTE avec activité. La première version enregistrée est conservée (stable),
-// sauf si elle n'avait pas de résumé IA et que la nouvelle en a un.
-export function updateArchive(archive, digest, max = 800) {
-  const byDate = new Map(archive.map(e => [e.date, e]));
-  for (const d of digest.days.slice(1)) {
-    if (!d.commits && !d.automated && !(d.releases || []).length) continue;
-    const entry = {
-      date: d.date, commits: d.commits || 0, automated: d.automated || 0, ai: !!d.summary, text: d.summary || d.headline,
-      repos: (d.repos || []).map(r => r.name),
-      domains: (d.domains || []).map(g => ({ name: g.name, commits: g.commits })),
-      releases: (d.releases || []).map(r => ({ repo: r.repo, tag: r.tag, url: r.url })),
-    };
-    const old = byDate.get(d.date);
-    if (!old || (!old.ai && entry.ai)) byDate.set(d.date, entry);
+
+/* ---------------- archive hebdomadaire ---------------- */
+function archiveAddDays(key, amount) {
+  const [y, m, d] = key.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d + amount));
+  return date.toISOString().slice(0, 10);
+}
+
+function archiveMonday(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const offset = (date.getUTCDay() + 6) % 7;
+  return archiveAddDays(key, -offset);
+}
+
+const MIGRATED_WEEK_TEXT = {
+  '2026-11-09':
+    'The SDK gained important security improvements, including password hashing, rotating refresh tokens, service registration and payout address support. The blockchain network improved its build process, backup and cold-storage handling, while investor tools received calculation, formatting and accessibility updates. Wallet diagnostics and job-processing reporting were also improved.',
+  '2026-11-16':
+    'The blockchain network saw substantial development, with a new durability check, research phases, protocol fixes, upgrades and extensive testing and documentation. The SDK received improvements to scaffolding, pagination and configuration, while the wallet application gained startup and account-related fixes. Documentation and evidence for network milestones were expanded.',
+  '2026-11-23':
+    'The blockchain network received security, dispatch and database reliability improvements, together with regression tests and build fixes. The cognitive system gained architecture-review capabilities and build-environment changes. The SDK and client scaffolding tools added validation, configuration and generation improvements, while the public website received new documents and a brochure viewer.',
+  '2026-11-30':
+    'The SDK added a Python code generator and refined its generation settings, while the C++ scaffolding tool restored legacy behavior. The blockchain network had mostly automated activity on December 1 and 2, followed by CI infrastructure improvements on December 3, including updated macOS and Ubuntu setup scripts and fixes to Windows Docker installation.'
+};
+
+/* Migration idempotente des anciennes entrées quotidiennes. */
+export function migrateLegacyArchive(dailyArchive, todayKey) {
+  if (!Array.isArray(dailyArchive) || !dailyArchive.length) return [];
+
+  const groups = new Map();
+
+  for (const day of dailyArchive) {
+    if (!day?.date || !/^\d{4}-\d{2}-\d{2}$/.test(day.date)) continue;
+    const weekStart = archiveMonday(day.date);
+    if (!groups.has(weekStart)) groups.set(weekStart, []);
+    groups.get(weekStart).push(day);
   }
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-max);
+
+  return [...groups.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([weekStart, entries]) => {
+      entries.sort((a, b) => a.date.localeCompare(b.date));
+      const weekEnd = archiveAddDays(weekStart, 6);
+      const repos = [...new Set(entries.flatMap(e => e.repos || []))].sort();
+      const domainsMap = new Map();
+      const releasesMap = new Map();
+
+      for (const entry of entries) {
+        for (const domain of entry.domains || []) {
+          const old = domainsMap.get(domain.name) || {
+            name: domain.name, commits: 0, automated: 0
+          };
+          old.commits += domain.commits || 0;
+          domainsMap.set(domain.name, old);
+        }
+        for (const release of entry.releases || []) {
+          releasesMap.set(`${release.repo}|${release.tag}`, release);
+        }
+      }
+
+      return {
+        weekStart,
+        weekEnd,
+        commits: entries.reduce((sum, e) => sum + (e.commits || 0), 0),
+        automated: entries.reduce((sum, e) => sum + (e.automated || 0), 0),
+        ai: false,
+        summarySource: 'legacy-migration',
+        text: MIGRATED_WEEK_TEXT[weekStart] ||
+          `GitHub activity from ${weekStart} to ${weekEnd}.`,
+        repos,
+        domains: [...domainsMap.values()].sort(
+          (a, b) => b.commits - a.commits || a.name.localeCompare(b.name)
+        ),
+        releases: [...releasesMap.values()],
+        daysCovered: new Set(entries.map(e => e.date)).size,
+        dataThrough: entries.at(-1).date,
+        complete: weekEnd < todayKey
+      };
+    });
+}
+
+/* Ajoute uniquement une semaine complète, sans doublon. */
+export function updateArchive(archive, digest, max = 800) {
+  const byWeek = new Map(
+    (Array.isArray(archive) ? archive : [])
+      .filter(e => e?.weekStart && e.complete === true)
+      .map(e => [e.weekStart, e])
+  );
+
+  const w = digest?.archiveWeek;
+  if (!w || w.complete !== true || !w.from || !w.to) {
+    return [...byWeek.values()]
+      .sort((a, b) => a.weekStart.localeCompare(b.weekStart))
+      .slice(-max);
+  }
+
+  const entry = {
+    weekStart: w.from,
+    weekEnd: w.to,
+    commits: w.commits || 0,
+    automated: w.automated || 0,
+    ai: !!w.summary,
+    text: w.summary || w.headline || 'No activity summary available.',
+    repos: w.repoNames || [],
+    domains: (w.domains || []).map(g => ({
+      name: g.name,
+      commits: g.commits || 0,
+      automated: g.automated || 0
+    })),
+    releases: w.releaseItems || [],
+    daysCovered: 7,
+    dataThrough: w.dataThrough || w.to,
+    complete: true
+  };
+
+  const old = byWeek.get(entry.weekStart);
+
+  if (old?.summarySource === 'legacy-migration' && !entry.ai) {
+    // Préserver le résumé historique, mais actualiser les statistiques.
+    entry.text = old.text;
+    entry.summarySource = old.summarySource;
+    byWeek.set(entry.weekStart, entry);
+  } else if (old?.ai && !entry.ai) {
+    byWeek.set(entry.weekStart, old);
+  } else {
+    byWeek.set(entry.weekStart, entry);
+  }
+
+  return [...byWeek.values()]
+    .sort((a, b) => a.weekStart.localeCompare(b.weekStart))
+    .slice(-max);
 }
 
 /* ---------------- jalons GitHub (milestones) ---------------- */

@@ -4,7 +4,8 @@ import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-import { withTimeout, fetchLiquiditySnapshot, updateLiquidityHistory, updateArchive, summarizeMilestones } from './extras.mjs';
+import { writeArchivePages } from './archive-pages.mjs';
+import { withTimeout, fetchLiquiditySnapshot, updateLiquidityHistory, updateArchive, migrateLegacyArchive, summarizeMilestones } from './extras.mjs';
 import { fetchReleaseTracker } from './release-tracker.mjs';
 
 export const ORG    = process.env.ORG || 'GeniusVentures';
@@ -126,6 +127,20 @@ export function cleanSubject(msg) {
 const isNoise = m => /^(Merge (branch|pull request|remote-tracking)|Revert "Revert)/i.test(m);
 
 const dayKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(d)); // YYYY-MM-DD
+const addDayKey = (key, amount) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + amount)).toISOString().slice(0, 10);
+};
+const mondayKey = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return addDayKey(key, -((weekday + 6) % 7));
+};
+const keysBetweenDescending = (start, end) => {
+  const keys = [];
+  for (let key = end; key >= start; key = addDayKey(key, -1)) keys.push(key);
+  return keys;
+};
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 function summarizeRepoDay(commits) {
@@ -176,9 +191,10 @@ async function loadDomains() {
   return DEFAULT_DOMAINS;
 }
 
-export function buildDigest(activity, now = new Date(), days = DAYS, domains = DEFAULT_DOMAINS) {
-  const keys = [];                                   // jours, aujourd'hui en premier
-  for (let i = 0; i < days; i++) keys.push(dayKey(new Date(now.getTime() - i * 86400000)));
+function buildDigestRange(activity, now, days, domains, explicitKeys = null) {
+  const keys = explicitKeys
+    ? [...explicitKeys]
+    : Array.from({ length: days }, (_, i) => addDayKey(dayKey(now), -i));
 
   const perDay = Object.fromEntries(keys.map(k => [k, { date: k, repos: [], releases: [], ciBuilds: {} }]));
   const contributors = new Set();
@@ -295,6 +311,61 @@ export function buildDigest(activity, now = new Date(), days = DAYS, domains = D
       (ciTotal ? ` ${plural(ciTotal, 'CI build')} published.` : ''),
   };
   return { generatedAt: now.toISOString(), org: ORG, timezone: TZ, week, days: daysOut };
+}
+
+/*
+ * Trois fenêtres indépendantes :
+ * - daily : fenêtre glissante DAYS, conservée pour les jours et le RSS ;
+ * - week : semaine calendaire actuelle, du lundi à aujourd'hui ;
+ * - archiveWeek : dernière semaine calendaire terminée.
+ */
+export function buildDigest(activity, now = new Date(), days = DAYS, domains = DEFAULT_DOMAINS) {
+  const today = dayKey(now);
+  const thisMonday = mondayKey(today);
+  const thisSunday = addDayKey(thisMonday, 6);
+  const previousMonday = addDayKey(thisMonday, -7);
+  const previousSunday = addDayKey(thisMonday, -1);
+
+  const dailyKeys = Array.from(
+    { length: days },
+    (_, i) => addDayKey(today, -i)
+  );
+  const currentWeekKeys = keysBetweenDescending(thisMonday, today);
+  const previousWeekKeys = keysBetweenDescending(previousMonday, previousSunday);
+
+  const daily = buildDigestRange(activity, now, days, domains, dailyKeys);
+  const current = buildDigestRange(activity, now, currentWeekKeys.length, domains, currentWeekKeys);
+  const previous = buildDigestRange(
+    activity,
+    new Date(`${previousSunday}T12:00:00Z`),
+    7,
+    domains,
+    previousWeekKeys
+  );
+
+  const week = {
+    ...current.week,
+    from: thisMonday,
+    to: thisSunday,
+    dataThrough: today,
+    complete: false
+  };
+
+  const archiveWeek = {
+    ...previous.week,
+    from: previousMonday,
+    to: previousSunday,
+    dataThrough: previousSunday,
+    complete: true,
+    repoNames: [...new Set(previous.days.flatMap(d => d.repos.map(r => r.name)))].sort(),
+    releaseItems: previous.days.flatMap(d => d.releases)
+  };
+
+  return {
+    ...daily,
+    week,
+    archiveWeek
+  };
 }
 
 /* ---------------- IA gratuite optionnelle (GitHub Models) ---------------- */
@@ -835,7 +906,12 @@ async function main() {
   const T0 = Date.now();
   // la lecture des pools démarre tout de suite et tourne PENDANT les appels GitHub (limite : 90 s)
   const liquidityJob = withTimeout(liquiditySnapshot(now), 90000, 'liquidity').then(v => ({ v }), e => ({ e }));
-  const since = new Date(now.getTime() - (DAYS + 1) * 86400000);
+  const todayKey = dayKey(now);
+  const dailyStart = addDayKey(todayKey, -(DAYS - 1));
+  const previousWeekStart = addDayKey(mondayKey(todayKey), -7);
+  const earliestKey = dailyStart < previousWeekStart ? dailyStart : previousWeekStart;
+  // Marge de deux jours pour couvrir les frontières UTC et le fuseau local.
+  const since = new Date(`${addDayKey(earliestKey, -2)}T00:00:00.000Z`);
   const activity = await fetchActivity(since);
   const domains = await loadDomains();
   let digest = buildDigest(activity, now, DAYS, domains);
@@ -906,7 +982,29 @@ async function main() {
   }
   // archive des journées complètes (après l'IA : on y garde les résumés rédigés)
   await mkdir('public', { recursive: true });
-  await writeFile(ARCHIVE_FILE, JSON.stringify(updateArchive(await loadJson(ARCHIVE_FILE, []), digest)));
+  let archive = await loadJson(ARCHIVE_FILE, []);
+
+  if (
+    Array.isArray(archive) &&
+    archive.length &&
+    archive[0]?.date &&
+    !archive[0]?.weekStart
+  ) {
+    const legacy = await loadJson('public/archive-daily-legacy.json', null);
+
+    if (!Array.isArray(legacy)) {
+      throw new Error(
+        'Archive quotidienne détectée, mais public/archive-daily-legacy.json est absent ou invalide. Migration interrompue pour protéger les données.'
+      );
+    }
+
+    archive = migrateLegacyArchive(legacy, dayKey(now));
+    console.log(`[archive] Migration quotidienne → ${archive.length} semaines.`);
+  }
+
+  archive = updateArchive(archive, digest);
+  await writeFile(ARCHIVE_FILE, JSON.stringify(archive));
+  await writeArchivePages(archive);
   digest.telegramPosted = prev?.telegramPosted || null;
   digest.telegramLastHash = prev?.telegramLastHash || null;
   digest.telegramWarned = prev?.telegramWarned || null;
