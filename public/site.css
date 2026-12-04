@@ -2237,3 +2237,78 @@ main > .status.muted[style*="margin:8px 0 12px"] {
   overflow-wrap: normal;
   word-break: normal;
 }
+
+
+/* =====================================================
+   PUBLIC MAINNET RELEASE TRACKER
+   ===================================================== */
+:where(body.release-page) * { box-sizing:border-box }
+body:where(.release-page) {
+  margin:0;padding:20px;background:var(--bg);color:var(--ink);
+  font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+:where(body.release-page) main { max-width:1120px;margin:0 auto }
+:where(body.release-page) nav { display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;font-size:14px }
+:where(body.release-page) nav a { color:var(--accent);text-decoration:none;font-weight:650 }
+:where(body.release-page) nav a[aria-current] { color:var(--ink);border-bottom:2px solid var(--accent) }
+:where(body.release-page) h1 { font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 6px }
+:where(body.release-page) h2 { margin:30px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent) }
+:where(body.release-page) h3 { font-size:15px;line-height:1.35;margin:0;font-weight:700 }
+:where(body.release-page) .sub,.section-intro { color:var(--mute);font-size:13px;margin:0 0 16px }
+:where(body.release-page) a { color:var(--accent) }
+:where(body.release-page) .release-hero,
+:where(body.release-page) .release-estimate,
+:where(body.release-page) .release-card {
+  background:var(--panel);border:1px solid var(--line);border-radius:12px
+}
+:where(body.release-page) .release-hero { padding:20px;margin-top:20px }
+:where(body.release-page) .release-hero-top { display:flex;justify-content:space-between;gap:24px;align-items:flex-start }
+:where(body.release-page) .eyebrow { color:var(--mute);font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase }
+:where(body.release-page) .release-status { margin:6px 0 8px;font-size:25px;font-weight:750;letter-spacing:-.02em }
+:where(body.release-page) .release-lead { max-width:720px;margin:0;font-size:16px }
+:where(body.release-page) .release-date { min-width:190px;display:grid;gap:5px;text-align:right;font-size:12px;color:var(--mute) }
+:where(body.release-page) .release-date strong { color:var(--ink);font-size:14px }
+:where(body.release-page) .release-note { margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute) }
+:where(body.release-page) .release-estimate { padding:18px 20px }
+:where(body.release-page) .estimate-main { display:flex;align-items:baseline;gap:12px;flex-wrap:wrap }
+:where(body.release-page) .estimate-main strong { font-size:25px;letter-spacing:-.02em }
+:where(body.release-page) .estimate-main .eyebrow { flex-basis:100% }
+:where(body.release-page) .muted { color:var(--mute);font-size:12px }
+:where(body.release-page) .estimate-scenarios { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 }
+:where(body.release-page) .estimate-scenarios div { display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:8px }
+:where(body.release-page) .estimate-scenarios span { color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em }
+:where(body.release-page) .estimate-scenarios b { font-size:15px }
+:where(body.release-page) .release-estimate p { margin:8px 0 0;font-size:13px }
+:where(body.release-page) .release-disclaimer { color:var(--mute) }
+:where(body.release-page) .release-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px }
+:where(body.release-page) .release-card { padding:14px 16px }
+:where(body.release-page) .release-card p { color:var(--mute);font-size:13px;margin:9px 0 }
+:where(body.release-page) .release-card-top { display:flex;justify-content:space-between;align-items:flex-start;gap:10px }
+:where(body.release-page) .release-badge { display:inline-block;flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:10px;line-height:1.35;font-weight:700;color:var(--mute);white-space:nowrap }
+:where(body.release-page) .release-badge.complete,:where(body.release-page) .release-badge.reported-complete { color:var(--good);border-color:var(--good) }
+:where(body.release-page) .release-badge.not-launched { color:var(--bad);border-color:var(--bad) }
+:where(body.release-page) .release-card-refs { display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px }
+:where(body.release-page) .release-table-wrap { overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px }
+:where(body.release-page) table { width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums }
+:where(body.release-page) th,:where(body.release-page) td { padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line) }
+:where(body.release-page) th { color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap }
+:where(body.release-page) tr:last-child td { border-bottom:0 }
+:where(body.release-page) td small { display:block;color:var(--mute);font-size:11px;margin-top:3px }
+:where(body.release-page) .release-error { color:var(--bad)!important;overflow-wrap:anywhere }
+:where(body.release-page) .release-prerelease { color:var(--accent)!important }
+:where(body.release-page) .release-sources { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px }
+:where(body.release-page) .source-item { display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:12px }
+:where(body.release-page) .source-item span { color:var(--mute);white-space:nowrap }
+:where(body.release-page) .release-method { color:var(--mute);font-size:12px;padding-left:20px }
+:where(body.release-page) .release-method li { margin:5px 0 }
+:where(body.release-page) .release-footnote { margin:20px 0 10px;color:var(--mute);font-size:12px }
+:where(body.release-page) footer { margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:11px }
+@media(max-width:700px) {
+  body:where(.release-page) { padding:14px }
+  :where(body.release-page) .release-hero-top { display:block }
+  :where(body.release-page) .release-date { text-align:left;margin-top:16px }
+  :where(body.release-page) .release-grid,:where(body.release-page) .release-sources { grid-template-columns:1fr }
+  :where(body.release-page) .estimate-scenarios { grid-template-columns:1fr }
+  :where(body.release-page) .release-card-top { flex-direction:column }
+  :where(body.release-page) .source-item { flex-direction:column;gap:2px }
+}

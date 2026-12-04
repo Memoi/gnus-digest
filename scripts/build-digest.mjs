@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { withTimeout, fetchLiquiditySnapshot, updateLiquidityHistory, updateArchive, summarizeMilestones } from './extras.mjs';
+import { fetchReleaseTracker } from './release-tracker.mjs';
 
 export const ORG    = process.env.ORG || 'GeniusVentures';
 const SITE_URL = (process.env.SITE_URL || 'https://gnus-digest.vercel.app').replace(/\/$/, '');
@@ -860,6 +861,23 @@ async function main() {
   try { digest.milestones = await fetchMilestones(); }
   catch (e) { digest.milestonesError = String(e.message).slice(0, 200); console.warn('Milestones step skipped:', e.message); }
 
+  // Public Mainnet Release Tracker: separate, rule-based snapshot (never inferred from commit volume).
+  try {
+    const tracker = await fetchReleaseTracker(now);
+    const successfulRepos = tracker.repositories.filter(r => !r.error).length;
+    if (successfulRepos || !(await loadJson('public/release-tracker.json', null))) {
+      await mkdir('public', { recursive: true });
+      await writeFile('public/release-tracker.json', JSON.stringify(tracker, null, 2));
+      console.log(`Release tracker: ${successfulRepos}/${tracker.repositories.length} repositories checked`);
+    } else {
+      digest.releaseTrackerError = 'GitHub unavailable for every tracked repository; previous snapshot retained';
+      console.warn('Release tracker: GitHub unavailable for every tracked repository; keeping previous snapshot');
+    }
+  } catch (e) {
+    digest.releaseTrackerError = String(e.message).slice(0, 200);
+    console.warn('Release tracker step skipped; previous snapshot retained:', e.message);
+  }
+
   // historique de liquidité (facultatif : demande le paquet ethers)
   try {
     const lr = await liquidityJob;
@@ -920,7 +938,7 @@ async function main() {
 
   // Alerte « mode dégradé » : une étape facultative a échoué (IA, liquidité…). Au plus un message par jour.
   const problems = [['AI summaries', digest.aiError], ['Liquidity', digest.liquidityError], ['Documentation', digest.readinessError], ['Docs changes', digest.docsChangesError],
-    ['Milestones', digest.milestonesError], ['CI health', digest.ciError], ['Stale PRs', digest.stalePrsError], ['Issues and PRs', digest.prsError]]
+    ['Milestones', digest.milestonesError], ['Release tracker', digest.releaseTrackerError], ['CI health', digest.ciError], ['Stale PRs', digest.stalePrsError], ['Issues and PRs', digest.prsError]]
     .filter(([, e]) => e).map(([n, e]) => `- ${n}: ${e}`);
   if (tgToken && tgChat && problems.length && digest.telegramWarned !== dayKey(now)) {
     const runUrl = process.env.GITHUB_RUN_ID ? `\n${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : '';

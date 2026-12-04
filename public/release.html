@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evidence-based tracker for the GNUS / SuperGenius public mainnet release, GitHub activity and launch readiness.">
+<title>GNUS public mainnet release tracker</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="GNUS public mainnet release tracker">
+<meta property="og:description" content="Official launch gates, GCS progress, GitHub repository activity and an explicitly labelled independent estimate.">
+<meta property="og:url" content="https://gnus-digest.vercel.app/release.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="release-page">
+<main>
+  <nav aria-label="Main navigation">
+    <a href="./">Digest</a><a href="liquidity.html">GNUS liquidity</a><a href="holders.html">GNUS holders</a><a href="release.html" aria-current="page">Mainnet release</a><a href="archive.html">Archive</a>
+  </nav>
+  <h1>Public Mainnet Release Tracker</h1>
+  <p class="sub">Evidence-based view of the native SuperGenius public mainnet launch. EVM GNUS token contracts are tracked separately and do not mean the native mainnet is live.</p>
+
+  <section class="release-hero" aria-live="polite">
+    <div class="release-hero-top">
+      <div>
+        <div class="eyebrow">Official launch status</div>
+        <div class="release-status" id="launchStatus">Loading…</div>
+        <p id="launchStatement" class="release-lead">Loading the latest published tracker snapshot…</p>
+      </div>
+      <div class="release-date">
+        <span class="eyebrow">Last checked</span>
+        <strong id="checkedAt">—</strong>
+        <span id="officialDate" class="muted">Official status date: —</span>
+      </div>
+    </div>
+    <p id="launchNote" class="release-note"></p>
+  </section>
+
+  <h2>Estimated public release window</h2>
+  <section class="release-estimate">
+    <div class="estimate-main">
+      <div class="eyebrow">Independent estimate · not an official date</div>
+      <strong id="estimateWindow">—</strong>
+      <span id="estimateConfidence" class="muted"></span>
+    </div>
+    <div class="estimate-scenarios">
+      <div><span>Optimistic</span><b id="estimateOptimistic">—</b></div>
+      <div><span>Central case</span><b id="estimateCentral">—</b></div>
+      <div><span>Cautious</span><b id="estimateCautious">—</b></div>
+    </div>
+    <p id="estimateRationale"></p>
+    <p class="release-disclaimer" id="estimateDisclaimer"></p>
+  </section>
+
+  <h2>Public launch gates</h2>
+  <p class="section-intro">These are the gates identified in the official roadmap. A repository update is not treated as proof that a gate is complete.</p>
+  <div id="gates" class="release-grid"><div class="release-card">Loading…</div></div>
+
+  <h2>GCS application workstream</h2>
+  <p class="section-intro">Progress copied from the linked GCS app roadmap snapshot. It covers the app workstream, not every GCS subsystem.</p>
+  <div class="release-table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Status</th><th>Plans</th><th>Completion date</th></tr></thead>
+      <tbody id="gcsPhases"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>GitHub repository pulse</h2>
+  <p class="section-intro">Live public repository metadata fetched during the daily Digest build. “Last pushed” measures repository activity only; it does not measure launch readiness.</p>
+  <div class="release-table-wrap">
+    <table>
+      <thead><tr><th>Repository</th><th>Role</th><th>Last pushed</th><th>Latest published release</th><th>Open issues / PRs</th></tr></thead>
+      <tbody id="repositories"><tr><td colspan="5">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Sources and method</h2>
+  <div id="sources" class="release-sources"></div>
+  <ul id="methodology" class="release-method"></ul>
+  <p class="release-footnote">This tracker is informational. The estimate is an independent interpretation of the published evidence, not a statement by Genius Ventures. No date is inferred from commit counts or repository activity.</p>
+  <footer>Updated automatically by the GNUS Digest daily GitHub Actions workflow. If a refresh fails, the last successfully published tracker remains available.</footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const date = value => value ? new Date(value).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+  const dateTime = value => value ? new Date(value).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' }) + ' CET/CEST' : '—';
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const link = (url, text) => {
+    const a = el('a', text);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  };
+  const statusLabel = status => ({
+    'not-launched': 'Not launched',
+    'reported-complete': 'Implementation reported complete',
+    'in-progress': 'In progress',
+    'not-confirmed': 'Not confirmed',
+    'complete': 'Complete',
+    'not-started': 'Not started',
+  }[status] || status || 'Unknown');
+  const badge = status => el('span', statusLabel(status), 'release-badge ' + (status || 'unknown'));
+
+  function render(data) {
+    $('checkedAt').textContent = dateTime(data.checkedAt);
+    $('officialDate').textContent = 'Official status date: ' + (data.publicLaunch.officialStatusDate || 'not stated');
+    $('launchStatus').textContent = statusLabel(data.publicLaunch.status);
+    $('launchStatement').textContent = data.publicLaunch.statement;
+    $('launchNote').textContent = data.publicLaunch.note || '';
+
+    $('estimateWindow').textContent = data.estimate.window;
+    $('estimateConfidence').textContent = 'Confidence: ' + data.estimate.confidence.replaceAll('-', ' ');
+    $('estimateOptimistic').textContent = data.estimate.optimistic;
+    $('estimateCentral').textContent = data.estimate.centralCase;
+    $('estimateCautious').textContent = data.estimate.cautious;
+    $('estimateRationale').textContent = data.estimate.rationale;
+    $('estimateDisclaimer').textContent = data.estimate.disclaimer;
+
+    const gates = $('gates');
+    gates.replaceChildren();
+    for (const gate of data.gates || []) {
+      const card = el('article', null, 'release-card');
+      const top = el('div', null, 'release-card-top');
+      top.append(el('h3', gate.title), badge(gate.status));
+      card.append(top, el('p', gate.detail));
+      const refs = el('div', null, 'release-card-refs');
+      for (const id of gate.sourceIds || []) {
+        const source = data.sources.find(s => s.id === id);
+        if (source) refs.append(link(source.url, source.title));
+      }
+      card.append(refs);
+      gates.append(card);
+    }
+
+    const phases = $('gcsPhases');
+    phases.replaceChildren();
+    for (const phase of data.gcsAppProgress || []) {
+      const tr = document.createElement('tr');
+      tr.append(el('td', phase.phase));
+      const statusCell = document.createElement('td'); statusCell.append(badge(phase.status)); tr.append(statusCell);
+      tr.append(el('td', phase.total == null ? `${phase.completed} completed` : `${phase.completed}/${phase.total}`));
+      tr.append(el('td', date(phase.date)));
+      phases.append(tr);
+    }
+
+    const repos = $('repositories');
+    repos.replaceChildren();
+    for (const repo of data.repositories || []) {
+      const tr = document.createElement('tr');
+      const nameCell = document.createElement('td'); nameCell.append(link(repo.url, repo.name));
+      if (repo.error) nameCell.append(el('small', 'Metadata unavailable: ' + repo.error, 'release-error'));
+      tr.append(nameCell, el('td', repo.role), el('td', date(repo.pushedAt)));
+      const releaseCell = document.createElement('td');
+      if (repo.latestRelease) {
+        releaseCell.append(link(repo.latestRelease.url, repo.latestRelease.tag), el('small', date(repo.latestRelease.publishedAt)));
+        if (repo.latestRelease.prerelease) releaseCell.append(el('small', 'Pre-release', 'release-prerelease'));
+      } else releaseCell.textContent = repo.error ? 'Unavailable' : 'No published release found';
+      tr.append(releaseCell, el('td', repo.openIssues == null ? '—' : String(repo.openIssues)));
+      repos.append(tr);
+    }
+
+    const sources = $('sources');
+    sources.replaceChildren();
+    for (const source of data.sources || []) {
+      const item = el('div', null, 'source-item');
+      item.append(link(source.url, source.title), el('span', source.sourceDate || ''));
+      sources.append(item);
+    }
+    const method = $('methodology');
+    method.replaceChildren();
+    for (const item of data.methodology || []) method.append(el('li', item));
+  }
+
+  fetch('release-tracker.json', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
+    .then(render)
+    .catch(error => {
+      $('launchStatus').textContent = 'Tracker data unavailable';
+      $('launchStatement').textContent = 'The tracker snapshot could not be loaded. The page will work once the daily GitHub Actions build publishes release-tracker.json.';
+      $('checkedAt').textContent = '—';
+      console.error('Release tracker load failed:', error);
+    });
+})();
+</script>
+</body>
+</html>
