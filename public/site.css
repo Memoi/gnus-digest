@@ -211,7 +211,7 @@ display:inline-block;font:600 12px system-ui,sans-serif;padding:1px 8px;border-r
 color:#2e7d32;border-color:#2e7d32
 }
 :where(body.index-page) .badge.progress {
-color:var(--accent);border-color:var(--accent)
+color:#2563EB;border-color:#2563EB;background:rgba(37,99,235,.08)
 }
 
 
