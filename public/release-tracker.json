@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04T22:48:23.695Z",
+  "checkedAt": "2026-12-05T14:37:30.863Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -132,7 +132,7 @@
       "pushedAt": "2026-11-27T12:25:39Z",
       "updatedAt": "2026-11-20T12:27:44Z",
       "defaultBranch": "main",
-      "openIssues": 42,
+      "openIssues": 43,
       "latestRelease": {
         "tag": "Windows-develop-Release",
         "name": "Windows develop Release build",
@@ -180,14 +180,14 @@
       "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-11-26T01:46:17Z",
+      "pushedAt": "2026-12-05T01:53:29Z",
       "updatedAt": "2026-10-09T03:58:51Z",
       "defaultBranch": "main",
       "openIssues": 3,
       "latestRelease": {
         "tag": "Windows-develop-Release",
         "name": "Windows develop Release build",
-        "publishedAt": "2026-11-24T21:18:08Z",
+        "publishedAt": "2026-12-05T01:41:06Z",
         "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem/releases/tag/Windows-develop-Release",
         "prerelease": true
       },
@@ -253,7 +253,7 @@
       "title": "GeniusVentures GitHub organisation",
       "url": "https://github.com/GeniusVentures",
       "sourceDate": "live repository metadata",
-      "lastModifiedAt": "2026-06-19T22:00:33Z"
+      "lastModifiedAt": "2026-12-05T08:00:26Z"
     },
     {
       "id": "deepDive",

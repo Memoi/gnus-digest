@@ -1,20 +1,28 @@
 {
-  "generatedAt": "2026-12-04T22:48:23.695Z",
+  "generatedAt": "2026-12-05T14:37:30.863Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-11-30",
     "to": "2026-12-06",
-    "commits": 12,
+    "commits": 22,
     "automated": 100,
-    "repos": 3,
-    "contributors": 2,
+    "repos": 5,
+    "contributors": 3,
     "contributorList": [
       {
-        "login": "itsafuu",
-        "commits": 7,
+        "login": "Super-Genius",
+        "commits": 9,
         "repos": [
-          "GeniusNetwork"
+          "GeniusCognitiveSystem"
+        ]
+      },
+      {
+        "login": "itsafuu",
+        "commits": 8,
+        "repos": [
+          "GeniusNetwork",
+          "thirdparty"
         ]
       },
       {
@@ -28,8 +36,12 @@
     ],
     "unlinkedCommits": 0,
     "releases": 0,
-    "ciBuilds": 0,
+    "ciBuilds": 14,
     "topRepos": [
+      {
+        "name": "GeniusCognitiveSystem",
+        "commits": 9
+      },
       {
         "name": "GeniusNetwork",
         "commits": 7
@@ -41,9 +53,32 @@
       {
         "name": "openapi-cpp-scaffolding",
         "commits": 2
+      },
+      {
+        "name": "thirdparty",
+        "commits": 1
       }
     ],
     "domains": [
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 9,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 9,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Build/release: adopt GeniusDevAgent central skills and rules",
+          "GeniusCognitiveSystem: Updated: merge origin/develop: GDA central skills, CI runner pinning, skill override removal",
+          "GeniusCognitiveSystem: Added: code review report; hand the joined-topic registry to RoomSession",
+          "GeniusCognitiveSystem: Test work: persist verification and human UAT items"
+        ],
+        "summary": "Central skills and rules were adopted, a code review report was added, permission limits were refactored, and verification items were persisted."
+      },
       {
         "name": "Blockchain & network",
         "commits": 7,
@@ -66,11 +101,11 @@
           "GeniusNetwork: Upgraded: to install chocolatey",
           "GeniusNetwork: Updated: setup-macos: persist JAVA_HOME + LANG to login-shell profiles; ATL install (+1 more)"
         ],
-        "summary": "Automation scripts were added to provision testing runners on macOS and Ubuntu and to install Java, while Docker installation on Windows was fixed and the setup was upgraded to use a package manager and preserve environment settings."
+        "summary": "New CI runner provisioning scripts were added, Docker installation on Windows was fixed, installer tools were upgraded, and environment variables were persisted."
       },
       {
         "name": "SDK & developer tools",
-        "commits": 5,
+        "commits": 6,
         "automated": 0,
         "repos": [
           {
@@ -82,32 +117,162 @@
             "name": "openapi-cpp-scaffolding",
             "commits": 2,
             "automated": 0
+          },
+          {
+            "name": "thirdparty",
+            "commits": 1,
+            "automated": 0
           }
         ],
         "highlights": [
+          "thirdparty: Upgraded: openssl to LTS 3.5.10",
           "openapi-cpp-scaffolding: Refactored: one public permission check",
           "openapi-client-scaffold: Added: python generator target",
-          "openapi-client-scaffold: Test work: drop the package-name generator set pin; pin only the python generator entry in the generators table",
-          "openapi-cpp-scaffolding: Fixed: restore legacy Get and Scan behaviour"
+          "openapi-client-scaffold: Test work: drop the package-name generator set pin; pin only the python generator entry in the generators table"
         ],
-        "summary": "The SDK gained a Python generator, new options for specification handling, clearer distinction of read errors, and a simplified permission check, along with expanded documentation and testing utilities."
+        "summary": "OpenSSL was upgraded, a Python generator target was added, a permission check was refactored, legacy Get and Scan behavior was restored, and read miss handling was distinguished."
       }
     ],
     "byType": {
-      "refactored": 1,
-      "fixed": 2,
-      "added": 3,
-      "upgraded": 1,
-      "updated": 3,
-      "tests": 2
+      "build": 2,
+      "updated": 4,
+      "added": 5,
+      "tests": 3,
+      "refactored": 2,
+      "docs": 2,
+      "upgraded": 2,
+      "fixed": 2
     },
-    "headline": "12 commits by 2 contributors across 3 repos. Most active: GeniusNetwork (7), openapi-client-scaffold (3), openapi-cpp-scaffolding (2). Plus 100 automated commits.",
-    "dataThrough": "2026-12-04",
+    "headline": "22 commits by 3 contributors across 5 repos. Most active: GeniusCognitiveSystem (9), GeniusNetwork (7), openapi-client-scaffold (3). Plus 100 automated commits. 14 CI builds published.",
+    "dataThrough": "2026-12-05",
     "complete": false,
     "newcomers": [],
-    "summary": "This week saw several improvements to the blockchain infrastructure and to the developer tools. New scripts were introduced to automate testing setup and to install required software, while existing installation processes were fixed and upgraded. The SDK received new code generators, clearer handling of read errors, and a range of new command‑line options and documentation updates."
+    "summary": "This week saw several improvements across the platform, including new features for the cognitive system, updates to blockchain tooling, and enhancements to developer utilities. Security libraries were upgraded and new code generation support was added for Python. Minor website content was also refreshed."
   },
   "days": [
+    {
+      "date": "2026-12-05",
+      "repos": [
+        {
+          "name": "GeniusCognitiveSystem",
+          "domain": "Cognitive system (AI)",
+          "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
+          "commits": 2,
+          "human": 2,
+          "automated": 0,
+          "branches": [
+            "develop",
+            "gsd/phase-04.1-room-session-service"
+          ],
+          "items": [
+            {
+              "type": "build",
+              "label": "build/release",
+              "count": 1,
+              "text": "Build/release: adopt GeniusDevAgent central skills and rules"
+            },
+            {
+              "type": "updated",
+              "label": "updated",
+              "count": 1,
+              "text": "Updated: merge origin/develop: GDA central skills, CI runner pinning, skill override removal"
+            }
+          ]
+        },
+        {
+          "name": "thirdparty",
+          "domain": "SDK & developer tools",
+          "url": "https://github.com/GeniusVentures/thirdparty",
+          "commits": 1,
+          "human": 1,
+          "automated": 0,
+          "branches": [
+            "dev_db_storage"
+          ],
+          "items": [
+            {
+              "type": "upgraded",
+              "label": "upgraded",
+              "count": 1,
+              "text": "Upgraded: openssl to LTS 3.5.10"
+            }
+          ]
+        },
+        {
+          "name": "rlp_enodes",
+          "domain": "Blockchain & network",
+          "url": "https://github.com/GeniusVentures/rlp_enodes",
+          "commits": 32,
+          "human": 0,
+          "automated": 32,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 32,
+              "text": "Automated updates (32 commits), e.g. update Base bootstrap nodes [skip ci]"
+            }
+          ]
+        }
+      ],
+      "releases": [],
+      "ciBuilds": {
+        "GeniusCognitiveSystem": 14
+      },
+      "domains": [
+        {
+          "name": "Cognitive system (AI)",
+          "commits": 2,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "GeniusCognitiveSystem",
+              "commits": 2,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "build/release",
+            "updated"
+          ]
+        },
+        {
+          "name": "SDK & developer tools",
+          "commits": 1,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "thirdparty",
+              "commits": 1,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "upgraded"
+          ]
+        },
+        {
+          "name": "Blockchain & network",
+          "commits": 0,
+          "automated": 32,
+          "repos": [
+            {
+              "name": "rlp_enodes",
+              "commits": 0,
+              "automated": 32
+            }
+          ],
+          "labels": []
+        }
+      ],
+      "headline": "3 commits across 2 repos in 2 domains: Cognitive system (AI) (build/release, updated), SDK & developer tools (upgraded). 32 automated commits (rlp_enodes). 14 CI builds published (GeniusCognitiveSystem ×14).",
+      "commits": 3,
+      "automated": 32,
+      "summary": "Central skills and rules were adopted for the cognitive system and CI runner settings were updated; the OpenSSL library was upgraded to its latest long‑term version."
+    },
     {
       "date": "2026-12-04",
       "repos": [
@@ -185,7 +350,7 @@
       "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (refactored). 47 automated commits (rlp_enodes).",
       "commits": 1,
       "automated": 47,
-      "summary": "A permission check in the developer tools was simplified."
+      "summary": "A public permission check was refactored for clearer handling."
     },
     {
       "date": "2026-12-03",
@@ -231,9 +396,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 47,
+          "commits": 21,
           "human": 0,
-          "automated": 47,
+          "automated": 21,
           "branches": [
             "main"
           ],
@@ -241,8 +406,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 47,
-              "text": "Automated updates (47 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 21,
+              "text": "Automated updates (21 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -253,7 +418,7 @@
         {
           "name": "Blockchain & network",
           "commits": 7,
-          "automated": 47,
+          "automated": 21,
           "repos": [
             {
               "name": "GeniusNetwork",
@@ -263,7 +428,7 @@
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 47
+              "automated": 21
             }
           ],
           "labels": [
@@ -274,30 +439,64 @@
           ]
         }
       ],
-      "headline": "7 commits across 1 repo in 1 domain: Blockchain & network (added, fixed). 47 automated commits (rlp_enodes).",
+      "headline": "7 commits across 1 repo in 1 domain: Blockchain & network (added, fixed). 21 automated commits (rlp_enodes).",
       "commits": 7,
-      "automated": 47,
-      "summary": "Scripts were added to set up automated testing on macOS and Ubuntu and to install a Java runtime. Installation problems with Docker on Windows were fixed, and the setup was upgraded to use a package manager and to keep environment variables across sessions."
+      "automated": 21,
+      "summary": "Scripts were added to set up CI runners on macOS and Ubuntu, a Java runtime installer was included, Docker installation issues on Windows were fixed, and the installer was upgraded with new package management support."
     },
     {
       "date": "2026-12-02",
+      "repos": [],
+      "releases": [],
+      "ciBuilds": {},
+      "domains": [],
+      "headline": "A quiet day with no new code activity on GitHub.",
+      "commits": 0,
+      "automated": 0
+    },
+    {
+      "date": "2026-12-01",
       "repos": [
         {
-          "name": "rlp_enodes",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 6,
-          "human": 0,
-          "automated": 6,
+          "name": "GeniusCognitiveSystem",
+          "domain": "Cognitive system (AI)",
+          "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
+          "commits": 7,
+          "human": 7,
+          "automated": 0,
           "branches": [
-            "main"
+            "gsd/phase-04.1-room-session-service"
           ],
           "items": [
             {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 6,
-              "text": "Automated updates (6 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "type": "added",
+              "label": "added",
+              "count": 2,
+              "text": "Added: code review report; hand the joined-topic registry to RoomSession"
+            },
+            {
+              "type": "tests",
+              "label": "test work",
+              "count": 1,
+              "text": "Test work: persist verification and human UAT items"
+            },
+            {
+              "type": "build",
+              "label": "build/release",
+              "count": 1,
+              "text": "Build/release: merge executor worktree (worktree-agent-afc38f2caffacbc77)"
+            },
+            {
+              "type": "refactored",
+              "label": "refactored",
+              "count": 1,
+              "text": "Refactored: delegate permission gates and length caps to lib owners"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 2,
+              "text": "Docs: update tracking after wave 4; complete FFI handoff to RoomSession plan"
             }
           ]
         }
@@ -306,33 +505,29 @@
       "ciBuilds": {},
       "domains": [
         {
-          "name": "Blockchain & network",
-          "commits": 0,
-          "automated": 6,
+          "name": "Cognitive system (AI)",
+          "commits": 7,
+          "automated": 0,
           "repos": [
             {
-              "name": "rlp_enodes",
-              "commits": 0,
-              "automated": 6
+              "name": "GeniusCognitiveSystem",
+              "commits": 7,
+              "automated": 0
             }
           ],
-          "labels": []
+          "labels": [
+            "added",
+            "test work",
+            "build/release",
+            "refactored",
+            "docs"
+          ]
         }
       ],
-      "headline": "6 automated commits (rlp_enodes).",
-      "commits": 0,
-      "automated": 6,
-      "summary": "No visible changes were made; only automated background tasks ran."
-    },
-    {
-      "date": "2026-12-01",
-      "repos": [],
-      "releases": [],
-      "ciBuilds": {},
-      "domains": [],
-      "headline": "A quiet day with no new code activity on GitHub.",
-      "commits": 0,
-      "automated": 0
+      "headline": "7 commits across 1 repo in 1 domain: Cognitive system (AI) (added, test work).",
+      "commits": 7,
+      "automated": 0,
+      "summary": "A code review report was added and a topic registry was linked to sessions, while verification items were persisted and permission limits were refactored."
     },
     {
       "date": "2026-11-30",
@@ -412,7 +607,7 @@
       "headline": "4 commits across 2 repos in 1 domain: SDK & developer tools (added, test work).",
       "commits": 4,
       "automated": 0,
-      "summary": "A Python code generator was added and its configuration was simplified. An older behavior for Get and Scan operations was restored in the SDK."
+      "summary": "A Python code generator was introduced and testing settings were adjusted. Legacy behavior for certain data retrieval functions was restored."
     },
     {
       "date": "2026-11-29",
@@ -500,125 +695,7 @@
       "headline": "3 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added).",
       "commits": 3,
       "automated": 0,
-      "summary": "The SDK now tells the difference between a missing read and a read failure, and it was updated to work with the latest GSM storage interface. New files were uploaded to the public site."
-    },
-    {
-      "date": "2026-11-28",
-      "repos": [
-        {
-          "name": "openapi-client-scaffold",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-client-scaffold",
-          "commits": 8,
-          "human": 8,
-          "automated": 0,
-          "branches": [
-            "gsm/generator-output-options",
-            "gsm/python-target",
-            "main"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 2,
-              "text": "Added: repeatable --spec-dir and spec validation; --output-dir, --extra-spec and dart-dio pubName options"
-            },
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 4,
-              "text": "Fixed: scope the TS/JS CMake build targets to their own generator; finish dart-dio packages inside the generator (+2 more)"
-            },
-            {
-              "type": "tests",
-              "label": "test work",
-              "count": 1,
-              "text": "Test work: extract collect_specs and cover discovery rules"
-            },
-            {
-              "type": "docs",
-              "label": "docs",
-              "count": 1,
-              "text": "Docs: document --spec-dir, pubName breaking change and output replacement"
-            }
-          ]
-        },
-        {
-          "name": "gnus.github.io",
-          "domain": "Other",
-          "url": "https://github.com/GeniusVentures/gnus.github.io",
-          "commits": 4,
-          "human": 4,
-          "automated": 0,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 1,
-              "text": "Added: files via upload"
-            },
-            {
-              "type": "docs",
-              "label": "docs",
-              "count": 1,
-              "text": "Docs: refresh GSM paper PDF from 5f293f935697"
-            },
-            {
-              "type": "updated",
-              "label": "updated",
-              "count": 2,
-              "text": "Updated: prepare public GSM brochure viewer and publication link; create .dummy"
-            }
-          ]
-        }
-      ],
-      "releases": [],
-      "ciBuilds": {},
-      "domains": [
-        {
-          "name": "SDK & developer tools",
-          "commits": 8,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "openapi-client-scaffold",
-              "commits": 8,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "fixed",
-            "test work",
-            "docs"
-          ]
-        },
-        {
-          "name": "Other",
-          "commits": 4,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "gnus.github.io",
-              "commits": 4,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "docs",
-            "updated"
-          ]
-        }
-      ],
-      "headline": "12 commits across 2 repos in 2 domains: SDK & developer tools (added, fixed), Other (added, docs).",
-      "commits": 12,
-      "automated": 0,
-      "summary": "The SDK added several new command‑line options for handling specifications, improved documentation, and isolated build targets for TypeScript/JavaScript. New files were uploaded, the GSM paper PDF was refreshed, and a public brochure viewer was prepared."
+      "summary": "New handling was added to tell apart missing data from failures, and a compatibility fix was made for a storage API. Some files were uploaded to the website."
     }
   ],
   "archiveWeek": {
@@ -676,7 +753,7 @@
     ],
     "unlinkedCommits": 0,
     "releases": 0,
-    "ciBuilds": 20,
+    "ciBuilds": 6,
     "topRepos": [
       {
         "name": "GeniusNetwork",
@@ -691,11 +768,11 @@
         "commits": 8
       },
       {
-        "name": "GeniusSDK",
+        "name": "GeniusCognitiveSystem",
         "commits": 6
       },
       {
-        "name": "GeniusCognitiveSystem",
+        "name": "GeniusSDK",
         "commits": 6
       }
     ],
@@ -814,15 +891,15 @@
       }
     ],
     "byType": {
+      "build": 3,
       "updated": 28,
       "added": 8,
-      "fixed": 18,
-      "tests": 10,
-      "build": 3,
       "docs": 31,
+      "tests": 10,
+      "fixed": 18,
       "upgraded": 9
     },
-    "headline": "107 commits by 5 contributors across 10 repos. Most active: GeniusNetwork (49), SuperGenius (27), openapi-client-scaffold (8). Plus 1 automated commit. 20 CI builds published.",
+    "headline": "107 commits by 5 contributors across 10 repos. Most active: GeniusNetwork (49), SuperGenius (27), openapi-client-scaffold (8). Plus 1 automated commit. 6 CI builds published.",
     "dataThrough": "2026-11-29",
     "complete": true,
     "repoNames": [
@@ -842,11 +919,22 @@
   "builder": "v27",
   "prs": {
     "prsOpened": 6,
-    "prsMerged": 3,
+    "prsMerged": 2,
     "prsClosed": 0,
     "issuesOpened": 0,
     "issuesClosed": 0,
     "items": [
+      {
+        "type": "pr",
+        "event": "opened",
+        "repo": "SuperGenius",
+        "number": 407,
+        "title": "fix(transaction): guard ParseRevokeTransaction against detached and stale registrations",
+        "url": "https://github.com/GeniusVentures/SuperGenius/pull/407",
+        "author": "paranik-jpg",
+        "draft": false,
+        "date": "2026-12-05T09:50:49Z"
+      },
       {
         "type": "pr",
         "event": "opened",
@@ -901,26 +989,15 @@
         "author": "braianxde",
         "draft": false,
         "date": "2026-11-28T20:11:43Z"
-      },
-      {
-        "type": "pr",
-        "event": "merged",
-        "repo": "gnus.github.io",
-        "number": 1,
-        "title": "Publish GSM engineering management brochure",
-        "url": "https://github.com/GeniusVentures/gnus.github.io/pull/1",
-        "author": "Super-Genius",
-        "draft": false,
-        "date": "2026-11-27T23:14:04Z"
       }
     ],
-    "openPrs": 32,
+    "openPrs": 33,
     "openIssues": 210,
     "closedIssuesTotal": 393,
     "mergedPrsTotal": 817
   },
   "readiness": {
-    "fetchedAt": "2026-12-04T22:48:31.642Z",
+    "fetchedAt": "2026-12-05T14:37:39.414Z",
     "staleDays": 60,
     "pages": [
       {
@@ -995,8 +1072,8 @@
           }
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
-        "statusAgeDays": 57,
-        "editedAgeDays": 57,
+        "statusAgeDays": 58,
+        "editedAgeDays": 58,
         "stale": false,
         "targets": [
           {
@@ -1159,7 +1236,7 @@
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
         "statusAgeDays": null,
-        "editedAgeDays": 57,
+        "editedAgeDays": 58,
         "stale": false,
         "targets": [
           {
@@ -1201,7 +1278,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 456
+        "idleDays": 457
       },
       {
         "repo": "Banxa",
@@ -1221,7 +1298,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-20T02:40:15Z",
-        "idleDays": 198
+        "idleDays": 199
       },
       {
         "repo": "gnus-dao",
@@ -1231,7 +1308,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-31T05:32:24Z",
-        "idleDays": 187
+        "idleDays": 188
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1261,7 +1338,7 @@
         "author": "Super-Genius",
         "draft": false,
         "updated": "2026-08-27T23:59:34Z",
-        "idleDays": 98
+        "idleDays": 99
       },
       {
         "repo": "MNN",
@@ -1296,8 +1373,8 @@
     ]
   },
   "ci": {
-    "total": 105,
-    "success": 96,
+    "total": 104,
+    "success": 95,
     "failure": 9,
     "rate": 91,
     "repos": [
@@ -1310,9 +1387,25 @@
         "topFailing": "Update Bootstrap Node Lists"
       },
       {
+        "name": "GeniusCognitiveSystem",
+        "total": 1,
+        "success": 1,
+        "failure": 0,
+        "rate": 100,
+        "topFailing": null
+      },
+      {
         "name": "gnus.github.io",
-        "total": 5,
-        "success": 5,
+        "total": 2,
+        "success": 2,
+        "failure": 0,
+        "rate": 100,
+        "topFailing": null
+      },
+      {
+        "name": "thirdparty",
+        "total": 1,
+        "success": 1,
         "failure": 0,
         "rate": 100,
         "topFailing": null
@@ -1403,12 +1496,12 @@
     }
   ],
   "liquidity": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "networks": 4,
     "total": 4
   },
   "changes": {
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "readiness": {
       "items": [],
       "trackDeltas": []
@@ -1418,15 +1511,15 @@
         "key": "openPrs",
         "label": "Open PRs",
         "from": 29,
-        "to": 32,
-        "delta": 3
+        "to": 33,
+        "delta": 4
       },
       {
         "key": "mergedPrs",
         "label": "Merged PRs (total)",
-        "from": 814,
+        "from": 815,
         "to": 817,
-        "delta": 3
+        "delta": 2
       }
     ]
   },
@@ -1622,11 +1715,19 @@
       "openPrs": 32,
       "closedIssues": 393,
       "mergedPrs": 817
+    },
+    {
+      "date": "2026-12-05",
+      "commits": 22,
+      "openIssues": 210,
+      "openPrs": 33,
+      "closedIssues": 393,
+      "mergedPrs": 817
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
-  "telegramPosted": "2026-12-04",
-  "telegramLastHash": "bc25d4487c6c5d4cfb93bf36e564ac490fde587c",
+  "telegramPosted": "2026-12-05",
+  "telegramLastHash": "a75096dbcf27febf10d3f444749eb921e9625ceb",
   "telegramWarned": null
 }
