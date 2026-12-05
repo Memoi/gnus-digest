@@ -207,12 +207,8 @@ display:inline-block;font:600 12px system-ui,sans-serif;padding:1px 8px;border-r
 
 
 
-:where(body.index-page) .badge.done {
-color:#2e7d32;border-color:#2e7d32
-}
-:where(body.index-page) .badge.progress {
-color:#2563EB;border-color:#2563EB;background:rgba(37,99,235,.08)
-}
+:where(body.index-page) .badge.done { color:#F6F3EB;border-color:#35634A;background:#35634A }
+:where(body.index-page) .badge.progress { color:#F6F3EB;border-color:#175CD3;background:#175CD3 }
 
 
 
@@ -2269,9 +2265,10 @@ body:where(.release-page) {
 :where(body.release-page) .release-card p { color:var(--mute);font-size:13px;margin:9px 0 }
 :where(body.release-page) .release-card-top { display:flex;justify-content:space-between;align-items:flex-start;gap:10px }
 :where(body.release-page) .release-badge { display:inline-block;flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:10px;line-height:1.35;font-weight:700;color:var(--mute);white-space:nowrap }
-:where(body.release-page) .release-badge.complete,:where(body.release-page) .release-badge.reported-complete { color:var(--good);border-color:var(--good) }
-:where(body.release-page) .release-badge.not-launched { color:var(--bad);border-color:var(--bad) }
-:where(body.release-page) .release-badge.in-progress { color:#2563EB;border-color:#2563EB;background:rgba(37,99,235,.08) }
+:where(body.release-page) .release-badge.complete,:where(body.release-page) .release-badge.reported-complete { color:#F6F3EB;border-color:#35634A;background:#35634A }
+:where(body.release-page) .release-badge.not-launched { color:#F6F3EB;border-color:#934B43;background:#934B43 }
+:where(body.release-page) .release-badge.not-started { color:#F6F3EB;border-color:#766F61;background:#766F61 }
+:where(body.release-page) .release-badge.in-progress { color:#F6F3EB;border-color:#175CD3;background:#175CD3 }
 :where(body.release-page) .release-card-refs { display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px }
 :where(body.release-page) .release-table-wrap { overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px }
 :where(body.release-page) table { width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums }
