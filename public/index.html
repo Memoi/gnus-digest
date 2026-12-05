@@ -281,7 +281,6 @@ fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
   // ---- changements de la documentation (7 jours)
   const dc = document.getElementById('docchanges'), DCH = d.docsChanges;
   dc.append(el('div', 'Changes to the official GNUS documentation repository.', 'legend'));
-  dc.append(el('div', 'This section is independent of the “Readiness docs last edited” indicator in the “At a glance” section. It tracks general documentation updates, not changes to the Release Status and Public Roadmap documents specifically.'));
   if (!DCH) dc.append(el('div', d.docsChangesError ? `Could not load documentation changes (${d.docsChangesError})` : 'No data yet.'));
   else if (!DCH.pages.length) dc.append(el('div', `No documentation page changed in the last ${DCH.windowDays || 7} days.`));
   else {
@@ -295,6 +294,7 @@ fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       dc.append(row);
     }
   }
+  dc.append(el('div', 'Independent of the “Readiness docs last edited” indicator in “At a glance”. This section tracks general documentation updates, not changes to the Release Status and Public Roadmap documents specifically.', 'autoline'));
 
   // ---- jalons GitHub : section visible seulement si l'organisation en utilise
   // Jalons de même nom regroupés (« TestNet » dans trois repos = un seul bloc) ; blocs avec échéance d'abord, puis ordre alphabétique.
