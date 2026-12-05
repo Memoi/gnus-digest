@@ -252,16 +252,21 @@ fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     prBox.append(list);
     const SP = d.stalePrs;                                           // PR ouvertes sans activité depuis longtemps
     if (SP && SP.count) {
-      prBox.append(el('div', `Waiting for attention: ${SP.count} open PR${SP.count === 1 ? '' : 's'} with no activity for ${SP.days}+ days (oldest first)`, 'legend'));
-      const sl = el('div'); sl.style.marginTop = '6px';
-      for (const it of SP.items.slice(0, 8)) {
+      const stale = el('details');
+      const heading = el('summary', `Waiting for attention · ${SP.count} open PR${SP.count === 1 ? '' : 's'} · ${SP.days}+ days inactive (oldest first)`);
+      stale.append(heading);
+
+      const sl = el('div');
+      sl.style.marginTop = '8px';
+      for (const it of SP.items || []) {
         const row = el('div', null, 'pr'), a = el('a', it.title);
         if (safeUrl(it.url)) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
         const body = el('div', null, 'b'); body.append(a, el('span', `${it.repo}#${it.number} · ${it.author}${it.draft ? ' · draft' : ''}`, 'm'));
         row.append(el('span', `${it.idleDays} days idle`, 'tag'), body);
         sl.append(row);
       }
-      prBox.append(sl);
+      stale.append(sl);
+      prBox.append(stale);
     }
   }
 
