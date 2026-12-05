@@ -7,7 +7,7 @@
 <title>GNUS public mainnet release tracker</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="GNUS public mainnet release tracker">
-<meta property="og:description" content="Official launch gates, GCS progress, GitHub repository activity and an explicitly labelled independent estimate.">
+<meta property="og:description" content="Official launch gates, GCS application progress and an explicitly labelled independent release estimate.">
 <meta property="og:url" content="https://gnus-digest.vercel.app/release.html">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,7 +21,6 @@
     <a href="#section-estimate">Release estimate</a> ·
     <a href="#section-gates">Launch gates</a> ·
     <a href="#section-gcs">GCS workstream</a> ·
-    <a href="#section-repositories">GitHub repositories</a> ·
     <a href="#section-sources">Sources and method</a>
   </nav>
   <p class="sub">Evidence-based view of the native SuperGenius public mainnet launch. EVM GNUS token contracts are tracked separately and do not mean the native mainnet is live.</p>
@@ -73,15 +72,6 @@
     <table>
       <thead><tr><th>Phase</th><th>Status</th><th>Plans</th><th>Completion date</th></tr></thead>
       <tbody id="gcsPhases"><tr><td colspan="4">Loading…</td></tr></tbody>
-    </table>
-  </div>
-
-  <h2 id="section-repositories">GitHub repository pulse</h2>
-  <p class="section-intro">Live public repository metadata fetched during the daily Digest build. “Last pushed” measures repository activity only; it does not measure launch readiness.</p>
-  <div class="release-table-wrap">
-    <table>
-      <thead><tr><th>Repository</th><th>Role</th><th>Last pushed</th><th>Latest published release</th><th>Open issues / PRs</th></tr></thead>
-      <tbody id="repositories"><tr><td colspan="5">Loading…</td></tr></tbody>
     </table>
   </div>
 
@@ -183,28 +173,6 @@
       tr.append(el('td', phase.total == null ? `${phase.completed} completed` : `${phase.completed}/${phase.total}`));
       tr.append(el('td', date(phase.date)));
       phases.append(tr);
-    }
-
-    const repos = $('repositories');
-    repos.replaceChildren();
-    for (const repo of data.repositories || []) {
-      const tr = document.createElement('tr');
-      const nameCell = document.createElement('td');
-      nameCell.append(link(repo.url, repo.name));
-      const actions = el('div', null, 'repo-actions');
-      actions.append(link(repo.url, 'Code'));
-      actions.append(link(`${repo.url}/releases`, 'Releases'));
-      actions.append(link(`${repo.url}/issues`, 'Issues / PRs'));
-      nameCell.append(actions);
-      if (repo.error) nameCell.append(el('small', 'Metadata unavailable: ' + repo.error, 'release-error'));
-      tr.append(nameCell, el('td', repo.role), el('td', date(repo.pushedAt)));
-      const releaseCell = document.createElement('td');
-      if (repo.latestRelease) {
-        releaseCell.append(link(repo.latestRelease.url, repo.latestRelease.tag), el('small', date(repo.latestRelease.publishedAt)));
-        if (repo.latestRelease.prerelease) releaseCell.append(el('small', 'Pre-release', 'release-prerelease'));
-      } else releaseCell.textContent = repo.error ? 'Unavailable' : 'No published release found';
-      tr.append(releaseCell, el('td', repo.openIssues == null ? '—' : String(repo.openIssues)));
-      repos.append(tr);
     }
 
     const sources = $('sources');
