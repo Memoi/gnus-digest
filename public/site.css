@@ -2267,7 +2267,7 @@ body:where(.release-page) {
 :where(body.release-page) .release-badge { display:inline-block;flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:10px;line-height:1.35;font-weight:700;color:var(--mute);white-space:nowrap }
 :where(body.release-page) .release-badge.complete,:where(body.release-page) .release-badge.reported-complete { color:#F6F3EB;border-color:#35634A;background:#35634A }
 :where(body.release-page) .release-badge.not-launched { color:#F6F3EB;border-color:#934B43;background:#934B43 }
-:where(body.release-page) .release-badge.not-started { color:#F6F3EB;border-color:#766F61;background:#766F61 }
+:where(body.release-page) .release-badge.not-started { color:#F6F3EB;border-color:#566477;background:#566477 }
 :where(body.release-page) .release-badge.in-progress { color:#F6F3EB;border-color:#175CD3;background:#175CD3 }
 :where(body.release-page) .release-card-refs { display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px }
 :where(body.release-page) .release-table-wrap { overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px }
@@ -2761,3 +2761,9 @@ html:has(body.archive-page) {
     overflow-y: scroll;
     scrollbar-gutter: stable;
 }
+
+
+/* Distinct readiness states */
+:where(body.index-page) .badge.todo { color:#F6F3EB;border-color:#934B43;background:#934B43 }
+:where(body.index-page) .badge.other { color:#F6F3EB;border-color:#98752D;background:#98752D }
+:where(body.release-page) .release-badge.not-confirmed { color:#F6F3EB;border-color:#8A8174;background:#8A8174 }
