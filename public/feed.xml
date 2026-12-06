@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 14:37:30 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 14:37:09 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Saturday 5 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
+      <description>The cognitive system adopted new central skills and adjusted CI settings, while documentation clarified permission sources and OpenSSL was upgraded in developer tools. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Friday 4 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-04</guid>
       <pubDate>Fri, 04 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A public permission check was refactored for clearer handling. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>A permission check was refactored in the developer tools scaffolding. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 3 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-03</guid>
       <pubDate>Thu, 03 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Scripts were added to set up CI runners on macOS and Ubuntu, a Java runtime installer was included, Docker installation issues on Windows were fixed, and the installer was upgraded with new package management support. Repositories: GeniusNetwork, rlp_enodes.</description>
+      <description>The blockchain network added scripts for CI runners on macOS and Ubuntu, fixed Docker installation on Windows, upgraded the installer to include Chocolatey, and improved macOS setup to retain environment settings. Repositories: GeniusNetwork.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 1 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A code review report was added and a topic registry was linked to sessions, while verification items were persisted and permission limits were refactored. Repositories: GeniusCognitiveSystem.</description>
+      <description>The cognitive system added a code review report and integrated a topic registry into sessions, refined testing persistence, merged executor worktree changes, and refactored permission and length limits. Repositories: GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 30 November</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-11-30</guid>
       <pubDate>Mon, 30 Nov 2026 23:59:00 GMT</pubDate>
-      <description>A Python code generator was introduced and testing settings were adjusted. Legacy behavior for certain data retrieval functions was restored. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Sunday 29 November</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-11-29</guid>
-      <pubDate>Sun, 29 Nov 2026 23:59:00 GMT</pubDate>
-      <description>New handling was added to tell apart missing data from failures, and a compatibility fix was made for a storage API. Some files were uploaded to the website. Repositories: openapi-cpp-scaffolding, gnus.github.io.</description>
+      <description>Developer tools added a Python code generator and fixed legacy behavior for Get and Scan operations. Repositories: openapi-client-scaffold, openapi-cpp-scaffolding.</description>
     </item>
   </channel>
 </rss>
