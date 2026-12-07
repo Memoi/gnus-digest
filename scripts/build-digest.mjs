@@ -196,7 +196,7 @@ function buildDigestRange(activity, now, days, domains, explicitKeys = null) {
     ? [...explicitKeys]
     : Array.from({ length: days }, (_, i) => addDayKey(dayKey(now), -i));
 
-  const perDay = Object.fromEntries(keys.map(k => [k, { date: k, repos: [], releases: [], ciBuilds: {} }]));
+  const perDay = Object.fromEntries(keys.map(k => [k, { date: k, repos: [], releases: [], ciBuilds: {}, authors: [] }]));
   const contributors = new Set();
   const people = new Map();          // identifiant GitHub -> commits, repos (commits humains seulement)
   let unlinked = 0;                  // commits dont l'auteur n'est pas relié à un compte GitHub : comptés, jamais nommés
@@ -220,7 +220,7 @@ function buildDigestRange(activity, now, days, domains, explicitKeys = null) {
       if (!perDay[k]) continue;
       const slot = (byDay[k] ||= { human: [], auto: [] });
       if (isAuto(c)) slot.auto.push(c); else {
-        slot.human.push(c); contributors.add(c.author);
+        slot.human.push(c); contributors.add(c.author); perDay[k].authors.push(c.author);
         if (c.isLogin) { const e = people.get(c.author) || { login: c.author, commits: 0, repos: new Set() }; e.commits++; e.repos.add(repo.name); people.set(c.author, e); }
         else unlinked++;
       }
@@ -246,6 +246,8 @@ function buildDigestRange(activity, now, days, domains, explicitKeys = null) {
 
   const daysOut = keys.map(k => {
     const d = perDay[k];
+    d.contributors = new Set(d.authors).size;
+    delete d.authors;
     d.repos.sort((a, b) => b.human - a.human || b.automated - a.automated);
     const human = d.repos.reduce((s, r) => s + r.human, 0);
     const auto = d.repos.reduce((s, r) => s + r.automated, 0);
@@ -791,8 +793,19 @@ export function buildTelegramText(digest, now = new Date(), site = SITE_URL, pos
   const quiet = !y.commits && !y.automated && !(y.releases || []).length;
   const docsRecent = (digest.docsChanges?.pages || []).filter(p => Date.parse(p.last) >= now.getTime() - 2 * 86400000);
   if (quiet && !docsRecent.length && !postQuiet) return null;
-  const w = digest.week, lines = [`📊 GNUS digest — ${niceDay(y.date)}`, '', y.summary || y.headline, ''];
-  lines.push(`This week: ${w.commits} commits · ${w.repos} repos · ${w.contributors} contributors` + (w.domains?.[0] ? ` (mostly ${w.domains[0].name})` : ''));
+  const totalRepos = (y.repos || []).length;
+  if (!Number.isInteger(y.contributors) || y.contributors < 0) {
+    throw new Error(`Missing or invalid daily contributor count for ${y.date}; refusing to build an inaccurate Telegram digest`);
+  }
+  const totalContributors = y.contributors;
+  const activeDomain = [...(y.domains || [])].sort(
+    (a, b) => (b.commits + b.automated) - (a.commits + a.automated)
+  )[0];
+  const lines = [`📊 GNUS digest — ${niceDay(y.date)}`, '', y.summary || y.headline, ''];
+  lines.push(
+    `Yesterday: ${plural(y.commits, 'commit')} · ${plural(y.automated, 'automated commit')} · ${plural(totalRepos, 'repo')} · ${plural(totalContributors, 'contributor')}` +
+    (activeDomain ? ` (mostly ${activeDomain.name})` : '')
+  );
   const mainnet = [];
   for (const pg of digest.readiness?.pages || []) for (const t of pg.tracks || []) if (t.kind === 'table')
     for (const it of t.items) if (/mainnet/i.test(it.label)) mainnet.push(`${it.label}: ${it.statusText}`);

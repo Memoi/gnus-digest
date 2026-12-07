@@ -87,10 +87,14 @@ async function main() {
   console.log(prev ? `${alerts.length} alert(s)` : 'First run: state recorded, nothing sent');
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   let failed = 0;
+  if (alerts.length && (!token || !chat)) {
+    console.error(`${alerts.length} alert(s) detected but Telegram is not configured: state kept as is`);
+    process.exit(1);
+  }
   for (const a of alerts) {
     const text = formatAlert(a);
-    if (!token || !chat) { console.log('[Telegram not configured]\n' + text); continue; }
-    try { await postTelegram(token, chat, text); console.log('Sent:', a.type); } catch (e) { failed++; console.warn('Telegram failed:', e.message); }
+    try { await postTelegram(token, chat, text); console.log('Sent:', a.type); }
+    catch (e) { failed++; console.warn('Telegram failed:', e.message); }
   }
   if (failed) { console.error(`${failed} alert(s) not delivered: state kept as is, they will be retried`); process.exit(1); }
   await mkdir('public', { recursive: true });
