@@ -86,8 +86,7 @@ const fmtDate = s => s ? new Date(s).toLocaleDateString('en-GB', { day: 'numeric
 
 fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
   document.getElementById('meta').textContent =
-    `${d.org} · updated ${new Date(d.generatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` +
-    (d.aiError ? ' · AI unavailable: ' + d.aiError : '');
+    d.aiError ? 'AI unavailable: ' + d.aiError : '';
 
   // ---- changements depuis la semaine dernière
   const chBox = document.getElementById('changes'), C = d.changes;
@@ -385,7 +384,7 @@ fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     : 'Summaries are generated automatically from commit messages (no AI model on this run).'));
   fp(document.createTextNode('Liquidity figures are estimates from on-chain pool data; gas, other pools and market moves are not included. Public information, not financial advice.'));
   { const rss = el('a', 'RSS feed'); rss.href = 'feed.xml';
-    fp(document.createTextNode(`Updated ${new Date(d.generatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · script ${d.builder || 'v1'} · `), rss); }
+    fp(document.createTextNode(`Updated ${new Date(d.generatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · `), rss); }
 
   const domBox = document.getElementById('domains');
   for (const g of (w.domains || [])) {

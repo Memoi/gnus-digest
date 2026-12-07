@@ -2767,3 +2767,7 @@ html:has(body.archive-page) {
 :where(body.index-page) .badge.todo { color:#F6F3EB;border-color:#934B43;background:#934B43 }
 :where(body.index-page) .badge.other { color:#F6F3EB;border-color:#98752D;background:#98752D }
 :where(body.release-page) .release-badge.not-confirmed { color:#F6F3EB;border-color:#8A8174;background:#8A8174 }
+
+/* Local readiness status additions preserved during GitHub sync */
+
+

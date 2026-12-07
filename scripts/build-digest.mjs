@@ -246,11 +246,11 @@ function buildDigestRange(activity, now, days, domains, explicitKeys = null) {
 
   const daysOut = keys.map(k => {
     const d = perDay[k];
-    d.contributors = new Set(d.authors).size;
-    delete d.authors;
     d.repos.sort((a, b) => b.human - a.human || b.automated - a.automated);
     const human = d.repos.reduce((s, r) => s + r.human, 0);
     const auto = d.repos.reduce((s, r) => s + r.automated, 0);
+    d.contributors = new Set(d.authors).size;
+    delete d.authors;
     const humanRepos = d.repos.filter(r => r.human > 0);
     const autoRepos = d.repos.filter(r => r.automated > 0);
     const builds = Object.entries(d.ciBuilds);
@@ -790,28 +790,67 @@ ${items}
 export function buildTelegramText(digest, now = new Date(), site = SITE_URL, postQuiet = process.env.TELEGRAM_POST_QUIET === '1') {
   const y = digest.days[1];
   if (!y) return null;
+
   const quiet = !y.commits && !y.automated && !(y.releases || []).length;
   const docsRecent = (digest.docsChanges?.pages || []).filter(p => Date.parse(p.last) >= now.getTime() - 2 * 86400000);
   if (quiet && !docsRecent.length && !postQuiet) return null;
+
   const totalRepos = (y.repos || []).length;
   if (!Number.isInteger(y.contributors) || y.contributors < 0) {
     throw new Error(`Missing or invalid daily contributor count for ${y.date}; refusing to build an inaccurate Telegram digest`);
   }
   const totalContributors = y.contributors;
-  const activeDomain = [...(y.domains || [])].sort(
-    (a, b) => (b.commits + b.automated) - (a.commits + a.automated)
-  )[0];
-  const lines = [`📊 GNUS digest — ${niceDay(y.date)}`, '', y.summary || y.headline, ''];
-  lines.push(
-    `Yesterday: ${plural(y.commits, 'commit')} · ${plural(y.automated, 'automated commit')} · ${plural(totalRepos, 'repo')} · ${plural(totalContributors, 'contributor')}` +
-    (activeDomain ? ` (mostly ${activeDomain.name})` : '')
-  );
+  const activityCounts = [];
+  if (y.commits) activityCounts.push(plural(y.commits, 'commit'));
+  if (y.automated) activityCounts.push(plural(y.automated, 'automated commit'));
+  if (!activityCounts.length) activityCounts.push('0 commits');
+
+  const activeDomains = [...(y.domains || [])]
+    .filter(g => g.commits || g.automated)
+    .sort((a, b) => (b.commits + b.automated) - (a.commits + a.automated));
+
+  const lines = [
+    `📊 GNUS digest — ${niceDay(y.date)}`,
+    '',
+    'Daily activity',
+    '',
+    y.summary || y.headline,
+    '',
+    `${activityCounts.join(' · ')} · ${plural(totalRepos, 'repo')} · ${plural(totalContributors, 'contributor')}` +
+      (activeDomains[0] ? ` (mostly ${activeDomains[0].name})` : ''),
+  ];
+
   const mainnet = [];
-  for (const pg of digest.readiness?.pages || []) for (const t of pg.tracks || []) if (t.kind === 'table')
-    for (const it of t.items) if (/mainnet/i.test(it.label)) mainnet.push(`${it.label}: ${it.statusText}`);
-  if (mainnet.length) lines.push('Mainnet — ' + mainnet.slice(0, 2).join(' · '));
-  if (docsRecent.length) lines.push('Docs updated: ' + docsRecent.slice(0, 4).map(p => p.path.split('/').pop().replace(/\.md$/i, '').replace(/[-_]/g, ' ')).join(', '));
-  lines.push('', site + '/');
+  for (const pg of digest.readiness?.pages || []) {
+    for (const t of pg.tracks || []) {
+      if (t.kind !== 'table') continue;
+      for (const it of t.items || []) {
+        if (/mainnet/i.test(it.label)) mainnet.push(it);
+      }
+    }
+  }
+
+  if (mainnet.length) {
+    lines.push('', 'Mainnet status', '');
+    for (const it of mainnet.slice(0, 4)) {
+      const marker = it.status === 'done' ? '🟢'
+        : it.status === 'todo' ? '🔴'
+        : it.status === 'progress' ? '🔵' : '⚪';
+      lines.push(`${marker} ${it.label} — ${it.statusText}`);
+      if (it.detail) lines.push(`   ${cut(it.detail, 180)}`);
+      lines.push('');
+    }
+    while (lines.at(-1) === '') lines.pop();
+  }
+
+  if (docsRecent.length) {
+    lines.push('', 'Documentation updates', '',
+      docsRecent.slice(0, 4).map(p =>
+        `• ${p.path.split('/').pop().replace(/\.md$/i, '').replace(/[-_]/g, ' ')}`
+      ).join('\n'));
+  }
+
+  lines.push('', `🌐 ${site}/`);
   return lines.join('\n').slice(0, 3900);
 }
 export async function postTelegram(token, chat, text) {
