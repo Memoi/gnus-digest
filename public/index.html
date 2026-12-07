@@ -212,7 +212,7 @@ fetch('digest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
   if (R) { const ages = R.pages.map(p => p.editedAgeDays).filter(x => x != null); if (ages.length) kvItem('Readiness docs last edited', document.createTextNode(`${Math.min(...ages)} days ago`), el('div', 'Release status · Public roadmap', 't')); }
   ov.append(kv);
 
-  wk.append(el('div', `${w.from} → ${w.to} · data through ${w.dataThrough}${w.complete ? '' : ' · provisional'}`, 'date'), el('div', w.summary || w.headline));
+  wk.append(el('div', `${w.from} → ${w.to} · updated through ${new Date(`${w.dataThrough}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${w.complete ? '' : ' · provisional'}`, 'date'), el('div', w.summary || w.headline));
   const st = el('div', null, 'stats');
   for (const [k, v] of [['commits', w.commits], ['automated commits', w.automated], ['repos', w.repos], ['contributors', w.contributors], ['releases', w.releases], ['CI builds', w.ciBuilds]]) {
     const s = el('span', ` ${k}`); s.prepend(el('b', v)); st.append(s);
