@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 20:40:46 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 17:00:20 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Monday 7 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
+      <description>A bug was fixed in the SDK to resolve the cold storage blockstore library linking. Repositories: GeniusSDK, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Sunday 6 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-06</guid>
       <pubDate>Sun, 06 Dec 2026 23:59:00 GMT</pubDate>
-      <description>48 automated commits (rlp_enodes). Repositories: rlp_enodes.</description>
+      <description>Automated processes ran for the blockchain network repository. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 5 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
-      <description>4 commits across 3 repos in 2 domains: Cognitive system (AI) (build/release, updated), SDK &amp; developer tools (docs, upgraded). 8 automated commits (rlp_enodes). 14 CI builds published (GeniusCognitiveSystem ×14). Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty, rlp_enodes.</description>
+      <description>The cognitive system adopted central skills and rules, documentation was clarified about permission sources, and OpenSSL was upgraded to the latest LTS version. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 4 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-04</guid>
       <pubDate>Fri, 04 Dec 2026 23:59:00 GMT</pubDate>
-      <description>1 commit across 1 repo in 1 domain: SDK &amp; developer tools (refactored). Repositories: openapi-cpp-scaffolding.</description>
+      <description>A permission check in the SDK was refactored for better clarity. Repositories: openapi-cpp-scaffolding.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 3 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-03</guid>
       <pubDate>Thu, 03 Dec 2026 23:59:00 GMT</pubDate>
-      <description>7 commits across 1 repo in 1 domain: Blockchain &amp; network (added, fixed). Repositories: GeniusNetwork.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Tuesday 1 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 23:59:00 GMT</pubDate>
-      <description>7 commits across 1 repo in 1 domain: Cognitive system (AI) (added, test work). Repositories: GeniusCognitiveSystem.</description>
+      <description>New scripts were added to set up CI runners for macOS and Ubuntu, Docker installation issues on Windows were fixed, Chocolatey was added, and macOS Java environment settings were updated. Repositories: GeniusNetwork.</description>
     </item>
   </channel>
 </rss>
