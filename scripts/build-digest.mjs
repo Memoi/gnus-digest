@@ -837,7 +837,7 @@ export function buildTelegramText(digest, now = new Date(), site = SITE_URL, pos
         : it.status === 'todo' ? '🔴'
         : it.status === 'progress' ? '🔵' : '⚪';
       lines.push(`${marker} ${it.label} — ${it.statusText}`);
-      if (it.detail) lines.push(`   ${cut(it.detail, 180)}`);
+      if (it.detail) lines.push(`   ${cut(it.detail, 300)}`);
       lines.push('');
     }
     while (lines.at(-1) === '') lines.pop();
@@ -854,11 +854,71 @@ export function buildTelegramText(digest, now = new Date(), site = SITE_URL, pos
   return lines.join('\n').slice(0, 3900);
 }
 export async function postTelegram(token, chat, text) {
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: false }) });
-  const j = await res.json().catch(() => ({}));
-  if (!res.ok || !j.ok) throw new Error(`Telegram ${res.status}: ${j.description || 'unknown error'}`);   // le jeton n'apparaît jamais dans l'erreur
+  const url = `https://api.telegram.org/bot${token}/sendMessage`;
+  const maxAttempts = 3;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: false }),
+      });
+    } catch (error) {
+      // Une réponse réseau perdue peut malgré tout correspondre à un message reçu.
+      const reason = error?.name || 'NetworkError';
+      if (attempt === maxAttempts) {
+        throw new Error(`Telegram network failure after ${attempt} attempts (${reason})`);
+      }
+      const delay = 1000 * attempt;
+      console.warn(`Telegram network failure (${reason}); retry ${attempt + 1}/${maxAttempts} in ${delay}ms`);
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
+    }
+
+    const j = await res.json().catch(() => null);
+    if (res.ok && j?.ok) return;
+
+    const description = j?.description || 'invalid or empty Telegram response';
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || attempt === maxAttempts) {
+      throw new Error(`Telegram ${res.status}: ${description}`);
+    }
+
+    let retryDelayMs = null;
+
+    // Telegram fournit retry_after en secondes ; zéro est une valeur valide.
+    const telegramRetryAfter = j?.parameters?.retry_after;
+    if (telegramRetryAfter !== undefined && telegramRetryAfter !== null
+        && String(telegramRetryAfter).trim() !== '') {
+      const seconds = Number(telegramRetryAfter);
+      if (Number.isFinite(seconds) && seconds >= 0) {
+        retryDelayMs = seconds * 1000;
+      }
+    }
+
+    // Repli sur l'en-tête HTTP Retry-After : secondes ou date HTTP.
+    if (retryDelayMs === null) {
+      const header = res.headers.get('retry-after');
+      if (header !== null && header.trim() !== '') {
+        const seconds = Number(header);
+        if (Number.isFinite(seconds) && seconds >= 0) {
+          retryDelayMs = seconds * 1000;
+        } else {
+          const date = Date.parse(header);
+          if (Number.isFinite(date)) {
+            retryDelayMs = Math.max(0, date - Date.now());
+          }
+        }
+      }
+    }
+
+    const delay = retryDelayMs ?? 1000 * attempt;
+
+    console.warn(`Telegram HTTP ${res.status}: ${description}; retry ${attempt + 1}/${maxAttempts} in ${delay}ms`);
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
 }
 
 /* ---------------- Jalons GitHub, liquidité, archive ---------------- */
