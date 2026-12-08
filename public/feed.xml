@@ -5,28 +5,28 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:50:37 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 19:10:33 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Monday 7 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
       <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A fix was made to resolve a cold storage blockstore library for linking. Repositories: GeniusSDK, rlp_enodes.</description>
+      <description>A fix was applied to resolve the cold storage blockstore library for linking. Repositories: GeniusSDK, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 6 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-06</guid>
       <pubDate>Sun, 06 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated updates were applied. Repositories: rlp_enodes.</description>
+      <description>No manual changes were made; only automated updates occurred. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 5 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system was updated to adopt central skills and rules, and its development branch was merged. Documentation was clarified for a permission set, and the OpenSSL library was upgraded to version 3.5.10. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
+      <description>Central skills and rules were adopted for the cognitive system, and continuous integration runner settings were updated. Documentation was clarified about the source of HasPermission's set, and OpenSSL was upgraded to version 3.5.10. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 4 December</title>
@@ -40,7 +40,7 @@
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-03</guid>
       <pubDate>Thu, 03 Dec 2026 23:59:00 GMT</pubDate>
-      <description>CI runner provisioning scripts for macOS and Ubuntu were added, Docker installation issues on Windows were fixed, and the setup was updated to persist environment variables and install additional tools. Repositories: GeniusNetwork.</description>
+      <description>Continuous integration runner provisioning scripts for macOS and Ubuntu were added, Docker installation issues on Windows were fixed, and the setup was updated to persist environment variables and install additional tools. Repositories: GeniusNetwork.</description>
     </item>
   </channel>
 </rss>
