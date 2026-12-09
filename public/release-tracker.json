@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08T19:10:33.892Z",
+  "checkedAt": "2026-12-09T19:14:57.188Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -253,7 +253,7 @@
       "title": "GeniusVentures GitHub organisation",
       "url": "https://github.com/GeniusVentures",
       "sourceDate": "live repository metadata",
-      "lastModifiedAt": "2026-12-05T08:00:26Z"
+      "lastModifiedAt": "2026-12-09T18:26:19Z"
     },
     {
       "id": "deepDive",

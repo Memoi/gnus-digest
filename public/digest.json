@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-08T19:10:33.892Z",
+  "generatedAt": "2026-12-09T19:14:57.188Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-12-07",
     "to": "2026-12-13",
     "commits": 1,
-    "automated": 89,
+    "automated": 100,
     "repos": 1,
     "contributors": 1,
     "contributorList": [
@@ -42,35 +42,35 @@
         "highlights": [
           "GeniusSDK: Fixed: resolve cold storage blockstore lib for linking"
         ],
-        "summary": "The SDK was updated with a fix for linking the cold storage library, documentation was clarified about permission sets, a public permission check was refactored, and OpenSSL was upgraded to LTS 3.5.10."
+        "summary": "The SDK received a fix for cold storage blockstore linking, documentation was clarified about permission sets, a public permission check was refactored, and OpenSSL was upgraded to LTS 3.5.10."
       },
       {
         "name": "Blockchain & network",
         "commits": 0,
-        "automated": 89,
+        "automated": 100,
         "repos": [
           {
             "name": "rlp_enodes",
             "commits": 0,
-            "automated": 89
+            "automated": 100
           }
         ],
         "highlights": [],
-        "summary": "Continuous integration provisioning scripts for macOS and Ubuntu were added, Docker installation on Windows was fixed, and the setup was enhanced to persist environment variables and install additional tools; otherwise only automated updates occurred."
+        "summary": "CI provisioning scripts for macOS and Ubuntu were added, Docker installation issues on Windows were resolved, and the setup was improved to retain Java and language settings; other changes were automated updates."
       }
     ],
     "byType": {
       "fixed": 1
     },
-    "headline": "1 commit by 1 contributor across 1 repo. Most active: GeniusSDK (1). Plus 89 automated commits.",
-    "dataThrough": "2026-12-08",
+    "headline": "1 commit by 1 contributor across 1 repo. Most active: GeniusSDK (1). Plus 100 automated commits.",
+    "dataThrough": "2026-12-09",
     "complete": false,
     "newcomers": [],
-    "summary": "The week saw a mix of bug fixes, documentation improvements, and infrastructure updates across several areas. The SDK received a fix for linking the cold storage library, while the cognitive system adopted new central skills and updated its continuous integration configuration. New continuous integration provisioning scripts were added for macOS and Ubuntu, and OpenSSL was upgraded to the latest LTS version."
+    "summary": "The SDK received a fix to resolve a cold storage library linking issue. The cognitive system and related tools were updated with new central skills, documentation improvements, and an OpenSSL upgrade. New CI provisioning scripts and installation fixes were added for various operating systems."
   },
   "days": [
     {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "repos": [
         {
           "name": "rlp_enodes",
@@ -113,7 +113,53 @@
       "headline": "41 automated commits (rlp_enodes).",
       "commits": 0,
       "automated": 41,
-      "summary": "No manual changes were made; only automated updates occurred."
+      "summary": "No manual changes were made; only automated updates ran."
+    },
+    {
+      "date": "2026-12-08",
+      "repos": [
+        {
+          "name": "rlp_enodes",
+          "domain": "Blockchain & network",
+          "url": "https://github.com/GeniusVentures/rlp_enodes",
+          "commits": 48,
+          "human": 0,
+          "automated": 48,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 48,
+              "text": "Automated updates (48 commits), e.g. update Base bootstrap nodes [skip ci]"
+            }
+          ]
+        }
+      ],
+      "releases": [],
+      "ciBuilds": {},
+      "contributors": 0,
+      "domains": [
+        {
+          "name": "Blockchain & network",
+          "commits": 0,
+          "automated": 48,
+          "repos": [
+            {
+              "name": "rlp_enodes",
+              "commits": 0,
+              "automated": 48
+            }
+          ],
+          "labels": []
+        }
+      ],
+      "headline": "48 automated commits (rlp_enodes).",
+      "commits": 0,
+      "automated": 48,
+      "summary": "No manual changes were made; only automated updates ran."
     },
     {
       "date": "2026-12-07",
@@ -141,9 +187,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 48,
+          "commits": 11,
           "human": 0,
-          "automated": 48,
+          "automated": 11,
           "branches": [
             "main"
           ],
@@ -151,8 +197,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 48,
-              "text": "Automated updates (48 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 11,
+              "text": "Automated updates (11 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -179,52 +225,6 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 48,
-          "repos": [
-            {
-              "name": "rlp_enodes",
-              "commits": 0,
-              "automated": 48
-            }
-          ],
-          "labels": []
-        }
-      ],
-      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (fixed). 48 automated commits (rlp_enodes).",
-      "commits": 1,
-      "automated": 48,
-      "summary": "A fix was applied to resolve the cold storage blockstore library for linking."
-    },
-    {
-      "date": "2026-12-06",
-      "repos": [
-        {
-          "name": "rlp_enodes",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 11,
-          "human": 0,
-          "automated": 11,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 11,
-              "text": "Automated updates (11 commits), e.g. update Base bootstrap nodes [skip ci]"
-            }
-          ]
-        }
-      ],
-      "releases": [],
-      "ciBuilds": {},
-      "contributors": 0,
-      "domains": [
-        {
-          "name": "Blockchain & network",
-          "commits": 0,
           "automated": 11,
           "repos": [
             {
@@ -236,10 +236,21 @@
           "labels": []
         }
       ],
-      "headline": "11 automated commits (rlp_enodes).",
-      "commits": 0,
+      "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (fixed). 11 automated commits (rlp_enodes).",
+      "commits": 1,
       "automated": 11,
-      "summary": "No manual changes were made; only automated updates occurred."
+      "summary": "A fix was applied to resolve the cold storage blockstore library for linking."
+    },
+    {
+      "date": "2026-12-06",
+      "repos": [],
+      "releases": [],
+      "ciBuilds": {},
+      "contributors": 0,
+      "domains": [],
+      "headline": "A quiet day with no new code activity on GitHub.",
+      "commits": 0,
+      "automated": 0
     },
     {
       "date": "2026-12-05",
@@ -356,7 +367,7 @@
       "headline": "4 commits across 3 repos in 2 domains: Cognitive system (AI) (build/release, updated), SDK & developer tools (docs, upgraded). 14 CI builds published (GeniusCognitiveSystem ×14).",
       "commits": 4,
       "automated": 0,
-      "summary": "Central skills and rules were adopted for the cognitive system, and continuous integration runner settings were updated. Documentation was clarified about the source of HasPermission's set, and OpenSSL was upgraded to version 3.5.10."
+      "summary": "The cognitive system adopted new central skills and rules, CI runner settings were adjusted, documentation clarified the source of HasPermission's set, and OpenSSL was upgraded to version 3.5.10."
     },
     {
       "date": "2026-12-04",
@@ -473,25 +484,14 @@
       "headline": "7 commits across 1 repo in 1 domain: Blockchain & network (added, fixed).",
       "commits": 7,
       "automated": 0,
-      "summary": "Continuous integration runner provisioning scripts for macOS and Ubuntu were added, Docker installation issues on Windows were fixed, and the setup was updated to persist environment variables and install additional tools."
-    },
-    {
-      "date": "2026-12-02",
-      "repos": [],
-      "releases": [],
-      "ciBuilds": {},
-      "contributors": 0,
-      "domains": [],
-      "headline": "A quiet day with no new code activity on GitHub.",
-      "commits": 0,
-      "automated": 0
+      "summary": "CI provisioning scripts for macOS and Ubuntu were added, Docker installation problems on Windows were fixed, and the setup was updated to keep Java and language settings."
     }
   ],
   "archiveWeek": {
     "from": "2026-11-30",
     "to": "2026-12-06",
     "commits": 23,
-    "automated": 11,
+    "automated": 0,
     "repos": 5,
     "contributors": 3,
     "contributorList": [
@@ -564,29 +564,6 @@
         ]
       },
       {
-        "name": "Blockchain & network",
-        "commits": 7,
-        "automated": 11,
-        "repos": [
-          {
-            "name": "GeniusNetwork",
-            "commits": 7,
-            "automated": 0
-          },
-          {
-            "name": "rlp_enodes",
-            "commits": 0,
-            "automated": 11
-          }
-        ],
-        "highlights": [
-          "GeniusNetwork: Added: macOS/Ubuntu CI runner provisioning scripts; temurin JDK install",
-          "GeniusNetwork: Fixed: docker installation issues on windows",
-          "GeniusNetwork: Upgraded: to install chocolatey",
-          "GeniusNetwork: Updated: setup-macos: persist JAVA_HOME + LANG to login-shell profiles; ATL install (+1 more)"
-        ]
-      },
-      {
         "name": "SDK & developer tools",
         "commits": 7,
         "automated": 0,
@@ -613,6 +590,24 @@
           "openapi-cpp-scaffolding: Refactored: one public permission check",
           "openapi-client-scaffold: Added: python generator target"
         ]
+      },
+      {
+        "name": "Blockchain & network",
+        "commits": 7,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusNetwork",
+            "commits": 7,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusNetwork: Added: macOS/Ubuntu CI runner provisioning scripts; temurin JDK install",
+          "GeniusNetwork: Fixed: docker installation issues on windows",
+          "GeniusNetwork: Upgraded: to install chocolatey",
+          "GeniusNetwork: Updated: setup-macos: persist JAVA_HOME + LANG to login-shell profiles; ATL install (+1 more)"
+        ]
       }
     ],
     "byType": {
@@ -625,7 +620,7 @@
       "tests": 3,
       "upgraded": 2
     },
-    "headline": "23 commits by 3 contributors across 5 repos. Most active: GeniusCognitiveSystem (9), GeniusNetwork (7), openapi-cpp-scaffolding (3). Plus 11 automated commits. 14 CI builds published.",
+    "headline": "23 commits by 3 contributors across 5 repos. Most active: GeniusCognitiveSystem (9), GeniusNetwork (7), openapi-cpp-scaffolding (3). 14 CI builds published.",
     "dataThrough": "2026-12-06",
     "complete": true,
     "repoNames": [
@@ -633,7 +628,6 @@
       "GeniusNetwork",
       "openapi-client-scaffold",
       "openapi-cpp-scaffolding",
-      "rlp_enodes",
       "thirdparty"
     ],
     "releaseItems": []
@@ -686,7 +680,7 @@
     "mergedPrsTotal": 817
   },
   "readiness": {
-    "fetchedAt": "2026-12-08T19:10:43.906Z",
+    "fetchedAt": "2026-12-09T19:15:06.297Z",
     "staleDays": 60,
     "pages": [
       {
@@ -761,8 +755,8 @@
           }
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
-        "statusAgeDays": 61,
-        "editedAgeDays": 61,
+        "statusAgeDays": 62,
+        "editedAgeDays": 62,
         "stale": true,
         "targets": [
           {
@@ -925,7 +919,7 @@
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
         "statusAgeDays": null,
-        "editedAgeDays": 61,
+        "editedAgeDays": 62,
         "stale": true,
         "targets": [
           {
@@ -957,7 +951,7 @@
   },
   "stalePrs": {
     "days": 14,
-    "count": 26,
+    "count": 27,
     "items": [
       {
         "repo": "SGInterCommunication",
@@ -967,7 +961,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 460
+        "idleDays": 461
       },
       {
         "repo": "Banxa",
@@ -977,7 +971,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 445
+        "idleDays": 446
       },
       {
         "repo": "gnus-dao-website",
@@ -987,7 +981,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-20T02:40:15Z",
-        "idleDays": 202
+        "idleDays": 203
       },
       {
         "repo": "gnus-dao",
@@ -997,7 +991,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-31T05:32:24Z",
-        "idleDays": 191
+        "idleDays": 192
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1007,7 +1001,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 146
+        "idleDays": 147
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1017,7 +1011,7 @@
         "author": "braianxde",
         "draft": false,
         "updated": "2026-07-15T22:42:26Z",
-        "idleDays": 145
+        "idleDays": 146
       },
       {
         "repo": "diamonds-devcontainer",
@@ -1027,7 +1021,7 @@
         "author": "Super-Genius",
         "draft": false,
         "updated": "2026-08-27T23:59:34Z",
-        "idleDays": 102
+        "idleDays": 103
       },
       {
         "repo": "MNN",
@@ -1037,7 +1031,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 95
+        "idleDays": 96
       },
       {
         "repo": "SuperGenius",
@@ -1047,7 +1041,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 81
+        "idleDays": 82
       },
       {
         "repo": "GeniusNetwork",
@@ -1057,7 +1051,7 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 68
+        "idleDays": 70
       }
     ]
   },
@@ -1177,12 +1171,12 @@
     }
   ],
   "liquidity": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "networks": 4,
     "total": 4
   },
   "changes": {
-    "since": "2026-11-30",
+    "since": "2026-12-02",
     "readiness": {
       "items": [],
       "trackDeltas": []
@@ -1194,13 +1188,6 @@
         "from": 30,
         "to": 33,
         "delta": 3
-      },
-      {
-        "key": "mergedPrs",
-        "label": "Merged PRs (total)",
-        "from": 816,
-        "to": 817,
-        "delta": 1
       }
     ]
   },
@@ -1428,11 +1415,19 @@
       "openPrs": 33,
       "closedIssues": 393,
       "mergedPrs": 817
+    },
+    {
+      "date": "2026-12-09",
+      "commits": 1,
+      "openIssues": 210,
+      "openPrs": 33,
+      "closedIssues": 393,
+      "mergedPrs": 817
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
-  "telegramPosted": "2026-12-08",
-  "telegramLastHash": "731e8b9c6d161e88af051b7260a7c6ca00b551d6",
+  "telegramPosted": "2026-12-09",
+  "telegramLastHash": "60d13443643624dac37a149a7b0a9c1abc1fbb30",
   "telegramWarned": null
 }
