@@ -5,21 +5,21 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 02:12:32 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:09:01 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Wednesday 9 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-09</guid>
       <pubDate>Wed, 09 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Automated updates were applied to the blockchain component. Repositories: rlp_enodes.</description>
+      <description>Only automated updates were applied to the blockchain network component. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 8 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-08</guid>
       <pubDate>Tue, 08 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Automated updates were applied to the blockchain component. Repositories: rlp_enodes.</description>
+      <description>Only automated updates were applied to the blockchain network component. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 7 December</title>
@@ -33,7 +33,7 @@
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system adopted central skills and rules from GeniusDevAgent, and updates merged in GDA central skills while removing skill overrides. Documentation was updated to explain where HasPermission's set comes from. OpenSSL was upgraded to version 3.5.10 LTS. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
+      <description>The cognitive system adopted new central skills and rules, documentation was clarified about where permission sets come from, and the OpenSSL library was upgraded to version 3.5.10. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 4 December</title>
