@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:05:05.058Z",
+  "generatedAt": "2026-12-11T10:46:56.580Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
@@ -61,7 +61,7 @@
           "openapi-cpp-scaffolding: Test work: pin the bodyless 204 no-Content-Type contract",
           "openapi-cpp-scaffolding: Build/release: untrack the compiled generator cache; compile helper archives as position-independent code (+1 more)"
         ],
-        "summary": "The SDK added required-field lists and spec-derived constants to its models, fixed handling of timestamp and password fields, updated documentation, upgraded OpenSSL, and improved build settings."
+        "summary": "The SDK added required-field lists and spec-derived constants to its models, fixed a timestamp field, tightened password handling, and updated build settings. Documentation was clarified, the OpenSSL library was upgraded, and a linking issue with the cold storage blockstore library was resolved."
       },
       {
         "name": "Blockchain & network",
@@ -75,7 +75,7 @@
           }
         ],
         "highlights": [],
-        "summary": "The blockchain network component saw only automated background processes with no visible changes."
+        "summary": "No manual code changes were made to the blockchain network this week; only automated processes ran."
       }
     ],
     "byType": {
@@ -89,7 +89,7 @@
     "dataThrough": "2026-12-11",
     "complete": false,
     "newcomers": [],
-    "summary": "During the week the SDK received several functional enhancements and bug fixes, including new model constants and improved handling of certain fields. The cognitive system was updated with new central skills and the OpenSSL library was upgraded to its latest LTS version. The blockchain network component only ran automated processes without visible changes."
+    "summary": "This week the SDK and developer tools received several enhancements, including new required-field lists, spec-derived constants, fixes to a timestamp field, and tighter password handling, along with documentation updates and a library upgrade. The cognitive system incorporated new central skills and rules and merged recent updates. The blockchain network saw only automated processes without manual code changes."
   },
   "days": [
     {
@@ -99,9 +99,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 18,
+          "commits": 24,
           "human": 0,
-          "automated": 18,
+          "automated": 24,
           "branches": [
             "main"
           ],
@@ -109,8 +109,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 18,
-              "text": "Automated updates (18 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 24,
+              "text": "Automated updates (24 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -122,21 +122,21 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 18,
+          "automated": 24,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 18
+              "automated": 24
             }
           ],
           "labels": []
         }
       ],
-      "headline": "18 automated commits (rlp_enodes).",
+      "headline": "24 automated commits (rlp_enodes).",
       "commits": 0,
-      "automated": 18,
-      "summary": "Only automated processes ran for the blockchain network component."
+      "automated": 24,
+      "summary": "No code changes were recorded for the blockchain network; only automated processes ran."
     },
     {
       "date": "2026-12-10",
@@ -244,7 +244,7 @@
       "headline": "24 commits across 1 repo in 1 domain: SDK & developer tools (added, fixed). 48 automated commits (rlp_enodes).",
       "commits": 24,
       "automated": 48,
-      "summary": "The SDK was improved to include required-field lists and spec-derived constants in its models, and it fixed handling of certain timestamp and password fields. Build settings were also adjusted to improve caching and compilation."
+      "summary": "The SDK was updated to include required-field lists and spec-derived constants, fix a timestamp field, improve password handling, and adjust build settings. No manual changes were made to the blockchain component."
     },
     {
       "date": "2026-12-09",
@@ -253,9 +253,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 34,
+          "commits": 28,
           "human": 0,
-          "automated": 34,
+          "automated": 28,
           "branches": [
             "main"
           ],
@@ -263,8 +263,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 34,
-              "text": "Automated updates (34 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 28,
+              "text": "Automated updates (28 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -276,21 +276,21 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 34,
+          "automated": 28,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 34
+              "automated": 28
             }
           ],
           "labels": []
         }
       ],
-      "headline": "34 automated commits (rlp_enodes).",
+      "headline": "28 automated commits (rlp_enodes).",
       "commits": 0,
-      "automated": 34,
-      "summary": "Only automated processes ran without visible changes."
+      "automated": 28,
+      "summary": "No manual code changes were recorded for the blockchain network; only automated tasks ran."
     },
     {
       "date": "2026-12-08",
@@ -349,7 +349,7 @@
       "headline": "1 commit across 1 repo in 1 domain: SDK & developer tools (fixed).",
       "commits": 1,
       "automated": 0,
-      "summary": "A linking issue with the cold storage blockstore library was fixed."
+      "summary": "A linking issue with the cold storage blockstore library was fixed in the SDK."
     },
     {
       "date": "2026-12-06",
@@ -477,7 +477,7 @@
       "headline": "4 commits across 3 repos in 2 domains: Cognitive system (AI) (build/release, updated), SDK & developer tools (docs, upgraded). 14 CI builds published (GeniusCognitiveSystem ×14).",
       "commits": 4,
       "automated": 0,
-      "summary": "The cognitive system received new central skills and rules, and its development setup was updated. Documentation was clarified and the OpenSSL library was upgraded to the latest LTS version."
+      "summary": "The cognitive system adopted new central skills and rules and merged recent updates. Documentation for a permission set was clarified in the SDK, and the OpenSSL library was upgraded to the latest LTS version."
     }
   ],
   "archiveWeek": {
@@ -651,7 +651,7 @@
     "mergedPrsTotal": 817
   },
   "readiness": {
-    "fetchedAt": "2026-12-11T08:05:12.371Z",
+    "fetchedAt": "2026-12-11T10:47:03.035Z",
     "staleDays": 60,
     "pages": [
       {
