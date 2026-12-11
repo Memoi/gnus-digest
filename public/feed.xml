@@ -5,42 +5,35 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 23:59:33 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 08:05:05 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Thursday 10 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-10</guid>
       <pubDate>Thu, 10 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK scaffolding was updated to emit required-field lists and spec-derived constants, fix handling of timestamp and password fields, add a test for a no‑content response, and adjust the build to improve caching and compilation. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The SDK was improved to include required-field lists and spec-derived constants in its models, and it fixed handling of certain timestamp and password fields. Build settings were also adjusted to improve caching and compilation. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 9 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-09</guid>
       <pubDate>Wed, 09 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated maintenance tasks were performed. Repositories: rlp_enodes.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Tuesday 8 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-08</guid>
-      <pubDate>Tue, 08 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Only automated maintenance tasks were performed. Repositories: rlp_enodes.</description>
+      <description>Only automated processes ran without visible changes. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 7 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
       <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A linking problem with the cold storage blockstore library was fixed. Repositories: GeniusSDK.</description>
+      <description>A linking issue with the cold storage blockstore library was fixed. Repositories: GeniusSDK.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 5 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system received new central skills and rule updates, and its code was synchronized with the latest version. Documentation was clarified for a permission set, and OpenSSL was upgraded to the latest LTS version. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
+      <description>The cognitive system received new central skills and rules, and its development setup was updated. Documentation was clarified and the OpenSSL library was upgraded to the latest LTS version. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, thirdparty.</description>
     </item>
   </channel>
 </rss>
