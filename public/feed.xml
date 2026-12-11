@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 21:03:38 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 22:14:49 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Thursday 10 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-10</guid>
       <pubDate>Thu, 10 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK added new model constants, fixed several review issues, adjusted timestamp fields, added a test for a specific response, and changed build settings for better compilation. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The SDK tools added new field lists and constants, fixed review issues, adjusted timestamp handling, added a test for a contract, and changed build settings. Automated updates were applied to the blockchain component. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 9 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-09</guid>
       <pubDate>Wed, 09 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Automated updates were applied to the blockchain network component. Repositories: rlp_enodes.</description>
+      <description>Automated updates were applied to the blockchain component. Repositories: rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 8 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-08</guid>
       <pubDate>Tue, 08 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system merged new executor worktree changes and added documentation about quick tasks and roadmap details. Repositories: GeniusCognitiveSystem.</description>
+      <description>The cognitive system merged new execution work and updated documentation to reflect task states and roadmap details. Repositories: GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 7 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
       <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A linking issue with the cold storage blockstore library was fixed in the SDK. Repositories: GeniusSDK.</description>
+      <description>A linking issue with cold storage was fixed in the SDK tools. Repositories: GeniusSDK.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 5 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-05</guid>
       <pubDate>Sat, 05 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system adopted new central skills and updated its architecture documentation, while the SDK’s third‑party components were upgraded to OpenSSL LTS 3.5.10. Repositories: GeniusCognitiveSystem, thirdparty.</description>
+      <description>The cognitive system added new central skills and updated documentation after an architecture review, and the SDK tools upgraded OpenSSL to the latest long-term support version. Repositories: GeniusCognitiveSystem, thirdparty.</description>
     </item>
   </channel>
 </rss>
