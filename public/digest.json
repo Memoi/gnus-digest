@@ -1,19 +1,27 @@
 {
-  "generatedAt": "2026-12-11T10:46:56.580Z",
+  "generatedAt": "2026-12-11T21:03:38.549Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-12-07",
     "to": "2026-12-13",
-    "commits": 25,
+    "commits": 37,
     "automated": 100,
-    "repos": 2,
-    "contributors": 2,
+    "repos": 3,
+    "contributors": 3,
     "contributorList": [
       {
         "login": "braianxde",
-        "commits": 24,
+        "commits": 26,
         "repos": [
+          "openapi-cpp-scaffolding"
+        ]
+      },
+      {
+        "login": "Super-Genius",
+        "commits": 10,
+        "repos": [
+          "GeniusCognitiveSystem",
           "openapi-cpp-scaffolding"
         ]
       },
@@ -31,7 +39,11 @@
     "topRepos": [
       {
         "name": "openapi-cpp-scaffolding",
-        "commits": 24
+        "commits": 29
+      },
+      {
+        "name": "GeniusCognitiveSystem",
+        "commits": 7
       },
       {
         "name": "GeniusSDK",
@@ -41,12 +53,12 @@
     "domains": [
       {
         "name": "SDK & developer tools",
-        "commits": 25,
+        "commits": 30,
         "automated": 0,
         "repos": [
           {
             "name": "openapi-cpp-scaffolding",
-            "commits": 24,
+            "commits": 29,
             "automated": 0
           },
           {
@@ -56,12 +68,31 @@
           }
         ],
         "highlights": [
-          "openapi-cpp-scaffolding: Added: emit required-field lists into the model constants; emit spec-derived constants into the model layer (+5 more)",
-          "openapi-cpp-scaffolding: Fixed: reserve deleted_at like the other stamp fields; fail closed on password fields in update bodies (+9 more)",
-          "openapi-cpp-scaffolding: Test work: pin the bodyless 204 no-Content-Type contract",
-          "openapi-cpp-scaffolding: Build/release: untrack the compiled generator cache; compile helper archives as position-independent code (+1 more)"
+          "openapi-cpp-scaffolding: Fixed: define WIN32_LEAN_AND_MEAN before windows.h; 23.2 round-2 review fixes",
+          "openapi-cpp-scaffolding: Refactored: one public permission check",
+          "openapi-cpp-scaffolding: Docs: say where HasPermission's set comes from",
+          "openapi-cpp-scaffolding: Added: emit required-field lists into the model constants; emit spec-derived constants into the model layer (+5 more)"
         ],
-        "summary": "The SDK added required-field lists and spec-derived constants to its models, fixed a timestamp field, tightened password handling, and updated build settings. Documentation was clarified, the OpenSSL library was upgraded, and a linking issue with the cold storage blockstore library was resolved."
+        "summary": "The SDK and developer tools added new model constants, fixed Windows header and linking issues, refactored permission checks, updated documentation, and upgraded OpenSSL."
+      },
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 7,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 7,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Fixed: CR-01 — fail closed on roster-read error in RoomSession::Denied (04.1-05 Task 1)",
+          "GeniusCognitiveSystem: Docs: architecture review VERIFICATION PASSED (rev 2); baseline recorded 14/14 x3 lanes; gate…; reconcile execution scope as 04.1-05 close-out…",
+          "GeniusCognitiveSystem: Build/release: merge executor worktree (261208-i0x rulings recording)",
+          "GeniusCognitiveSystem: Docs: state quick-task row; record pi7 owner rulings verbatim; reconcile app roadmap/state; implementation gate closed"
+        ],
+        "summary": "The cognitive system fixed a roster‑read error, merged new executor worktree changes, adopted central skills and rules, and refreshed architecture documentation."
       },
       {
         "name": "Blockchain & network",
@@ -75,33 +106,91 @@
           }
         ],
         "highlights": [],
-        "summary": "No manual code changes were made to the blockchain network this week; only automated processes ran."
+        "summary": "The blockchain network component received only automated updates with no manual changes."
       }
     ],
     "byType": {
+      "fixed": 16,
+      "refactored": 3,
+      "docs": 6,
       "added": 7,
-      "fixed": 12,
       "tests": 1,
-      "build": 3,
-      "refactored": 2
+      "build": 4
     },
-    "headline": "25 commits by 2 contributors across 2 repos. Most active: openapi-cpp-scaffolding (24), GeniusSDK (1). Plus 100 automated commits.",
+    "headline": "37 commits by 3 contributors across 3 repos. Most active: openapi-cpp-scaffolding (29), GeniusCognitiveSystem (7), GeniusSDK (1). Plus 100 automated commits.",
     "dataThrough": "2026-12-11",
     "complete": false,
     "newcomers": [],
-    "summary": "This week the SDK and developer tools received several enhancements, including new required-field lists, spec-derived constants, fixes to a timestamp field, and tighter password handling, along with documentation updates and a library upgrade. The cognitive system incorporated new central skills and rules and merged recent updates. The blockchain network saw only automated processes without manual code changes."
+    "summary": "This week the SDK and developer tools received several enhancements, including new model constants, a Windows header fix, a library linking fix, and an OpenSSL upgrade. The cognitive system added new central skills, fixed a roster‑read error, merged executor worktree changes, and updated its architecture documentation. The blockchain network component saw only automated updates with no manual changes."
   },
   "days": [
     {
       "date": "2026-12-11",
       "repos": [
         {
+          "name": "openapi-cpp-scaffolding",
+          "domain": "SDK & developer tools",
+          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
+          "commits": 4,
+          "human": 4,
+          "automated": 0,
+          "branches": [
+            "gsd/phase-23.2-identity-security-hardening",
+            "qa/persona-walkthrough-fixset-merge"
+          ],
+          "items": [
+            {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 2,
+              "text": "Fixed: define WIN32_LEAN_AND_MEAN before windows.h; 23.2 round-2 review fixes"
+            },
+            {
+              "type": "refactored",
+              "label": "refactored",
+              "count": 1,
+              "text": "Refactored: one public permission check"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 1,
+              "text": "Docs: say where HasPermission's set comes from"
+            }
+          ]
+        },
+        {
+          "name": "GeniusCognitiveSystem",
+          "domain": "Cognitive system (AI)",
+          "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
+          "commits": 4,
+          "human": 4,
+          "automated": 0,
+          "branches": [
+            "gsd/phase-04.1-room-session-service"
+          ],
+          "items": [
+            {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 1,
+              "text": "Fixed: CR-01 — fail closed on roster-read error in RoomSession::Denied (04.1-05 Task 1)"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 3,
+              "text": "Docs: architecture review VERIFICATION PASSED (rev 2); baseline recorded 14/14 x3 lanes; gate…; reconcile execution scope as 04.1-05 close-out plan; baseline dispatched (+1 more)"
+            }
+          ]
+        },
+        {
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 24,
+          "commits": 44,
           "human": 0,
-          "automated": 24,
+          "automated": 44,
           "branches": [
             "main"
           ],
@@ -109,34 +198,67 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 24,
-              "text": "Automated updates (24 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 44,
+              "text": "Automated updates (44 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
       ],
       "releases": [],
       "ciBuilds": {},
-      "contributors": 0,
+      "contributors": 2,
       "domains": [
+        {
+          "name": "SDK & developer tools",
+          "commits": 4,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "openapi-cpp-scaffolding",
+              "commits": 4,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "fixed",
+            "refactored",
+            "docs"
+          ]
+        },
+        {
+          "name": "Cognitive system (AI)",
+          "commits": 4,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "GeniusCognitiveSystem",
+              "commits": 4,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "fixed",
+            "docs"
+          ]
+        },
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 24,
+          "automated": 44,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 24
+              "automated": 44
             }
           ],
           "labels": []
         }
       ],
-      "headline": "24 automated commits (rlp_enodes).",
-      "commits": 0,
-      "automated": 24,
-      "summary": "No code changes were recorded for the blockchain network; only automated processes ran."
+      "headline": "8 commits across 2 repos in 2 domains: SDK & developer tools (fixed, refactored), Cognitive system (AI) (fixed, docs). 44 automated commits (rlp_enodes).",
+      "commits": 8,
+      "automated": 44,
+      "summary": "The SDK tools were updated with a Windows header fix, a permission check refactor, and documentation clarification. The cognitive system received a bug fix for roster‑read errors and a documentation update confirming architecture review."
     },
     {
       "date": "2026-12-10",
@@ -145,10 +267,11 @@
           "name": "openapi-cpp-scaffolding",
           "domain": "SDK & developer tools",
           "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
-          "commits": 24,
-          "human": 24,
+          "commits": 25,
+          "human": 25,
           "automated": 0,
           "branches": [
+            "gsd/phase-23.2-identity-security-hardening",
             "gsm/backend-02.1-adapt"
           ],
           "items": [
@@ -161,8 +284,8 @@
             {
               "type": "fixed",
               "label": "fixed",
-              "count": 11,
-              "text": "Fixed: reserve deleted_at like the other stamp fields; fail closed on password fields in update bodies (+9 more)"
+              "count": 12,
+              "text": "Fixed: pre-PR review corrections for 23.2; reserve deleted_at like the other stamp fields (+10 more)"
             },
             {
               "type": "tests",
@@ -206,16 +329,16 @@
       ],
       "releases": [],
       "ciBuilds": {},
-      "contributors": 1,
+      "contributors": 2,
       "domains": [
         {
           "name": "SDK & developer tools",
-          "commits": 24,
+          "commits": 25,
           "automated": 0,
           "repos": [
             {
               "name": "openapi-cpp-scaffolding",
-              "commits": 24,
+              "commits": 25,
               "automated": 0
             }
           ],
@@ -241,10 +364,10 @@
           "labels": []
         }
       ],
-      "headline": "24 commits across 1 repo in 1 domain: SDK & developer tools (added, fixed). 48 automated commits (rlp_enodes).",
-      "commits": 24,
+      "headline": "25 commits across 1 repo in 1 domain: SDK & developer tools (added, fixed). 48 automated commits (rlp_enodes).",
+      "commits": 25,
       "automated": 48,
-      "summary": "The SDK was updated to include required-field lists and spec-derived constants, fix a timestamp field, improve password handling, and adjust build settings. No manual changes were made to the blockchain component."
+      "summary": "The SDK added new model constants, fixed several review issues, adjusted timestamp fields, added a test for a specific response, and changed build settings for better compilation."
     },
     {
       "date": "2026-12-09",
@@ -253,9 +376,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 28,
+          "commits": 8,
           "human": 0,
-          "automated": 28,
+          "automated": 8,
           "branches": [
             "main"
           ],
@@ -263,8 +386,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 28,
-              "text": "Automated updates (28 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 8,
+              "text": "Automated updates (8 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -276,32 +399,76 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 28,
+          "automated": 8,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 28
+              "automated": 8
             }
           ],
           "labels": []
         }
       ],
-      "headline": "28 automated commits (rlp_enodes).",
+      "headline": "8 automated commits (rlp_enodes).",
       "commits": 0,
-      "automated": 28,
-      "summary": "No manual code changes were recorded for the blockchain network; only automated tasks ran."
+      "automated": 8,
+      "summary": "Automated updates were applied to the blockchain network component."
     },
     {
       "date": "2026-12-08",
-      "repos": [],
+      "repos": [
+        {
+          "name": "GeniusCognitiveSystem",
+          "domain": "Cognitive system (AI)",
+          "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
+          "commits": 3,
+          "human": 3,
+          "automated": 0,
+          "branches": [
+            "gsd/phase-04.1-room-session-service"
+          ],
+          "items": [
+            {
+              "type": "build",
+              "label": "build/release",
+              "count": 1,
+              "text": "Build/release: merge executor worktree (261208-i0x rulings recording)"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 2,
+              "text": "Docs: state quick-task row; record pi7 owner rulings verbatim; reconcile app roadmap/state; implementation gate closed"
+            }
+          ]
+        }
+      ],
       "releases": [],
       "ciBuilds": {},
-      "contributors": 0,
-      "domains": [],
-      "headline": "A quiet day with no new code activity on GitHub.",
-      "commits": 0,
-      "automated": 0
+      "contributors": 1,
+      "domains": [
+        {
+          "name": "Cognitive system (AI)",
+          "commits": 3,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "GeniusCognitiveSystem",
+              "commits": 3,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "build/release",
+            "docs"
+          ]
+        }
+      ],
+      "headline": "3 commits across 1 repo in 1 domain: Cognitive system (AI) (build/release, docs).",
+      "commits": 3,
+      "automated": 0,
+      "summary": "The cognitive system merged new executor worktree changes and added documentation about quick tasks and roadmap details."
     },
     {
       "date": "2026-12-07",
@@ -369,8 +536,8 @@
           "name": "GeniusCognitiveSystem",
           "domain": "Cognitive system (AI)",
           "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
-          "commits": 2,
-          "human": 2,
+          "commits": 3,
+          "human": 3,
           "automated": 0,
           "branches": [
             "develop",
@@ -384,29 +551,16 @@
               "text": "Build/release: adopt GeniusDevAgent central skills and rules"
             },
             {
+              "type": "docs",
+              "label": "docs",
+              "count": 1,
+              "text": "Docs: architecture audit and surgical replan — stops at owner gate"
+            },
+            {
               "type": "updated",
               "label": "updated",
               "count": 1,
               "text": "Updated: merge origin/develop: GDA central skills, CI runner pinning, skill override removal"
-            }
-          ]
-        },
-        {
-          "name": "openapi-cpp-scaffolding",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
-          "commits": 1,
-          "human": 1,
-          "automated": 0,
-          "branches": [
-            "fix/129-has-permission"
-          ],
-          "items": [
-            {
-              "type": "docs",
-              "label": "docs",
-              "count": 1,
-              "text": "Docs: say where HasPermission's set comes from"
             }
           ]
         },
@@ -434,34 +588,30 @@
       "ciBuilds": {
         "GeniusCognitiveSystem": 14
       },
-      "contributors": 3,
+      "contributors": 2,
       "domains": [
         {
           "name": "Cognitive system (AI)",
-          "commits": 2,
+          "commits": 3,
           "automated": 0,
           "repos": [
             {
               "name": "GeniusCognitiveSystem",
-              "commits": 2,
+              "commits": 3,
               "automated": 0
             }
           ],
           "labels": [
             "build/release",
+            "docs",
             "updated"
           ]
         },
         {
           "name": "SDK & developer tools",
-          "commits": 2,
+          "commits": 1,
           "automated": 0,
           "repos": [
-            {
-              "name": "openapi-cpp-scaffolding",
-              "commits": 1,
-              "automated": 0
-            },
             {
               "name": "thirdparty",
               "commits": 1,
@@ -469,30 +619,31 @@
             }
           ],
           "labels": [
-            "docs",
             "upgraded"
           ]
         }
       ],
-      "headline": "4 commits across 3 repos in 2 domains: Cognitive system (AI) (build/release, updated), SDK & developer tools (docs, upgraded). 14 CI builds published (GeniusCognitiveSystem ×14).",
+      "headline": "4 commits across 2 repos in 2 domains: Cognitive system (AI) (build/release, docs), SDK & developer tools (upgraded). 14 CI builds published (GeniusCognitiveSystem ×14).",
       "commits": 4,
       "automated": 0,
-      "summary": "The cognitive system adopted new central skills and rules and merged recent updates. Documentation for a permission set was clarified in the SDK, and the OpenSSL library was upgraded to the latest LTS version."
+      "summary": "The cognitive system adopted new central skills and updated its architecture documentation, while the SDK’s third‑party components were upgraded to OpenSSL LTS 3.5.10."
     }
   ],
   "archiveWeek": {
     "from": "2026-11-30",
     "to": "2026-12-06",
-    "commits": 23,
+    "commits": 40,
     "automated": 0,
     "repos": 5,
     "contributors": 3,
     "contributorList": [
       {
         "login": "Super-Genius",
-        "commits": 9,
+        "commits": 28,
         "repos": [
-          "GeniusCognitiveSystem"
+          "GeniusCognitiveSystem",
+          "openapi-client-scaffold",
+          "openapi-cpp-scaffolding"
         ]
       },
       {
@@ -505,7 +656,7 @@
       },
       {
         "login": "braianxde",
-        "commits": 6,
+        "commits": 4,
         "repos": [
           "openapi-client-scaffold",
           "openapi-cpp-scaffolding"
@@ -517,20 +668,20 @@
     "ciBuilds": 14,
     "topRepos": [
       {
+        "name": "openapi-cpp-scaffolding",
+        "commits": 18
+      },
+      {
         "name": "GeniusCognitiveSystem",
-        "commits": 9
+        "commits": 10
       },
       {
         "name": "GeniusNetwork",
         "commits": 7
       },
       {
-        "name": "openapi-cpp-scaffolding",
-        "commits": 3
-      },
-      {
         "name": "openapi-client-scaffold",
-        "commits": 3
+        "commits": 4
       },
       {
         "name": "thirdparty",
@@ -539,36 +690,18 @@
     ],
     "domains": [
       {
-        "name": "Cognitive system (AI)",
-        "commits": 9,
-        "automated": 0,
-        "repos": [
-          {
-            "name": "GeniusCognitiveSystem",
-            "commits": 9,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "GeniusCognitiveSystem: Build/release: adopt GeniusDevAgent central skills and rules",
-          "GeniusCognitiveSystem: Updated: merge origin/develop: GDA central skills, CI runner pinning, skill override removal",
-          "GeniusCognitiveSystem: Added: code review report; hand the joined-topic registry to RoomSession",
-          "GeniusCognitiveSystem: Test work: persist verification and human UAT items"
-        ]
-      },
-      {
         "name": "SDK & developer tools",
-        "commits": 7,
+        "commits": 23,
         "automated": 0,
         "repos": [
           {
             "name": "openapi-cpp-scaffolding",
-            "commits": 3,
+            "commits": 18,
             "automated": 0
           },
           {
             "name": "openapi-client-scaffold",
-            "commits": 3,
+            "commits": 4,
             "automated": 0
           },
           {
@@ -578,10 +711,28 @@
           }
         ],
         "highlights": [
-          "openapi-cpp-scaffolding: Docs: say where HasPermission's set comes from",
           "thirdparty: Upgraded: openssl to LTS 3.5.10",
-          "openapi-cpp-scaffolding: Refactored: one public permission check",
-          "openapi-client-scaffold: Added: python generator target"
+          "openapi-cpp-scaffolding: Added: tokenResponse requires refresh_token (D-05 items 1-2); constant-time verify + equal-work login + production CORS posture…",
+          "openapi-cpp-scaffolding: Fixed: sid/typ claims, RequestContext session fields, Sha256Hex, A-14 fix, RefreshJwtToken ret…",
+          "openapi-cpp-scaffolding: Test work (5 commits), e.g. archive exclusion + credential hygiene + atomic key-file tests (A-08/A-10); assignment-gate + roles-ceiling +…"
+        ]
+      },
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 10,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 10,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Build/release: adopt GeniusDevAgent central skills and rules",
+          "GeniusCognitiveSystem: Docs: architecture audit and surgical replan — stops at owner gate",
+          "GeniusCognitiveSystem: Updated: merge origin/develop: GDA central skills, CI runner pinning, skill override removal",
+          "GeniusCognitiveSystem: Added: code review report; hand the joined-topic registry to RoomSession"
         ]
       },
       {
@@ -604,16 +755,16 @@
       }
     ],
     "byType": {
-      "docs": 3,
-      "refactored": 2,
-      "fixed": 2,
+      "added": 16,
+      "fixed": 3,
+      "tests": 8,
+      "updated": 5,
       "build": 2,
-      "updated": 4,
-      "added": 5,
-      "tests": 3,
+      "docs": 3,
+      "refactored": 1,
       "upgraded": 2
     },
-    "headline": "23 commits by 3 contributors across 5 repos. Most active: GeniusCognitiveSystem (9), GeniusNetwork (7), openapi-cpp-scaffolding (3). 14 CI builds published.",
+    "headline": "40 commits by 3 contributors across 5 repos. Most active: openapi-cpp-scaffolding (18), GeniusCognitiveSystem (10), GeniusNetwork (7). 14 CI builds published.",
     "dataThrough": "2026-12-06",
     "complete": true,
     "repoNames": [
@@ -628,11 +779,22 @@
   "builder": "v27",
   "prs": {
     "prsOpened": 1,
-    "prsMerged": 0,
+    "prsMerged": 1,
     "prsClosed": 0,
     "issuesOpened": 0,
     "issuesClosed": 0,
     "items": [
+      {
+        "type": "pr",
+        "event": "merged",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 9,
+        "title": "Expose one public permission check in identity",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/9",
+        "author": "braianxde",
+        "draft": false,
+        "date": "2026-12-11T18:28:47Z"
+      },
       {
         "type": "pr",
         "event": "opened",
@@ -645,13 +807,13 @@
         "date": "2026-12-05T09:50:49Z"
       }
     ],
-    "openPrs": 33,
+    "openPrs": 32,
     "openIssues": 210,
     "closedIssuesTotal": 393,
-    "mergedPrsTotal": 817
+    "mergedPrsTotal": 818
   },
   "readiness": {
-    "fetchedAt": "2026-12-11T10:47:03.035Z",
+    "fetchedAt": "2026-12-11T21:03:47.547Z",
     "staleDays": 60,
     "pages": [
       {
@@ -932,7 +1094,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 462
+        "idleDays": 463
       },
       {
         "repo": "Banxa",
@@ -942,7 +1104,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 447
+        "idleDays": 448
       },
       {
         "repo": "gnus-dao-website",
@@ -972,7 +1134,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 148
+        "idleDays": 149
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1002,7 +1164,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 98
+        "idleDays": 99
       },
       {
         "repo": "SuperGenius",
@@ -1012,7 +1174,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 83
+        "idleDays": 84
       },
       {
         "repo": "GeniusNetwork",
@@ -1022,15 +1184,15 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 71
+        "idleDays": 72
       }
     ]
   },
   "ci": {
-    "total": 102,
+    "total": 104,
     "success": 92,
-    "failure": 10,
-    "rate": 90,
+    "failure": 12,
+    "rate": 88,
     "repos": [
       {
         "name": "rlp_enodes",
@@ -1042,11 +1204,11 @@
       },
       {
         "name": "GeniusCognitiveSystem",
-        "total": 1,
+        "total": 3,
         "success": 1,
-        "failure": 0,
-        "rate": 100,
-        "topFailing": null
+        "failure": 2,
+        "rate": 33,
+        "topFailing": "Release Build CI"
       },
       {
         "name": "thirdparty",
@@ -1154,10 +1316,10 @@
     },
     "metrics": [
       {
-        "key": "openPrs",
-        "label": "Open PRs",
-        "from": 32,
-        "to": 33,
+        "key": "mergedPrs",
+        "label": "Merged PRs (total)",
+        "from": 817,
+        "to": 818,
         "delta": 1
       }
     ]
@@ -1405,11 +1567,11 @@
     },
     {
       "date": "2026-12-11",
-      "commits": 25,
+      "commits": 37,
       "openIssues": 210,
-      "openPrs": 33,
+      "openPrs": 32,
       "closedIssues": 393,
-      "mergedPrs": 817
+      "mergedPrs": 818
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
