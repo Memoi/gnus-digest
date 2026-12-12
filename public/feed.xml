@@ -5,35 +5,35 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 01:54:26 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 20:56:56 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Friday 11 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-11</guid>
       <pubDate>Fri, 11 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system fixed a missing setting, improved data join calculations, added tests, and reorganized a component that handles room data. The SDK added a Windows header definition, refined permission checks, and added documentation. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The AI system received bug fixes, new tests and architecture documentation updates, while the SDK got Windows compatibility fixes and permission‑check improvements. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 10 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-10</guid>
       <pubDate>Thu, 10 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK added lists of required fields and generated constants for models, fixed several review issues, and added a test for a no‑content response. Build settings were adjusted to improve compilation. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The SDK added new model constants and required‑field lists, fixed several review issues, and introduced a test for a no‑content response, alongside build setting adjustments. Repositories: openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 8 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-08</guid>
       <pubDate>Tue, 08 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system merged new executor work and updated documentation on task rows and the project roadmap. Repositories: GeniusCognitiveSystem.</description>
+      <description>The AI system merged new executor work and updated documentation on tasks and the roadmap. Repositories: GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 7 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
       <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK fixed a linking issue with the cold‑storage storage library. Repositories: GeniusSDK.</description>
+      <description>A linking problem in the SDK’s cold‑storage component was resolved. Repositories: GeniusSDK.</description>
     </item>
   </channel>
 </rss>
