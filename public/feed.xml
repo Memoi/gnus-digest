@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 20:11:03 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 23:06:44 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Monday 14 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 23:59:00 GMT</pubDate>
+      <description>The dashboard was fixed for visual issues, added instructions to paste a pairing link into GeniusWallet, and the jobs search button layout was aligned. Repositories: gnus-dashboard, rlp_enodes.</description>
+    </item>
+    <item>
+      <title>GNUS digest — Sunday 13 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 23:59:00 GMT</pubDate>
+      <description>The wallet now includes the actual app version in its bridge user agent and sends earnings data as a string, and the dashboard was improved to close a stored WalletConnect session when the wallet disconnects. Repositories: GeniusWallet, gnus-dashboard, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Saturday 12 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-12</guid>
       <pubDate>Sat, 12 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A public engineering digest dashboard was added, showing four active repositories, and documentation was updated to reflect repository status and editorial processes. A pattern map was introduced for network research, plans were revised based on feedback, fleet topology testing was aligned with a standard pattern, and phase‑1 planning documentation was recorded. Duplicate entries in the auth utilities were removed and the utilities were linked correctly; testing and documentation were updated, and identity hardening was reconciled with permission checks. The Windows webview component was rebuilt using C++17, summary output was trimmed, and a burn‑send operation was halted when a revoke or deadline occurs during a hash write. Repositories: gnus.github.io, GeniusNetwork, openapi-cpp-scaffolding, GeniusWallet, GeniusCognitiveSystem, gnus-dashboard, thirdparty, rlp_enodes.</description>
+      <description>A public engineering digest dashboard was added and documentation was updated, the blockchain project introduced a pattern map, revised plans and recorded phase‑1 planning, the SDK cleaned up duplicate entries and aligned identity checks, and the wallet updated its Windows component and shortened summary output. Repositories: gnus.github.io, GeniusNetwork, openapi-cpp-scaffolding, GeniusWallet, GeniusCognitiveSystem, gnus-dashboard, thirdparty, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 11 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-11</guid>
       <pubDate>Fri, 11 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Windows header definitions were corrected, tests for contender counting were added, a permission check was refactored, and documentation clarified permission sources. A missing enum was added, derived joins were recomputed, additional tests and a codec refactor were performed, and documentation was updated after an architecture review. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The cognitive system added a missing enum, refined approval logic through tests, refactored codec handling, and updated architecture documentation. The SDK fixed Windows header handling, added tests, refactored permission checks, and clarified documentation. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 10 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-10</guid>
       <pubDate>Thu, 10 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Required‑field lists and spec‑derived constants were added to models, deleted_at handling was fixed, a no‑content response test was added, and build settings were adjusted for position‑independent code. Repositories: openapi-cpp-scaffolding.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Tuesday 8 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-08</guid>
-      <pubDate>Tue, 08 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Executor worktree changes were merged into the build, and documentation was updated with quick‑task details and roadmap reconciliation. Repositories: GeniusCognitiveSystem.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Monday 7 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-07</guid>
-      <pubDate>Mon, 07 Dec 2026 23:59:00 GMT</pubDate>
-      <description>A linking problem in the cold‑storage blockstore library was resolved. Repositories: GeniusSDK.</description>
+      <description>The SDK added required‑field lists and spec‑derived constants to its models, applied review corrections, added tests, and adjusted build settings for better compilation. Repositories: openapi-cpp-scaffolding.</description>
     </item>
   </channel>
 </rss>
