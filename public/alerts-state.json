@@ -4,7 +4,9 @@
     "SuperGenius mainnet implementation": "Complete",
     "SuperGenius public mainnet": "Not launched"
   },
-  "releasesSeen": [],
+  "releasesSeen": [
+    "SuperGenius@test_prioritizeroute"
+  ],
   "milestones": {
     "SuperGenius|TestNet": {
       "percent": 100,
