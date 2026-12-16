@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-14T23:06:44.336Z",
+  "checkedAt": "2026-12-16T01:26:44.084Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -129,16 +129,16 @@
       "url": "https://github.com/GeniusVentures/SuperGenius",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-12T06:39:09Z",
+      "pushedAt": "2026-12-15T23:37:54Z",
       "updatedAt": "2026-11-20T12:27:44Z",
       "defaultBranch": "main",
-      "openIssues": 43,
+      "openIssues": 42,
       "latestRelease": {
-        "tag": "Windows-develop-Release",
-        "name": "Windows develop Release build",
-        "publishedAt": "2026-11-19T22:27:34Z",
-        "url": "https://github.com/GeniusVentures/SuperGenius/releases/tag/Windows-develop-Release",
-        "prerelease": true
+        "tag": "test_prioritizeroute",
+        "name": "test_prioritizeroute build artifacts",
+        "publishedAt": "2026-12-15T23:40:45Z",
+        "url": "https://github.com/GeniusVentures/SuperGenius/releases/tag/test_prioritizeroute",
+        "prerelease": false
       },
       "error": null
     },
@@ -199,7 +199,7 @@
       "url": "https://github.com/GeniusVentures/GeniusNetwork",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-12T06:39:28Z",
+      "pushedAt": "2026-12-15T07:41:13Z",
       "updatedAt": "2026-11-18T15:01:35Z",
       "defaultBranch": "main",
       "openIssues": 3,
@@ -212,15 +212,15 @@
       "url": "https://github.com/GeniusVentures/GeniusWallet",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-13T22:28:18Z",
+      "pushedAt": "2026-12-15T19:42:58Z",
       "updatedAt": "2026-11-14T10:51:10Z",
       "defaultBranch": "main",
-      "openIssues": 23,
+      "openIssues": 22,
       "latestRelease": {
-        "tag": "Windows-develop-Release",
-        "name": "Windows develop Release build",
-        "publishedAt": "2026-11-26T23:07:15Z",
-        "url": "https://github.com/GeniusVentures/GeniusWallet/releases/tag/Windows-develop-Release",
+        "tag": "Linux-aarch64-develop-Release",
+        "name": "Linux develop Release build",
+        "publishedAt": "2026-12-15T19:42:59Z",
+        "url": "https://github.com/GeniusVentures/GeniusWallet/releases/tag/Linux-aarch64-develop-Release",
         "prerelease": true
       },
       "error": null
