@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-17T11:50:21.932Z",
+  "checkedAt": "2026-12-18T11:30:53.133Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -129,7 +129,7 @@
       "url": "https://github.com/GeniusVentures/SuperGenius",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-17T03:08:03Z",
+      "pushedAt": "2026-12-18T02:50:57Z",
       "updatedAt": "2026-11-20T12:27:44Z",
       "defaultBranch": "main",
       "openIssues": 43,
@@ -148,7 +148,7 @@
       "url": "https://github.com/GeniusVentures/GeniusSDK",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-07T20:01:29Z",
+      "pushedAt": "2026-12-18T02:52:14Z",
       "updatedAt": "2026-09-30T18:57:08Z",
       "defaultBranch": "main",
       "openIssues": 3,
