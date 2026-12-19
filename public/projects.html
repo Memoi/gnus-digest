@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNUS projects — Progress across the ecosystem</title>
+<meta name="description" content="Published project status, current work and milestones across the GeniusVentures ecosystem.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="projects-page">
+<main>
+  <nav aria-label="Main navigation"><a href="./">Overview</a><a href="projects.html" aria-current="page">Projects</a><a href="foundations.html">Foundations</a><a href="liquidity.html">GNUS liquidity</a><a href="holders.html">GNUS holders</a><a href="release.html">Mainnet release</a><a href="archive.html">Archive</a></nav>
+<p class="sub">Published status and current progress across the GeniusVentures ecosystem.</p>
+
+  <h2>Project progress</h2>
+  <p class="section-intro">Explore each project, its current work and its published milestones. Detailed information is available on demand.</p>
+  <div id="projectProgress">
+    <div class="card">Loading public project data…</div>
+  </div>
+
+  <footer>
+    Project information is based on public data published by GeniusVentures.
+  </footer>
+  <div class="totop"><button type="button" id="toTop">↑ Back to top</button></div>
+</main>
+<script src="owner-data.js"></script>
+<script>
+document.getElementById('toTop').addEventListener('click', () =>
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  })
+);
+</script>
+</body>
+</html>

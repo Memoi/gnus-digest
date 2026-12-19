@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNUS foundations — Core repositories</title>
+<meta name="description" content="The four core public repositories supporting the GeniusVentures ecosystem.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="foundations-page">
+<main>
+  <nav aria-label="Main navigation"><a href="./">Overview</a><a href="projects.html">Projects</a><a href="foundations.html" aria-current="page">Foundations</a><a href="liquidity.html">GNUS liquidity</a><a href="holders.html">GNUS holders</a><a href="release.html">Mainnet release</a><a href="archive.html">Archive</a></nav>
+<p class="sub">The core software repositories and components supporting the ecosystem.</p>
+
+  <h2>Core repositories</h2>
+  <p class="section-intro">A high-level overview of the four foundational repositories. Technical details are available on demand.</p>
+  <div id="foundationData">
+    <div class="card">Loading foundation data…</div>
+  </div>
+
+  <footer>
+    Repository information is based on public data published by GeniusVentures.
+  </footer>
+  <div class="totop"><button type="button" id="toTop">↑ Back to top</button></div>
+</main>
+<script src="owner-data.js"></script>
+<script>
+document.getElementById('toTop').addEventListener('click', () =>
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  })
+);
+</script>
+</body>
+</html>

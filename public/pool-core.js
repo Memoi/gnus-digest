@@ -43,7 +43,7 @@
   },
   polygon: {
     label:'Polygon', llama:'polygon', addr:'0x45126b956401daaec92afba2a9953e14b16fb83f',
-    rpcs:['https://polygon-rpc.com','https://polygon-bor-rpc.publicnode.com','https://1rpc.io/matic','https://polygon.drpc.org'],
+    rpcs:['https://polygon.drpc.org','https://1rpc.io/matic','https://polygon-bor-rpc.publicnode.com','https://polygon-rpc.com'],
     quotes:{
       '0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270':{feed:'0xAB594600376Ec9fD91F8e885dADF0CE036862dE0'}, // WMATIC / MATIC-USD
       '0x7ceb23fd6bc0add59e62ac25578270cff1b9f619':{feed:'0xF9680D99D6C9589e2a93a78A04A279e509205945'}, // WETH / ETH-USD
@@ -66,7 +66,7 @@
   },
   bsc: {
     label:'BNB Chain', llama:'bsc', v2fee:0.0025, addr:'0x15804c36a495efb511351e9ef0b211ad8bd8da88',
-    rpcs:['https://bsc-dataseed.binance.org','https://bsc-rpc.publicnode.com','https://1rpc.io/bnb','https://bsc.drpc.org'],
+    rpcs:['https://bsc-rpc.publicnode.com','https://bsc-dataseed.binance.org','https://1rpc.io/bnb','https://bsc.drpc.org'],
     quotes:{
       '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c':{feed:'0x0567f2323251f0aab15c8dfb1967e4e8a7d42aee'}, // WBNB / BNB-USD
       '0x2170ed0880ac9a755fd29b2688956bd959f933f8':{feed:'0x9ef1b8c0e4f7dc8bf5719ea496883dc6401d5b2e'}, // ETH / ETH-USD
@@ -81,6 +81,21 @@
 
   const cleanSym = x => String(x).replace(/[^\w.$\- ]/g, '').slice(0, 24) || '?';   // les symboles viennent de la chaîne : jamais de HTML
 
+  async function timed(ctx, step, fn){
+    const started = Date.now();
+    try {
+      return await fn();
+    } finally {
+      const item = {
+        chain: ctx.chain || 'unknown',
+        step,
+        durationMs: Date.now() - started
+      };
+      (ctx.timings || (ctx.timings = [])).push(item);
+      console.info('[PoolCore timing]', item);
+    }
+  }
+
   async function rpc(method, params, ctx){
   const urls = ctx.urls, n = urls.length, start = ctx._ok || 0;      // on repart du dernier nœud qui a répondu
   const errs = [];
@@ -89,10 +104,11 @@
   for (let k = 0; k < n; k++){
     const idx = (start + k) % n, url = urls[idx];
     const attempt = { chain: ctx.chain || 'unknown', method, url, attempt: k + 1 };
+    const attemptStarted = Date.now();
     try{
       const r = await fetch(url,{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),
-        signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(8000) : undefined});
+        signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ctx.chain === 'polygon' ? 4000 : 8000) : undefined});
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
       if (j.error) throw new Error(j.error.message || JSON.stringify(j.error));
@@ -100,6 +116,7 @@
         throw new Error('Invalid JSON-RPC response: missing result');
       ctx._ok = idx;
       events.push({ ...attempt, event: 'rpcSuccess', status: r.status,
+        durationMs: Date.now() - attemptStarted,
         recovered: errs.length > 0, previousFailures: errs.length });
       if (errs.length) events.push({ ...attempt, event: 'rpcFallback',
         recoveredFailures: errs.length, failedAttempts: [...failedAttempts] });
@@ -108,7 +125,8 @@
       const reason = e.message || String(e);
       const match = reason.match(/^HTTP (\d+)$/);
       const failure = { ...attempt, event: 'rpcFailure',
-        status: match ? Number(match[1]) : null, reason };
+        status: match ? Number(match[1]) : null, reason,
+        durationMs: Date.now() - attemptStarted };
       events.push(failure);
       failedAttempts.push(failure);
       errs.push(url.replace(/^https?:\/\//,'') + ' → ' + reason);
@@ -123,7 +141,14 @@ async function multicall(calls, ctx){
   for (let i=0;i<calls.length;i+=200){
     const chunk = calls.slice(i,i+200);
     const data = ifMC.encodeFunctionData('aggregate3',[chunk.map(c=>[c.target,true,c.iface.encodeFunctionData(c.fn,c.args||[])])]);
+    const chunkStarted = Date.now();
     const res = await rpc('eth_call',[{to:MC3,data},ctx.block],ctx);
+    console.info('[PoolCore timing]', {
+      chain: ctx.chain || 'unknown',
+      step: 'multicall',
+      calls: chunk.length,
+      durationMs: Date.now() - chunkStarted
+    });
     const dec = ifMC.decodeFunctionResult('aggregate3',res)[0];
     dec.forEach((r,j)=>{
       const c = chunk[j];
@@ -149,17 +174,19 @@ async function llamaPrices(slug, addrs){
 }
 
 async function loadPool(ctx){
+  const totalStarted = Date.now();
+  ctx.timings = [];
   const addr = getAddress(ctx.addr.trim().toLowerCase());
-  ctx.block = await rpc('eth_blockNumber',[],ctx);
+  ctx.block = await timed(ctx, 'blockNumber', () => rpc('eth_blockNumber',[],ctx));
 
   ctx.status('Reading pool…');
-  const [t0,t1,fee,spacing,liq,slot0a,res,slot0b,fac,stab] = await multicall([
+  const [t0,t1,fee,spacing,liq,slot0a,res,slot0b,fac,stab] = await timed(ctx, 'poolMetadata', () => multicall([
     {target:addr,iface:ifV3,fn:'token0'},{target:addr,iface:ifV3,fn:'token1'},
     {target:addr,iface:ifV3,fn:'fee'},{target:addr,iface:ifV3,fn:'tickSpacing'},
     {target:addr,iface:ifV3,fn:'liquidity'},{target:addr,iface:ifV3,fn:'slot0'},
     {target:addr,iface:ifV2,fn:'getReserves'},
     {target:addr,iface:ifV3b,fn:'slot0'},
-    {target:addr,iface:ifV2x,fn:'factory'},{target:addr,iface:ifV2x,fn:'stable'}], ctx);
+    {target:addr,iface:ifV2x,fn:'factory'},{target:addr,iface:ifV2x,fn:'stable'}], ctx));
   const slot0 = slot0a || slot0b;
   if (!t0 || !t1) throw new Error("Not a Uniswap v2/v3 pool (token0/token1 not found). A v4 pool needs a different contract.");
   const v3 = !!slot0;
@@ -175,7 +202,7 @@ async function loadPool(ctx){
   [q0,q1].forEach((q,k)=>{ if (q && q.feed){ fIdx[k] = calls.length; calls.push({target:q.feed.toLowerCase(),iface:ifCL,fn:'latestRoundData'}); } });
   let feeIdx = null;
   if (!v3 && fac){ feeIdx = calls.length; calls.push({target:fac[0],iface:ifFac,fn:'getFee',args:[addr, stab ? stab[0] : false]}); }
-  const R = await multicall(calls, ctx);
+  const R = await timed(ctx, 'tokenData', () => multicall(calls, ctx));
   const [d0,s0,d1,s1,b0,b1] = R;
   const usdOf = (q,k) => !q ? null : (q.feed ? (R[fIdx[k]] ? num(R[fIdx[k]][1])/1e8 : null) : (q.usd ?? null));
   const S = {
@@ -187,7 +214,8 @@ async function loadPool(ctx){
     stable: !!(stab && stab[0])
   };
   if (S.usd0 == null || S.usd1 == null){
-    const ps = await llamaPrices(CHAINS[ctx.chain].llama, [tok0, tok1]);
+    const ps = await timed(ctx, 'defiLlamaPrices', () =>
+      llamaPrices(CHAINS[ctx.chain].llama, [tok0, tok1]));
     if (S.usd0 == null) S.usd0 = ps[tok0.toLowerCase()] ?? null;
     if (S.usd1 == null) S.usd1 = ps[tok1.toLowerCase()] ?? null;
   }
@@ -197,10 +225,31 @@ async function loadPool(ctx){
     S.tickCur = slot0.tick;
     S.L = num(liq[0]);
     S.spacing = spacing[0];
-    S.ticks = await loadTicks(addr, S.spacing, ctx, S.tickCur);
+
+    // Pour la synthèse, limiter les ticks à la zone couvrant les deux prix cibles.
+    // Pool Explorer ne transmet pas tickRangePct et conserve donc le chargement complet.
+    if (ctx.tickRange == null && Number.isFinite(Number(ctx.tickRangePct))) {
+      const pct = Math.abs(Number(ctx.tickRangePct));
+      if (pct > 0 && pct < 100) {
+        const delta = Math.max(
+          Math.log1p(pct / 100),
+          -Math.log1p(-pct / 100)
+        ) / Math.log(1.0001);
+        ctx.tickRange = Math.ceil(delta) + Math.max(1, Number(S.spacing) || 1) * 2;
+      }
+    }
+
+    S.ticks = await timed(ctx, 'loadTicksTotal', () =>
+      loadTicks(addr, S.spacing, ctx, S.tickCur));
   } else {
     S.r0 = num(res[0]); S.r1 = num(res[1]);
   }
+  S.timings = [...(ctx.timings || [])];
+  console.info('[PoolCore timing]', {
+    chain: ctx.chain || 'unknown',
+    step: 'loadPoolTotal',
+    durationMs: Date.now() - totalStarted
+  });
   return S;
 }
 
@@ -214,7 +263,8 @@ async function loadTicks(addr, spacing, ctx, tickCur){
   const [wmin, wmax] = tickWordRange(spacing, tickCur, ctx.tickRange);
   const words = [];
   for (let w=wmin; w<=wmax; w++) words.push(w);
-  const bm = await multicall(words.map(w=>({target:addr,iface:ifV3,fn:'tickBitmap',args:[w]})), ctx);
+  const bm = await timed(ctx, 'tickBitmap', () =>
+    multicall(words.map(w=>({target:addr,iface:ifV3,fn:'tickBitmap',args:[w]})), ctx));
   const init = [];
   bm.forEach((r,idx)=>{
     if (!r) return;
@@ -223,9 +273,16 @@ async function loadTicks(addr, spacing, ctx, tickCur){
     for (let b=0;b<256;b++) if ((word >> BigInt(b)) & 1n) init.push((words[idx]*256 + b)*spacing);
   });
   ctx.status(`Reading ${init.length} initialized ticks…`);
-  const data = await multicall(init.map(t=>({target:addr,iface:ifV3,fn:'ticks',args:[t]})), ctx);
+  const data = await timed(ctx, 'initializedTicks', () =>
+    multicall(init.map(t=>({target:addr,iface:ifV3,fn:'ticks',args:[t]})), ctx));
   const ticks = init.map((t,i)=>({tick:t, net: data[i] ? num(data[i].liquidityNet) : 0}));
   ticks.sort((a,b)=>a.tick-b.tick);
+  console.info('[PoolCore timing]', {
+    chain: ctx.chain || 'unknown',
+    step: 'loadTicksSummary',
+    bitmapWords: words.length,
+    initializedTicks: init.length
+  });
   return ticks;
 }
 

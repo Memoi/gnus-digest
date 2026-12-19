@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-18",
+  "repositories": [
+    {
+      "repo": "SuperGenius",
+      "name": "SuperGenius",
+      "branch": "main",
+      "revision": "3ab367ba88e52841144116f1ae5497e60bdc5617",
+      "committed_at": "2026-12-15T21:53:34Z",
+      "submodules": [
+        {
+          "path": "GeniusKDF",
+          "revision": "f93495c27d8dadf689ec73f00ae0a212c71323d2"
+        },
+        {
+          "path": "ProofSystem",
+          "revision": "a107566e745797f821d18d84994d4280b84f1cdc"
+        },
+        {
+          "path": "SGProcessingManager",
+          "revision": "89d161b08f7995e924792ecf900c1ed0e50b58aa"
+        },
+        {
+          "path": "docs",
+          "revision": "c6d8c83426867bc511bef627eb4d27b5d6a7f716"
+        },
+        {
+          "path": "evmrelay",
+          "revision": "5feb77a3a3502a942eb8ae139116718681e03be0"
+        },
+        {
+          "path": "gRPCForSuperGenius",
+          "revision": "fc6fe83a62af5ef55df73d57b81786b861b006ea"
+        }
+      ]
+    },
+    {
+      "repo": "thirdparty",
+      "name": "ThirdParty",
+      "branch": "main",
+      "revision": "c211776e8bd3b8101d763f40a1d946cca049e84b",
+      "committed_at": "2026-10-13T16:31:06Z",
+      "submodules": [
+        {
+          "path": "AsyncIOManager",
+          "revision": "4f448436cc9116de2ad8b2796f83d572cbc5b74e"
+        },
+        {
+          "path": "Boost.DI",
+          "revision": "762361672db3400de55bfb3cd38c94905fcfb87f"
+        },
+        {
+          "path": "GSL",
+          "revision": "bd0d64400cb80c0e2cdf790a2f95650edc087a28"
+        },
+        {
+          "path": "GTest",
+          "revision": "52eb8108c5bdec04579160ae17225d66034bd723"
+        },
+        {
+          "path": "MNN",
+          "revision": "01b6f314493f23570212dd21780744cd7bebf8b8"
+        },
+        {
+          "path": "MoltenVK",
+          "revision": "e97ec49663692b3fe25d20f40fc7789f4d4df4f9"
+        },
+        {
+          "path": "SQLiteModernCpp",
+          "revision": "5290028307270355d4a901a111b1fcb3820c6e7e"
+        },
+        {
+          "path": "Vulkan-Headers",
+          "revision": "e3b1eec08173d6b825cd3ac88c885a63b621504a"
+        },
+        {
+          "path": "Vulkan-Loader",
+          "revision": "5f157b62e333c63260d05d81bf66faa216ab0fb8"
+        },
+        {
+          "path": "boost",
+          "revision": "ab7968a0bbcf574a7859240d1d8443f58ed6f6cf"
+        },
+        {
+          "path": "build/Android/Boost-for-Android",
+          "revision": "c583d2de468c19f4dd4bf78b0cd4460641ce43fd"
+        },
+        {
+          "path": "c-ares",
+          "revision": "3ac47ee46edd8ea40370222f91613fc16c434853"
+        },
+        {
+          "path": "ed25519",
+          "revision": "4c4de7b6df64e6b5e14dfe2ed515c60a8ad2612e"
+        },
+        {
+          "path": "flutter",
+          "revision": "00b0c91f06209d9e4a41f71b7a512d6eb3b9c694"
+        },
+        {
+          "path": "fmt",
+          "revision": "e69e5f977d458f2650bb346dadf2ad30c5320281"
+        },
+        {
+          "path": "gnus_upnp",
+          "revision": "5aec637f45df67924c14b278852c5e08445682ce"
+        },
+        {
+          "path": "hat-trie",
+          "revision": "4fdfc75e75276185eed4b748ea09671601101b8e"
+        },
+        {
+          "path": "ipfs-bitswap-cpp",
+          "revision": "d2ec18afd1ed397c7f5f79945a3da76fca49c1f6"
+        },
+        {
+          "path": "ipfs-lite-cpp",
+          "revision": "6a7e9d005c113e74ef67b217a96346eebb82ebd8"
+        },
+        {
+          "path": "ipfs-pubsub",
+          "revision": "b6eb6268b9500e0dc441eab368f78f24616fa57e"
+        },
+        {
+          "path": "json",
+          "revision": "55f93686c01528224f448c19128836e7df245f72"
+        },
+        {
+          "path": "libp2p",
+          "revision": "755980fee82d9590e14b99d551f0a6a3f38cca17"
+        },
+        {
+          "path": "libsecp256k1",
+          "revision": "1a53f4961f337b4d166c25fce72ef0dc88806618"
+        },
+        {
+          "path": "libssh2",
+          "revision": "a312b43325e3383c865a87bb1d26cb52e3292641"
+        },
+        {
+          "path": "openssl",
+          "revision": "beeeca8b836827484c45137b43d0c1fb2793fe76"
+        },
+        {
+          "path": "protobuf",
+          "revision": "6a6cd88c262ffdb1738167a47d5fcc7a3eb4edac"
+        },
+        {
+          "path": "rapidjson",
+          "revision": "6c32a03254012e42c5c18eee80e3ad32d191ad97"
+        },
+        {
+          "path": "rocksdb",
+          "revision": "449df8cf0322778cd3fb539401e884e44c369c83"
+        },
+        {
+          "path": "shaderc",
+          "revision": "ff84893dd52d28f0b1737d2635733d952013bd9c"
+        },
+        {
+          "path": "snappy",
+          "revision": "6281a07b7e08629884ec93a89fea6e05c62e599c"
+        },
+        {
+          "path": "soralog",
+          "revision": "9e34ec1e40adaca338097cf03404135e0afabb0b"
+        },
+        {
+          "path": "spdlog",
+          "revision": "7e635fca68d014934b4af8a1cf874f63989352b7"
+        },
+        {
+          "path": "sqlite3",
+          "revision": "9617e229fc85c60a91f04a2aa7df5d3795160473"
+        },
+        {
+          "path": "stb",
+          "revision": "ae721c50eaf761660b4f90cc590453cdb0c2acd0"
+        },
+        {
+          "path": "vk-bootstrap",
+          "revision": "556b79b165386f6c1a18362d30f2a076fdaa2778"
+        },
+        {
+          "path": "wallet-core",
+          "revision": "02bd398e213527cd43bd01a584029a3453575c13"
+        },
+        {
+          "path": "xxhash",
+          "revision": "e626a72bc2321cd320e953a0ccf1584cad60f363"
+        },
+        {
+          "path": "yaml-cpp",
+          "revision": "56e3bb550c91fd7005566f19c079cb7a503223cf"
+        },
+        {
+          "path": "zlib",
+          "revision": "3113fa9d9ed4f14dce7ab3ca24a049a252ebebc1"
+        }
+      ]
+    },
+    {
+      "repo": "GeniusSDK",
+      "name": "GeniusSDK",
+      "branch": "main",
+      "revision": "065d05d40cce7f2b4be54e1e6beb83d31831ff3f",
+      "committed_at": "2026-09-30T18:57:00Z",
+      "submodules": [
+        {
+          "path": "build",
+          "revision": "9f5aeaf6534442627807ec257f28e9e6aee665a7"
+        }
+      ]
+    },
+    {
+      "repo": "TokenContracts",
+      "name": "TokenContracts",
+      "branch": "main",
+      "revision": "68b4d83826aee5b047829c2a1db1d2297fbe82fb",
+      "committed_at": "2026-10-02T19:05:03Z",
+      "submodules": [
+        {
+          "path": "ZoKrates",
+          "revision": "9970ecda8f135ba4a0ae6ad6f088842ac85f1d43"
+        },
+        {
+          "path": "erc20-gnus-proxy",
+          "revision": "a78ab52f8983036041fa66887bf210afbda6ffcf"
+        },
+        {
+          "path": "gnus-ai",
+          "revision": "68d6acc072499d50c95b27094ebf2964c1ca9dd0"
+        },
+        {
+          "path": "sushi-assets",
+          "revision": "44baa86c8c3df0f1e3c245ce04addf4f724e6ab0"
+        }
+      ]
+    }
+  ]
+}

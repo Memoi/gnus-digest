@@ -21,7 +21,7 @@
 </head>
 <body class="liquidity-page">
 <main>
-  <nav><a href="./">Digest</a><a href="liquidity.html" aria-current="page">GNUS liquidity</a><a href="holders.html">GNUS holders</a><a href="release.html">Mainnet release</a><a href="archive.html">Archive</a></nav>
+  <nav aria-label="Main navigation"><a href="./">Overview</a><a href="projects.html">Projects</a><a href="foundations.html">Foundations</a><a href="liquidity.html" aria-current="page">GNUS liquidity</a><a href="holders.html">GNUS holders</a><a href="release.html">Mainnet release</a><a href="archive.html">Archive</a></nav>
   <nav class="jump" id="pageJump" aria-label="Sections on this page">
     Jump to: <a href="#section-1">All networks</a> · <a href="#section-2">Daily history</a> · <a href="#section-3">Trading activity</a> · <a href="#section-4">Pool explorer</a>
   </nav>
@@ -204,10 +204,28 @@ function compareCells(k, c, S, pct){
   ];
 }
 function getPool(k, c){
-  const key = k + ':' + c.addr.toLowerCase();
+  const key = k + ':' + c.addr.trim().toLowerCase();
   return POOLS[key] || (POOLS[key] = loadPool({ chain: k, addr: c.addr, urls: c.rpcs, block: 'latest', status: () => {},
     rpcEvents: window.GNUS_RPC_EVENTS })
     .catch(e => { delete POOLS[key]; throw e; }));
+}
+
+// Cache séparé : une pool partielle ne doit jamais remplacer celle de Pool Explorer.
+const OVERVIEW_POOLS = {};
+function getOverviewPool(k, c, pct){
+  const key = k + ':' + c.addr.trim().toLowerCase();
+  if (POOLS[key]) return POOLS[key];
+
+  const overviewKey = key + ':overview:' + String(pct);
+  return OVERVIEW_POOLS[overviewKey] || (OVERVIEW_POOLS[overviewKey] =
+    loadPool({
+      chain: k, addr: c.addr, urls: c.rpcs, block: 'latest',
+      status: () => {}, tickRangePct: pct,
+      rpcEvents: window.GNUS_RPC_EVENTS
+    }).catch(e => {
+      delete OVERVIEW_POOLS[overviewKey];
+      throw e;
+    }));
 }
 async function compareAll(){
   const pct = Math.abs(parseFloat($('cmpPct').value)) || 10;
@@ -220,7 +238,7 @@ async function compareAll(){
     body.append(tr);
     return (async () => {
       try{
-        const S = await getPool(k, c);
+        const S = await getOverviewPool(k, c, pct);
         const cells = compareCells(k, c, S, pct);
         tr.textContent = ''; tr.append(...cells);
         const D = derive(S);
@@ -364,12 +382,15 @@ async function loadTrading(){
   }));
 }
 
-async function go(){
+async function go(useCache = false){
   $('go').disabled = true;
   try{
     const ctx = mainCtx();
-    const S = await loadPool(ctx);
-    POOLS[ctx.chain + ':' + ctx.addr.trim().toLowerCase()] = S;
+    const key = ctx.chain + ':' + ctx.addr.trim().toLowerCase();
+    const S = useCache
+      ? await getPool(ctx.chain, { addr: ctx.addr, rpcs: ctx.urls })
+      : await loadPool(ctx);
+    POOLS[key] = S;
     window.POOL = S;
     render(S);
     setStatus('Up to date (block '+S.block.toLocaleString('en-US')+').');
@@ -387,7 +408,7 @@ function setChain(k){
   $('chain').value = k; $('addr').value = c.addr; $('rpcs').value = c.rpcs.join('\n');
   window.POOL = null; $('info').innerHTML = ''; $('out').innerHTML = '';
 }
-$('chain').onchange = () => { setChain($('chain').value); go(); };
+$('chain').onchange = () => { setChain($('chain').value); go(true); };
 { const q = new URLSearchParams(location.search).get('chain'); setChain(CHAINS[q] ? q : 'ethereum'); }
 document.getElementById('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 go();

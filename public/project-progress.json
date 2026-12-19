@@ -1,0 +1,588 @@
+{
+  "schema_version": 3,
+  "as_of": "2026-12-18",
+  "projects": [
+    {
+      "repo": "genius-ai-boss",
+      "name": "Genius AI Boss",
+      "status": "verifying",
+      "baseline": "C++ business rules and OpenAPI integration are established.",
+      "current": "Refactor Coupling v3.0: Phase 23.2 identity hardening is in integration. Durable payment recovery follows.",
+      "basis": "planning",
+      "roadmap": {
+        "name": "Architecture and integration",
+        "current": "23.2",
+        "phases": [
+          {
+            "id": "19",
+            "title": "Verification baseline",
+            "state": "in_progress",
+            "progress": {
+              "done": 2,
+              "total": 4,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "20",
+            "title": "Shared capability interfaces",
+            "state": "complete",
+            "progress": {
+              "done": 3,
+              "total": 3,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "21",
+            "title": "Component ownership",
+            "state": "complete",
+            "progress": {
+              "done": 4,
+              "total": 4,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "22",
+            "title": "Contract migration",
+            "state": "complete",
+            "progress": {
+              "done": 6,
+              "total": 6,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "23",
+            "title": "Payment and tip rules",
+            "state": "complete",
+            "progress": {
+              "done": 7,
+              "total": 7,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "23.1",
+            "title": "C++ business rules and OpenAPI clients",
+            "state": "verifying",
+            "progress": {
+              "done": 15,
+              "total": 15,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "23.2",
+            "title": "Identity and access hardening",
+            "state": "verifying",
+            "progress": {
+              "done": 9,
+              "total": 9,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "23.3",
+            "title": "Durable payment lifecycle",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "24",
+            "title": "Frontend composition",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "25",
+            "title": "Shared contract closeout",
+            "state": "planned",
+            "progress": null
+          }
+        ]
+      }
+    },
+    {
+      "repo": "GeniusSoftwareManager",
+      "name": "GeniusSoftwareManager",
+      "status": "verifying",
+      "baseline": "The backend quality work is implemented on the review candidate.",
+      "current": "Backend Phase 02.1: verify the combined backend and scaffold changes before integration. The storage adapter is part of this GSM workstream.",
+      "basis": "workstream",
+      "roadmap": {
+        "name": "Backend workstream",
+        "current": "02.1",
+        "phases": [
+          {
+            "id": "1",
+            "title": "Configuration and storage foundation",
+            "state": "verifying",
+            "progress": {
+              "done": 1,
+              "total": 1,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2",
+            "title": "Plugin system",
+            "state": "complete",
+            "progress": {
+              "done": 2,
+              "total": 2,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "02.1",
+            "title": "Backend quality review",
+            "state": "verifying",
+            "progress": {
+              "done": 4,
+              "total": 4,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "3",
+            "title": "Server lifecycle and health",
+            "state": "planned",
+            "progress": null
+          }
+        ]
+      }
+    },
+    {
+      "repo": "GeniusDevAgent",
+      "name": "GeniusDevAgent",
+      "status": "maintained",
+      "baseline": "Shared engineering and review tooling is in use.",
+      "current": "Review workflow improvements are merged. Broader automated repository publication remains under verification.",
+      "basis": "repo",
+      "roadmap": null
+    },
+    {
+      "repo": "GeniusCognitiveSystem",
+      "name": "Genius Cognitive System",
+      "status": "in_progress",
+      "baseline": "The app has a working native-client baseline.",
+      "current": "Phase 04.1: four app plans are complete. The added closeout plan and final verification remain open.",
+      "basis": "candidate",
+      "roadmap": {
+        "name": "App workstream",
+        "current": "4.1",
+        "phases": [
+          {
+            "id": "1",
+            "title": "Foundation",
+            "state": "complete",
+            "progress": {
+              "done": 11,
+              "total": 11,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2",
+            "title": "Spaces and rooms",
+            "state": "complete",
+            "progress": {
+              "done": 5,
+              "total": 5,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "3",
+            "title": "Messaging",
+            "state": "complete",
+            "progress": {
+              "done": 6,
+              "total": 6,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "4",
+            "title": "Membership and invites",
+            "state": "complete",
+            "progress": {
+              "done": 23,
+              "total": 23,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "4.1",
+            "title": "Room-session service",
+            "state": "in_progress",
+            "progress": {
+              "done": 4,
+              "total": 5,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "4.2",
+            "title": "Shared storage rules",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "4.3",
+            "title": "Shared app rules",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "4.4",
+            "title": "Architecture checks",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "5",
+            "title": "Moderation",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "6",
+            "title": "GCS bot",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "7",
+            "title": "Discovery",
+            "state": "planned",
+            "progress": null
+          }
+        ]
+      }
+    },
+    {
+      "repo": "GeniusFunding",
+      "name": "GeniusFunding",
+      "status": "verifying",
+      "baseline": "The Phase 1 app shell and player are implemented on the review candidate.",
+      "current": "App Shell & De-Risk Spikes: audio, native SDK and desktop playback acceptance are still open. Planning records disagree on the Phase 1 plan count.",
+      "basis": "planning",
+      "roadmap": {
+        "name": "App roadmap",
+        "current": "1",
+        "phases": [
+          {
+            "id": "1",
+            "title": "App shell and early validation",
+            "state": "verifying",
+            "progress": {
+              "done": 5,
+              "total": 6,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2",
+            "title": "Catalog publishing and charity registry",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 4,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "3",
+            "title": "Live catalog and games",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 4,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "4",
+            "title": "Processing and payouts",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 3,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "5",
+            "title": "Charity selection",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 2,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "6",
+            "title": "Impact dashboard and store readiness",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 2,
+              "unit": "plans"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repo": "genius-tube",
+      "name": "GeniusTube",
+      "status": "verifying",
+      "baseline": "The native peer, public-media work and desktop build foundation are established.",
+      "current": "Phase 02.2 architecture repair is in draft. Cross-platform integration checks are still needed before merge.",
+      "basis": "planning",
+      "roadmap": {
+        "name": "Product roadmap",
+        "current": "2.2",
+        "phases": [
+          {
+            "id": "0",
+            "title": "Architecture and schemas",
+            "state": "complete",
+            "progress": null
+          },
+          {
+            "id": "1",
+            "title": "Native peer foundation",
+            "state": "complete",
+            "progress": {
+              "done": 10,
+              "total": 10,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2",
+            "title": "Public media",
+            "state": "complete",
+            "progress": {
+              "done": 13,
+              "total": 13,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2.1",
+            "title": "Cross-platform build foundation",
+            "state": "complete",
+            "progress": {
+              "done": 8,
+              "total": 8,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "2.2",
+            "title": "Architecture repair",
+            "state": "verifying",
+            "progress": {
+              "done": 15,
+              "total": 15,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "3",
+            "title": "Creator-side media protection",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "4",
+            "title": "Wallet, device and access",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "5",
+            "title": "SuperGenius entitlement",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "6",
+            "title": "Bridge integration",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "7",
+            "title": "Offline playback and key rotation",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "8",
+            "title": "GCS integration and discovery",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "9",
+            "title": "Production hardening",
+            "state": "planned",
+            "progress": null
+          }
+        ]
+      }
+    },
+    {
+      "repo": "GQHSM",
+      "name": "GQHSM",
+      "status": "in_progress",
+      "baseline": "The existing visual state-machine editor is available.",
+      "current": "Editor modernization is the current direction. No published completion baseline was found.",
+      "basis": "repo",
+      "roadmap": null
+    },
+    {
+      "repo": "GQHSM-CPP",
+      "name": "GQHSM-CPP",
+      "status": "in_progress",
+      "baseline": "The C++ executor and provisional JSON model are implemented.",
+      "current": "The editor and native executor still need an agreed export contract and cross-platform validation.",
+      "basis": "planning",
+      "roadmap": {
+        "name": "Native executor roadmap",
+        "current": "2",
+        "phases": [
+          {
+            "id": "1",
+            "title": "Repository and build",
+            "state": "verifying",
+            "progress": {
+              "done": 4,
+              "total": 4,
+              "unit": "checklist items"
+            }
+          },
+          {
+            "id": "2",
+            "title": "JSON model contract",
+            "state": "in_progress",
+            "progress": {
+              "done": 3,
+              "total": 6,
+              "unit": "checklist items"
+            }
+          },
+          {
+            "id": "3",
+            "title": "Executor",
+            "state": "in_progress",
+            "progress": {
+              "done": 1,
+              "total": 5,
+              "unit": "checklist items"
+            }
+          },
+          {
+            "id": "3A",
+            "title": "Test coverage",
+            "state": "in_progress",
+            "progress": {
+              "done": 7,
+              "total": 9,
+              "unit": "checklist items"
+            }
+          },
+          {
+            "id": "4",
+            "title": "Release readiness",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 3,
+              "unit": "checklist items"
+            }
+          },
+          {
+            "id": "5",
+            "title": "Genius AI Boss integration",
+            "state": "planned",
+            "progress": {
+              "done": 0,
+              "total": 3,
+              "unit": "checklist items"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repo": "GeniusPaymentProcessor",
+      "name": "GeniusPaymentProcessor",
+      "status": "verifying",
+      "baseline": "The implementation workstream records completed plans for the generated client foundation.",
+      "current": "Phase 06: final verification and phase closeout remain open.",
+      "basis": "workstream",
+      "roadmap": {
+        "name": "Implementation workstream",
+        "current": "6",
+        "phases": [
+          {
+            "id": "6",
+            "title": "Shared contracts and generated client foundation",
+            "state": "verifying",
+            "progress": {
+              "done": 9,
+              "total": 10,
+              "unit": "plans"
+            }
+          },
+          {
+            "id": "7",
+            "title": "Card-present payments",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "8",
+            "title": "Payment lifecycle operations",
+            "state": "planned",
+            "progress": null
+          },
+          {
+            "id": "9",
+            "title": "Client migration and closeout",
+            "state": "planned",
+            "progress": null
+          }
+        ]
+      }
+    },
+    {
+      "repo": "openapi-cpp-scaffolding",
+      "name": "OpenAPI C++ Scaffolding",
+      "status": "maintained",
+      "baseline": "The shared C++ server scaffold is implemented and in use.",
+      "current": "Consumer-specific integrations are tracked under their apps. The GSM storage adapter appears under GeniusSoftwareManager.",
+      "basis": "repo",
+      "roadmap": {
+        "name": "Delivery milestones",
+        "current": null,
+        "phases": [
+          {
+            "id": "baseline",
+            "title": "Shared C++ server framework",
+            "state": "complete",
+            "progress": null
+          }
+        ]
+      }
+    }
+  ]
+}
