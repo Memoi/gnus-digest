@@ -170,7 +170,7 @@ function render() {
     return;
   }
 
-  if (!MONTH) {
+  {
     const groups = new Map();
     for (const w of ALL) {
       const key = (w.weekStart || '').slice(0, 7);
@@ -178,12 +178,13 @@ function render() {
       groups.set(key, (groups.get(key) || 0) + 1);
     }
 
-    const title = el('h2', 'Monthly archives');
+    const title = el('h2', MONTH ? 'Browse months' : 'Monthly archives');
     monthsBox.append(title);
     const links = el('div', null, 'chips');
     for (const [key, count] of [...groups.entries()].sort((a, b) => b[0].localeCompare(a[0]))) {
       const a = el('a', fmt(key + '-01', { month: 'long', year: 'numeric' }) + ' · ' + count + ' weeks', 'chip');
-      a.href = 'archive/' + key + '.html';
+      a.href = (MONTH ? '' : 'archive/') + key + '.html';
+      if (key === MONTH) a.setAttribute('aria-current', 'page');
       links.append(a);
     }
     if (links.children.length) monthsBox.append(links);
