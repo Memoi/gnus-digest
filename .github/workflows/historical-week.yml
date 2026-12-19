@@ -1,0 +1,43 @@
+name: Generate historical weekly summary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  historical-summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Generate historical AI summary
+        run: node scripts/generate-historical-week.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG: GeniusVentures
+          TZ_NAME: Europe/Zurich
+          USE_LLM: '1'
+          LLM_URL: ${{ vars.LLM_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_KEY: ${{ secrets.LLM_API_KEY }}
+
+      - name: Commit only the historical archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/archive.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Add AI summary for week of November 30"
+            git push origin main
+          else
+            echo "No archive changes."
+          fi
