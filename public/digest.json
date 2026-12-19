@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:55:31.541Z",
+  "generatedAt": "2026-12-19T15:01:49.825Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
@@ -91,7 +91,7 @@
           "GeniusNetwork: Upgraded: SuperGenius submodule - review fixes (ec513b851..1440813ae); SuperGenius submodule - live-session fixes (02afc635f..ec513b851)",
           "GeniusNetwork: Test work: complete UAT - 2 passed, 0 issues; persist human verification items as UAT"
         ],
-        "summary": "New security threat verification was added and checksum handling was corrected, while numerous reliability improvements such as processing retries, subscription handling, failover mechanisms, blacklist timestamps, and broadcast tweaks were introduced along with extensive testing and documentation."
+        "summary": "The network component received new security verification features, several bug fixes, and extensive updates to its database access and testing procedures. Various upgrades and documentation improvements were also added, including support for new subscriptions and handling of timestamps."
       },
       {
         "name": "Dashboards & investor tools",
@@ -110,7 +110,7 @@
           "gnus-dashboard: Updated: drop the documented mid-payment drop: the probe now stands down during a submit; stand the liveness probe down while the page itself has a…",
           "gnus-dashboard: Updated: probe liveness with a real authorised read, since a revoked wallet still answers pings; ping the wallet every 30 s while connected and re-pair…"
         ],
-        "summary": "Testing documentation was created, UI elements were refined, a variable was renamed for better configuration, and liveness checks were improved with real authorized reads and updated payment probe behavior."
+        "summary": "The dashboard added testing documentation, refined variable naming, and improved its live‑check behavior during payments. User guidance for pairing links was also updated."
       },
       {
         "name": "Cognitive system (AI)",
@@ -129,7 +129,7 @@
           "GeniusCognitiveSystem: Updated: GCS #29 real-shell before/after renders; PR shots for issue 31: smaller centred send icon (+1 more)",
           "GeniusCognitiveSystem: Added: reveal full truncated names via Material tooltip"
         ],
-        "summary": "User interface enhancements included tooltips for truncated names, corrected copy‑to‑clipboard notifications, and centered send icons, plus updated visual renders and screenshots."
+        "summary": "The cognitive system’s send icon was centered and visual updates were added, while tooltips now show full names and copy‑to‑clipboard messages appear correctly. Additional testing and screenshot updates were made."
       },
       {
         "name": "Wallet & apps",
@@ -147,7 +147,7 @@
           "GeniusWallet: Build/release: remove the Codex review request workflow",
           "GeniusWallet: Updated: processing dashboard bridge: gnus_* handler and job submission off the UI thread; start a WalletConnect pairing from geniuswallet://wc links (+2…"
         ],
-        "summary": "Release upload errors were fixed, macOS monitoring was corrected, the release workflow was simplified, processing was moved off the UI thread, and direct WalletConnect pairing support was added."
+        "summary": "The wallet fixed release upload issues, moved processing off the UI thread, and introduced a new WalletConnect pairing link. It also now includes the real app version in its bridge and reports earnings in a new format."
       },
       {
         "name": "SDK & developer tools",
@@ -171,7 +171,7 @@
           "openapi-cpp-scaffolding: Updated: merge the identity security work into the storage read outcome branch; distinguish a missing storage key from a failed read",
           "GeniusSDK: Build/release: use GITHUB_TOKEN for release create/upload steps"
         ],
-        "summary": "An error mapping for repeated idempotency keys was added, memory evaluation findings were documented, and storage read handling was improved to distinguish missing keys from read failures."
+        "summary": "The SDK added handling for repeated key usage errors and improved documentation on memory usage. Identity security handling was merged and storage read outcomes were clarified."
       },
       {
         "name": "Other",
@@ -204,7 +204,7 @@
     "dataThrough": "2026-12-19",
     "complete": false,
     "newcomers": [],
-    "summary": "The week saw a focus on security and reliability across the blockchain network, with new threat verification and several fixes to processing and broadcasting logic. User interfaces were refined, adding tooltips, fixing icon alignment, and improving dashboard testing guides and liveness checks. The wallet application received release process fixes and added support for WalletConnect pairing."
+    "summary": "The week saw a broad set of improvements across the network, wallet, dashboard, and cognitive system components. Security verification and testing were expanded, while user interfaces received visual and usability tweaks. Documentation and release processes were also updated."
   },
   "days": [
     {
@@ -347,9 +347,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 24,
+          "commits": 32,
           "human": 0,
-          "automated": 24,
+          "automated": 32,
           "branches": [
             "main"
           ],
@@ -357,8 +357,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 24,
-              "text": "Automated updates (24 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 32,
+              "text": "Automated updates (32 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -370,7 +370,7 @@
         {
           "name": "Blockchain & network",
           "commits": 22,
-          "automated": 24,
+          "automated": 32,
           "repos": [
             {
               "name": "GeniusNetwork",
@@ -385,7 +385,7 @@
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 24
+              "automated": 32
             }
           ],
           "labels": [
@@ -444,10 +444,10 @@
           ]
         }
       ],
-      "headline": "30 commits across 5 repos in 4 domains: Blockchain & network (added, fixed), Cognitive system (AI) (fixed, test work), Other (updated) +1 more. 24 automated commits (rlp_enodes).",
+      "headline": "30 commits across 5 repos in 4 domains: Blockchain & network (added, fixed), Cognitive system (AI) (fixed, test work), Other (updated) +1 more. 32 automated commits (rlp_enodes).",
       "commits": 30,
-      "automated": 24,
-      "summary": "Security threat verification was added to the network, a checksum issue was corrected, and submodule updates were applied; the cognitive system’s send icon was aligned, processing retries were fixed, and the engineering dashboard was refreshed."
+      "automated": 32,
+      "summary": "New security verification features were added and a verification stamp issue was fixed, while related component updates were applied. The cognitive system’s send icon was centered and a processing channel retry fix was made, and the engineering dashboard was refreshed."
     },
     {
       "date": "2026-12-18",
@@ -614,7 +614,7 @@
       "headline": "10 commits across 3 repos in 3 domains: Cognitive system (AI) (added, fixed), Blockchain & network (updated), SDK & developer tools (docs). 48 automated commits (rlp_enodes).",
       "commits": 10,
       "automated": 48,
-      "summary": "The cognitive system got user‑friendly tooltips and improved copy‑to‑clipboard feedback, visual updates were refreshed, and a small broadcast behavior tweak was made in the blockchain component; memory evaluation findings were documented for the SDK."
+      "summary": "Full names can now be seen via a tooltip and a copy‑to‑clipboard message appears correctly. Documentation about memory usage was added and broadcast behavior was updated."
     },
     {
       "date": "2026-12-17",
@@ -681,9 +681,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 28,
+          "commits": 20,
           "human": 0,
-          "automated": 28,
+          "automated": 20,
           "branches": [
             "main"
           ],
@@ -691,8 +691,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 28,
-              "text": "Automated updates (28 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 20,
+              "text": "Automated updates (20 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -704,7 +704,7 @@
         {
           "name": "Blockchain & network",
           "commits": 4,
-          "automated": 28,
+          "automated": 20,
           "repos": [
             {
               "name": "GeniusNetwork",
@@ -719,7 +719,7 @@
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 28
+              "automated": 20
             }
           ],
           "labels": [
@@ -743,10 +743,10 @@
           ]
         }
       ],
-      "headline": "6 commits across 3 repos in 2 domains: Blockchain & network (docs, added), SDK & developer tools (updated). 28 automated commits (rlp_enodes).",
+      "headline": "6 commits across 3 repos in 2 domains: Blockchain & network (docs, added), SDK & developer tools (updated). 20 automated commits (rlp_enodes).",
       "commits": 6,
-      "automated": 28,
-      "summary": "Documentation was added to capture build details for the network binary, the blockchain node gained subscription handling at startup, and identity security handling was refined in the developer tools."
+      "automated": 20,
+      "summary": "Documentation was added to capture build details and phase planning, and subscription handling was introduced to the network component. Identity security handling was merged into storage reading."
     },
     {
       "date": "2026-12-16",
@@ -872,7 +872,7 @@
       "headline": "18 commits across 2 repos in 2 domains: Blockchain & network (added, fixed), Dashboards & investor tools (test work, refactored). Released SuperGenius test_prioritizeroute.",
       "commits": 18,
       "automated": 0,
-      "summary": "Research planning features were added to the network, and the dashboard received a testing guide, a variable rename, and adjustments to its payment probe behavior."
+      "summary": "New research patterns and phase planning were introduced, and related documentation was updated. The dashboard testing guide was added, a variable was renamed to improve secret handling, and probe behavior during payments was adjusted."
     },
     {
       "date": "2026-12-15",
@@ -1132,7 +1132,7 @@
       "headline": "57 commits across 5 repos in 4 domains: Blockchain & network (added, fixed), Wallet & apps (fixed, build/release), Dashboards & investor tools (updated) +1 more. 4 automated commits (GeniusNetwork, GeniusWallet). 6 CI builds published (GeniusWallet ×6).",
       "commits": 57,
       "automated": 4,
-      "summary": "Security and testing enhancements were added to the network and blockchain, the wallet’s release process was fixed and a direct WalletConnect linking feature was introduced, and the dashboard’s health check was strengthened."
+      "summary": "Security and timing features were added to the network, and several upgrades and test work were performed. The wallet release process was fixed and a new pairing link feature was added, while the dashboard’s live check was improved."
     },
     {
       "date": "2026-12-14",
@@ -1272,7 +1272,7 @@
       "headline": "42 commits across 3 repos in 2 domains: Blockchain & network (added, test work), Dashboards & investor tools (fixed, updated). 4 automated commits (GeniusNetwork).",
       "commits": 42,
       "automated": 4,
-      "summary": "The dashboard UI was polished and new instructions were added for linking the wallet, while the blockchain component received a new database accessor and failover support, and extensive testing and documentation improved network reliability."
+      "summary": "User instructions for pairing were updated and visual restyling issues were fixed. New database access and gap‑closure plans were added, and extensive testing of the network’s swarm behavior was performed."
     },
     {
       "date": "2026-12-13",
@@ -1360,7 +1360,8 @@
       ],
       "headline": "3 commits across 2 repos in 2 domains: Wallet & apps (build/release, updated), Dashboards & investor tools (updated).",
       "commits": 3,
-      "automated": 0
+      "automated": 0,
+      "summary": "The wallet bridge now includes the actual app version and reports earnings in a new format. A stored WalletConnect session is now properly ended when the wallet drops."
     }
   ],
   "archiveWeek": {
@@ -1569,8 +1570,8 @@
   "builder": "v27",
   "prs": {
     "prsOpened": 9,
-    "prsMerged": 8,
-    "prsClosed": 3,
+    "prsMerged": 7,
+    "prsClosed": 2,
     "issuesOpened": 5,
     "issuesClosed": 0,
     "items": [
@@ -1760,28 +1761,6 @@
         "author": "Super-Genius",
         "draft": false,
         "date": "2026-12-13T15:54:59Z"
-      },
-      {
-        "type": "pr",
-        "event": "merged",
-        "repo": "openapi-cpp-scaffolding",
-        "number": 8,
-        "title": "GSM server: adapt to the 02.1 storage API",
-        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/8",
-        "author": "braianxde",
-        "draft": false,
-        "date": "2026-12-12T13:46:53Z"
-      },
-      {
-        "type": "pr",
-        "event": "closed",
-        "repo": "UnityGeniusSDK",
-        "number": 4,
-        "title": "Add generic wallet-connect payout screen to GeniusSDK",
-        "url": "https://github.com/GeniusVentures/UnityGeniusSDK/pull/4",
-        "author": "braianxde",
-        "draft": false,
-        "date": "2026-12-12T13:44:39Z"
       }
     ],
     "openPrs": 30,
@@ -1790,7 +1769,7 @@
     "mergedPrsTotal": 832
   },
   "readiness": {
-    "fetchedAt": "2026-12-19T10:55:37.767Z",
+    "fetchedAt": "2026-12-19T15:01:56.434Z",
     "staleDays": 60,
     "pages": [
       {
@@ -2071,7 +2050,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 470
+        "idleDays": 471
       },
       {
         "repo": "Banxa",
@@ -2111,7 +2090,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 156
+        "idleDays": 157
       },
       {
         "repo": "diamonds-devcontainer",
@@ -2167,16 +2146,16 @@
   },
   "ci": {
     "total": 162,
-    "success": 131,
-    "failure": 31,
-    "rate": 81,
+    "success": 130,
+    "failure": 32,
+    "rate": 80,
     "repos": [
       {
         "name": "rlp_enodes",
         "total": 100,
-        "success": 91,
-        "failure": 9,
-        "rate": 91,
+        "success": 90,
+        "failure": 10,
+        "rate": 90,
         "topFailing": "Update Bootstrap Node Lists"
       },
       {
@@ -2649,6 +2628,6 @@
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
   "telegramPosted": "2026-12-19",
-  "telegramLastHash": "ab0a385f568692c1a661a70d3538ccf6dd4c3647",
+  "telegramLastHash": "fc41b78a3bbfdc52465ce2e70d5feda82e31a62b",
   "telegramWarned": null
 }

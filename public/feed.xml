@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 10:55:31 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:01:49 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Friday 18 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-18</guid>
       <pubDate>Fri, 18 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The cognitive system got user‑friendly tooltips and improved copy‑to‑clipboard feedback, visual updates were refreshed, and a small broadcast behavior tweak was made in the blockchain component; memory evaluation findings were documented for the SDK. Repositories: GeniusCognitiveSystem, SuperGenius, GeniusSDK, rlp_enodes.</description>
+      <description>Full names can now be seen via a tooltip and a copy‑to‑clipboard message appears correctly. Documentation about memory usage was added and broadcast behavior was updated. Repositories: GeniusCognitiveSystem, SuperGenius, GeniusSDK, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 17 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-17</guid>
       <pubDate>Thu, 17 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Documentation was added to capture build details for the network binary, the blockchain node gained subscription handling at startup, and identity security handling was refined in the developer tools. Repositories: GeniusNetwork, SuperGenius, openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>Documentation was added to capture build details and phase planning, and subscription handling was introduced to the network component. Identity security handling was merged into storage reading. Repositories: GeniusNetwork, SuperGenius, openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 16 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Research planning features were added to the network, and the dashboard received a testing guide, a variable rename, and adjustments to its payment probe behavior. Repositories: GeniusNetwork, gnus-dashboard.</description>
+      <description>New research patterns and phase planning were introduced, and related documentation was updated. The dashboard testing guide was added, a variable was renamed to improve secret handling, and probe behavior during payments was adjusted. Repositories: GeniusNetwork, gnus-dashboard.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 15 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-15</guid>
       <pubDate>Tue, 15 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Security and testing enhancements were added to the network and blockchain, the wallet’s release process was fixed and a direct WalletConnect linking feature was introduced, and the dashboard’s health check was strengthened. Repositories: GeniusNetwork, SuperGenius, GeniusWallet, gnus-dashboard, GeniusSDK.</description>
+      <description>Security and timing features were added to the network, and several upgrades and test work were performed. The wallet release process was fixed and a new pairing link feature was added, while the dashboard’s live check was improved. Repositories: GeniusNetwork, SuperGenius, GeniusWallet, gnus-dashboard, GeniusSDK.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 14 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-14</guid>
       <pubDate>Mon, 14 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The dashboard UI was polished and new instructions were added for linking the wallet, while the blockchain component received a new database accessor and failover support, and extensive testing and documentation improved network reliability. Repositories: gnus-dashboard, SuperGenius, GeniusNetwork.</description>
+      <description>User instructions for pairing were updated and visual restyling issues were fixed. New database access and gap‑closure plans were added, and extensive testing of the network’s swarm behavior was performed. Repositories: gnus-dashboard, SuperGenius, GeniusNetwork.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 13 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-13</guid>
       <pubDate>Sun, 13 Dec 2026 23:59:00 GMT</pubDate>
-      <description>3 commits across 2 repos in 2 domains: Wallet &amp; apps (build/release, updated), Dashboards &amp; investor tools (updated). Repositories: GeniusWallet, gnus-dashboard.</description>
+      <description>The wallet bridge now includes the actual app version and reports earnings in a new format. A stored WalletConnect session is now properly ended when the wallet drops. Repositories: GeniusWallet, gnus-dashboard.</description>
     </item>
   </channel>
 </rss>
