@@ -385,6 +385,17 @@ export async function polishWithLLM(digest) {
     week: { from: digest.week.from, to: digest.week.to, commits: digest.week.commits, automated: digest.week.automated, repos: digest.week.repos,
       contributors: digest.week.contributors, releases: digest.week.releases, ciBuilds: digest.week.ciBuilds,
       domains: digest.week.domains.map(g => ({ name: g.name, commits: g.commits, repos: g.repos.map(r => r.name), changes: g.highlights.slice(0, 3) })) },
+    archiveWeek: digest.archiveWeek ? {
+      from: digest.archiveWeek.from, to: digest.archiveWeek.to,
+      commits: digest.archiveWeek.commits, automated: digest.archiveWeek.automated,
+      repos: digest.archiveWeek.repos, contributors: digest.archiveWeek.contributors,
+      releases: digest.archiveWeek.releases, ciBuilds: digest.archiveWeek.ciBuilds,
+      domains: digest.archiveWeek.domains.map(g => ({
+        name: g.name, commits: g.commits,
+        repos: g.repos.map(r => r.name),
+        changes: g.highlights.slice(0, 3)
+      }))
+    } : null,
     days: digest.days.filter(d => d.repos.length || d.releases.length || Object.keys(d.ciBuilds).length).map(d => ({
       date: d.date,
       repos: d.repos.slice(0, 4).map(r => ({ repo: r.name, domain: r.domain, manual: r.human, automated: r.automated,
@@ -407,8 +418,12 @@ export async function polishWithLLM(digest) {
       'Never guess what an acronym or internal name means (for example GQHSM or GCS): copy it exactly as written and do not explain it, ' +
       'and do not call a component \"AI\" unless the data says so. ' +
       'Ignore automated commits and CI builds unless nothing else happened (then mention them in a few words). ' +
-      'Also write a 3-sentence summary of the week. Never invent facts that are not in the data. ' +
-      'Answer in plain text only, no markdown, no JSON, exactly one line per item: first a line "WEEK: <summary>", ' +
+      'Write a separate 3-sentence summary for the current week and, when archiveWeek is present, a separate 3-sentence summary for that completed previous week. ' +
+      'Base the archiveWeek summary primarily on archiveWeek.domains[].changes, naming concrete projects and changes where possible. ' +
+      'Do not use current-week or daily data to describe archiveWeek. ' +
+      'Never confuse the two date ranges and never invent facts that are not in the data. ' +
+      'Answer in plain text only, no markdown, no JSON, exactly one line per item: first a line "WEEK: <current week summary>", ' +
+      'then, if archiveWeek is present, a line "ARCHIVE_WEEK: <completed previous week summary>", ' +
       'then one line "YYYY-MM-DD: <summary>" for each day present in the data. ' +
       'Finally, for each entry of week.domains write one line "DOMAIN <domain name>: <one or two plain sentences on what changed in that domain this week, without mentioning teams>".' },
     { role: 'user', content: JSON.stringify(payload) }];
@@ -435,16 +450,20 @@ export async function polishWithLLM(digest) {
   try { body = JSON.parse(raw); }
   catch { throw new Error(`LLM HTTP ${res.status} from ${res.url} (type=${res.headers.get('content-type')}), not JSON: ${JSON.stringify(raw.slice(0, 120))}`); }
   const txt = body.choices?.[0]?.message?.content || '';
-  let gotWeek = false, gotDays = 0;
+  let gotWeek = false, gotArchiveWeek = false, gotDays = 0;
   for (const line of txt.split('\n')) {
     const dm = line.replace(/^[\s\-*•]+/, '').replace(/\*\*/g, '').match(/^DOMAIN\s+(.+?)\s*:\s*(.+)$/i);
     if (dm) { const g = digest.week.domains.find(x => x.name.toLowerCase() === dm[1].trim().toLowerCase()); if (g) g.summary = dm[2].trim(); continue; }
-    const m = line.replace(/^[\s\-*•]+/, '').replace(/\*\*/g, '').match(/^(WEEK|\d{4}-\d{2}-\d{2})\s*:\s*(.+)$/i);
+    const m = line.replace(/^[\s\-*•]+/, '').replace(/\*\*/g, '').match(/^(WEEK|ARCHIVE_WEEK|\d{4}-\d{2}-\d{2})\s*:\s*(.+)$/i);
     if (!m) continue;
     if (m[1].toUpperCase() === 'WEEK') { digest.week.summary = m[2].trim(); gotWeek = true; }
+    else if (m[1].toUpperCase() === 'ARCHIVE_WEEK') {
+      if (digest.archiveWeek) { digest.archiveWeek.summary = m[2].trim(); gotArchiveWeek = true; }
+    }
     else { const d = digest.days.find(x => x.date === m[1]); if (d) { d.summary = m[2].trim(); gotDays++; } }
   }
   if (!gotWeek && !gotDays) throw new Error('unexpected model reply: ' + JSON.stringify(txt.slice(0, 120)));
+  if (digest.archiveWeek && !gotArchiveWeek) throw new Error('model reply is missing ARCHIVE_WEEK summary');
   return digest;
 }
 
