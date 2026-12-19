@@ -21,7 +21,7 @@ const PAGE = String.raw`<!doctype html>
 </head>
 <body class="archive-page">
 <main>
-<nav><a href="__BASE__">Digest</a><a href="__BASE__liquidity.html">GNUS liquidity</a><a href="__BASE__holders.html">GNUS holders</a><a href="__BASE__release.html">Mainnet release</a><a href="__BASE__archive.html" aria-current="page">Archive</a></nav>
+<nav aria-label="Main navigation"><a href="__BASE__">Overview</a><a href="__BASE__projects.html">Projects</a><a href="__BASE__foundations.html">Foundations</a><a href="__BASE__liquidity.html">GNUS liquidity</a><a href="__BASE__holders.html">GNUS holders</a><a href="__BASE__release.html">Mainnet release</a><a href="__BASE__archive.html" aria-current="page">Archive</a></nav>
 
 <h1 class="sr-only">Archive</h1>
 <h2 id="heading">__TITLE__</h2>
