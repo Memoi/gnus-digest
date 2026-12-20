@@ -3237,3 +3237,46 @@ html:has(body.foundations-page) {
   border-color: #9DBDAA;
   background: #C9DED1;
 }
+
+/* Archive mobile navigation: match global mobile spacing */
+@media (max-width: 600px) {
+  :where(body.archive-page) main > nav[aria-label="Main navigation"] {
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+
+  :where(body.archive-page) main > nav[aria-label="Main navigation"] a {
+    margin-right: 0;
+  }
+}
+
+
+/* Archive mobile navigation: consistent link height */
+@media (max-width: 600px) {
+  :where(body.archive-page) main > nav[aria-label="Main navigation"] a {
+    border-bottom: 2px solid transparent;
+  }
+
+  :where(body.archive-page) main > nav[aria-label="Main navigation"] a[aria-current] {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* Holders and Release mobile navigation: consistent link height */
+@media (max-width: 600px) {
+  :where(body.holders-page, body.release-page) main > nav[aria-label="Main navigation"] a {
+    border-bottom: 2px solid transparent;
+  }
+
+  :where(body.holders-page, body.release-page) main > nav[aria-label="Main navigation"] a[aria-current] {
+    border-bottom-color: var(--accent);
+  }
+}
+
+
+/* Mainnet Release mobile navigation: match Overview and Holders row spacing */
+@media (max-width: 600px) {
+  :where(body.release-page) main > nav[aria-label="Main navigation"] {
+    row-gap: 8px;
+  }
+}
