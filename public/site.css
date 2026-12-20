@@ -1852,10 +1852,16 @@ padding:9px 8px
 
 
 
-:where(body.holders-page) nav.jump {
+body.holders-page main > nav.jump {
 font: 13px/1.8 system-ui, sans-serif;
     color: var(--mute);
     margin: -6px 0 14px;
+}
+
+@media (max-width: 600px) {
+  body.holders-page main > nav.jump {
+    margin-top: -8px;
+  }
 }
 
 
