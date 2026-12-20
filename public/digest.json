@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T22:34:42.645Z",
+  "generatedAt": "2026-12-20T10:59:45.629Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-12-14",
     "to": "2026-12-20",
-    "commits": 174,
+    "commits": 186,
     "automated": 108,
     "repos": 9,
     "contributors": 3,
@@ -21,7 +21,7 @@
       },
       {
         "login": "braianxde",
-        "commits": 56,
+        "commits": 59,
         "repos": [
           "GeniusCognitiveSystem",
           "GeniusWallet",
@@ -31,7 +31,7 @@
       },
       {
         "login": "Super-Genius",
-        "commits": 9,
+        "commits": 18,
         "repos": [
           "gnus.github.io",
           "openapi-client-scaffold",
@@ -56,12 +56,12 @@
         "commits": 28
       },
       {
-        "name": "GeniusCognitiveSystem",
-        "commits": 18
+        "name": "openapi-cpp-scaffolding",
+        "commits": 20
       },
       {
-        "name": "openapi-cpp-scaffolding",
-        "commits": 9
+        "name": "GeniusCognitiveSystem",
+        "commits": 19
       }
     ],
     "domains": [
@@ -92,7 +92,7 @@
           "GeniusNetwork: Upgraded: SuperGenius submodule - review fixes (ec513b851..1440813ae); SuperGenius submodule - live-session fixes (02afc635f..ec513b851)",
           "GeniusNetwork: Test work: complete UAT - 2 passed, 0 issues; persist human verification items as UAT"
         ],
-        "summary": "Security threat verification was added, a covered‑digest stamp issue was fixed, and the SuperGenius submodule received review and live‑session bug fixes."
+        "summary": "Security threat verification was added and the digest handling was corrected, and the SuperGenius submodule received review and live‑session improvements."
       },
       {
         "name": "Dashboards & investor tools",
@@ -111,35 +111,16 @@
           "gnus-dashboard: Updated: drop the documented mid-payment drop: the probe now stands down during a submit; stand the liveness probe down while the page itself has a…",
           "gnus-dashboard: Updated: probe liveness with a real authorised read, since a revoked wallet still answers pings; ping the wallet every 30 s while connected and re-pair…"
         ],
-        "summary": "New testing documentation was added, a variable was renamed for secret handling, and the probe behavior during payment submissions was adjusted."
-      },
-      {
-        "name": "Cognitive system (AI)",
-        "commits": 18,
-        "automated": 0,
-        "repos": [
-          {
-            "name": "GeniusCognitiveSystem",
-            "commits": 18,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "GeniusCognitiveSystem: Added: smaller rail icons on mobile; mobile layout with room rail in a drawer",
-          "GeniusCognitiveSystem: Fixed: dispose drawer forms on unmount, not at route pop; show the room's display name in the message hint, not its id (+3 more)",
-          "GeniusCognitiveSystem: Test work: visible seeded flow, no debug banner, caret shot in composer PR shots; whole-app PR shots for issue #31 with real SDK fonts",
-          "GeniusCognitiveSystem: Updated: gcs-29 mobile rail icon shots; GCS #29 real-shell before/after renders"
-        ],
-        "summary": "Smaller icons and a drawer layout were introduced for mobile, drawer forms were fixed to dispose correctly, and UI screenshots and test work were added."
+        "summary": "End‑to‑end testing documentation was added, a funding variable was renamed for proper secret handling, and the liveness probe was adjusted to pause during submissions."
       },
       {
         "name": "SDK & developer tools",
-        "commits": 12,
+        "commits": 23,
         "automated": 0,
         "repos": [
           {
             "name": "openapi-cpp-scaffolding",
-            "commits": 9,
+            "commits": 20,
             "automated": 0
           },
           {
@@ -154,12 +135,31 @@
           }
         ],
         "highlights": [
-          "openapi-cpp-scaffolding: Added: typed HandlerResult contract and typed dispatch (S-A); map IDEMPOTENCY_KEY_REUSED envelope to HTTP 409 (D-02)",
-          "openapi-cpp-scaffolding: Fixed: declare 400 validation error on login and refresh in the authoritative contract; distinguish storage read failure from absence in…",
-          "openapi-cpp-scaffolding: Refactored: migrate orphaned twin to typed handlers from the authoritative GSM spec; migrate handlers and generator template to typed results…",
-          "openapi-client-scaffold: Build/release: mirror 400 validation error declaration from the authoritative contract"
+          "openapi-cpp-scaffolding: Fixed: pin every hinted Boost component including headers (PR-gate W-2 closure); boundary-regex dotdot rejection and resolved-path provenance…",
+          "openapi-cpp-scaffolding: Updated: answer the RolePage pagination envelope from roles_list; factor the users list pagination into shared helpers",
+          "openapi-cpp-scaffolding: Added: standalone build-tree codegen redirect and configure-time pre-generation; dual-mode root CMakeLists with standalone bootstrap…",
+          "openapi-cpp-scaffolding: Fixed: close recheck residuals in standalone bootstrap (review W-1/W-2); permit build-tree default in generated-root source guard (+5 more)"
         ],
-        "summary": "Typed handler result contracts and dispatch logic were added, validation errors for login and refresh were fixed, and handlers were refactored to use typed results."
+        "summary": "Boost libraries were pinned and pagination helpers were updated, and a new standalone build configuration with dual‑mode CMake support was introduced."
+      },
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 19,
+        "automated": 0,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 19,
+            "automated": 0
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Added: smaller rail icons on mobile; mobile layout with room rail in a drawer",
+          "GeniusCognitiveSystem: Fixed: gcs-29 space name fix shots; dispose drawer forms on unmount, not at route pop (+4 more)",
+          "GeniusCognitiveSystem: Test work: visible seeded flow, no debug banner, caret shot in composer PR shots; whole-app PR shots for issue #31 with real SDK fonts",
+          "GeniusCognitiveSystem: Updated: gcs-29 mobile rail icon shots; GCS #29 real-shell before/after renders"
+        ],
+        "summary": "Mobile UI received smaller rail icons and a drawer layout, several bugs around space naming and drawer disposal were fixed, and visual test assets were added."
       },
       {
         "name": "Wallet & apps",
@@ -177,7 +177,7 @@
           "GeniusWallet: Build/release: remove the Codex review request workflow",
           "GeniusWallet: Updated: processing dashboard bridge: gnus_* handler and job submission off the UI thread; start a WalletConnect pairing from geniuswallet://wc links (+2…"
         ],
-        "summary": "Release upload errors and macOS Sentry installation were fixed, a review workflow was removed, processing was moved off the UI thread, and WalletConnect linking was enabled."
+        "summary": "Release upload permissions and macOS Sentry setup were fixed, an unnecessary review workflow was removed, and the wallet now supports WalletConnect links with background job handling."
       },
       {
         "name": "Other",
@@ -197,22 +197,112 @@
       }
     ],
     "byType": {
-      "added": 24,
-      "fixed": 24,
-      "tests": 23,
-      "updated": 41,
-      "build": 9,
+      "fixed": 31,
+      "updated": 43,
+      "added": 26,
       "refactored": 3,
-      "upgraded": 4,
-      "docs": 46
+      "docs": 47,
+      "tests": 23,
+      "build": 9,
+      "upgraded": 4
     },
-    "headline": "174 commits by 3 contributors across 9 repos. Most active: GeniusNetwork (69), SuperGenius (38), gnus-dashboard (28). Plus 108 automated commits. 1 release published. 6 CI builds published.",
-    "dataThrough": "2026-12-19",
+    "headline": "186 commits by 3 contributors across 9 repos. Most active: GeniusNetwork (69), SuperGenius (38), gnus-dashboard (28). Plus 108 automated commits. 1 release published. 6 CI builds published.",
+    "dataThrough": "2026-12-20",
     "complete": false,
     "newcomers": [],
-    "summary": "This week the blockchain and network components received new security verification features, bug fixes, and submodule upgrades. Dashboard tools were improved with fresh testing documentation, a variable rename, and adjusted probe behavior during payments. The AI system added smaller mobile icons and layout tweaks, the SDK introduced typed contracts and validation fixes, the wallet app resolved release upload issues and added background processing and WalletConnect support, and the engineering dashboard was refreshed."
+    "summary": "This week saw a burst of activity across the platform with 186 code changes, a new release, and several CI builds. Security threat verification was added to the network layer, the SDK received Boost library pinning and a new standalone build setup, and the wallet added WalletConnect linking while fixing release upload issues. The AI interface got mobile UI tweaks and visual test assets, and the engineering dashboard was refreshed."
   },
   "days": [
+    {
+      "date": "2026-12-20",
+      "repos": [
+        {
+          "name": "openapi-cpp-scaffolding",
+          "domain": "SDK & developer tools",
+          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
+          "commits": 4,
+          "human": 4,
+          "automated": 0,
+          "branches": [
+            "develop",
+            "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation",
+            "fix/88-roles-list-pagination",
+            "qa/persona-walkthrough-fixset-merge"
+          ],
+          "items": [
+            {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 2,
+              "text": "Fixed: pin every hinted Boost component including headers (PR-gate W-2 closure); boundary-regex dotdot rejection and resolved-path provenance (PR-gate review)"
+            },
+            {
+              "type": "updated",
+              "label": "updated",
+              "count": 2,
+              "text": "Updated: answer the RolePage pagination envelope from roles_list; factor the users list pagination into shared helpers"
+            }
+          ]
+        },
+        {
+          "name": "rlp_enodes",
+          "domain": "Blockchain & network",
+          "url": "https://github.com/GeniusVentures/rlp_enodes",
+          "commits": 24,
+          "human": 0,
+          "automated": 24,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 24,
+              "text": "Automated updates (24 commits), e.g. update Base bootstrap nodes [skip ci]"
+            }
+          ]
+        }
+      ],
+      "releases": [],
+      "ciBuilds": {},
+      "contributors": 2,
+      "domains": [
+        {
+          "name": "SDK & developer tools",
+          "commits": 4,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "openapi-cpp-scaffolding",
+              "commits": 4,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "fixed",
+            "updated"
+          ]
+        },
+        {
+          "name": "Blockchain & network",
+          "commits": 0,
+          "automated": 24,
+          "repos": [
+            {
+              "name": "rlp_enodes",
+              "commits": 0,
+              "automated": 24
+            }
+          ],
+          "labels": []
+        }
+      ],
+      "headline": "4 commits across 1 repo in 1 domain: SDK & developer tools (fixed, updated). 24 automated commits (rlp_enodes).",
+      "commits": 4,
+      "automated": 24,
+      "summary": "The SDK was updated to lock down Boost libraries and improve pagination handling, while no visible changes were made to the blockchain node code."
+    },
     {
       "date": "2026-12-19",
       "repos": [
@@ -260,11 +350,49 @@
           ]
         },
         {
+          "name": "openapi-cpp-scaffolding",
+          "domain": "SDK & developer tools",
+          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
+          "commits": 14,
+          "human": 14,
+          "automated": 0,
+          "branches": [
+            "develop",
+            "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation"
+          ],
+          "items": [
+            {
+              "type": "added",
+              "label": "added",
+              "count": 4,
+              "text": "Added: standalone build-tree codegen redirect and configure-time pre-generation; dual-mode root CMakeLists with standalone bootstrap (PROJECT_IS_TOP_LEVEL) (+2 more)"
+            },
+            {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 7,
+              "text": "Fixed: close recheck residuals in standalone bootstrap (review W-1/W-2); permit build-tree default in generated-root source guard (+5 more)"
+            },
+            {
+              "type": "refactored",
+              "label": "refactored",
+              "count": 2,
+              "text": "Refactored: migrate orphaned twin to typed handlers from the authoritative GSM spec; migrate handlers and generator template to typed results (S-B)"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 1,
+              "text": "Docs: document verified standalone build commands and dual-mode entry"
+            }
+          ]
+        },
+        {
           "name": "GeniusCognitiveSystem",
           "domain": "Cognitive system (AI)",
           "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
-          "commits": 11,
-          "human": 11,
+          "commits": 12,
+          "human": 12,
           "automated": 0,
           "branches": [
             "evidence/gcs-29-room-rail",
@@ -283,8 +411,8 @@
             {
               "type": "fixed",
               "label": "fixed",
-              "count": 5,
-              "text": "Fixed: dispose drawer forms on unmount, not at route pop; show the room's display name in the message hint, not its id (+3 more)"
+              "count": 6,
+              "text": "Fixed: gcs-29 space name fix shots; dispose drawer forms on unmount, not at route pop (+4 more)"
             },
             {
               "type": "tests",
@@ -297,37 +425,6 @@
               "label": "updated",
               "count": 2,
               "text": "Updated: gcs-29 mobile rail icon shots; GCS #29 real-shell before/after renders"
-            }
-          ]
-        },
-        {
-          "name": "openapi-cpp-scaffolding",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
-          "commits": 7,
-          "human": 7,
-          "automated": 0,
-          "branches": [
-            "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 2,
-              "text": "Added: typed HandlerResult contract and typed dispatch (S-A); map IDEMPOTENCY_KEY_REUSED envelope to HTTP 409 (D-02)"
-            },
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 3,
-              "text": "Fixed: declare 400 validation error on login and refresh in the authoritative contract; distinguish storage read failure from absence in generated handlers (review W-3) (+1 more)"
-            },
-            {
-              "type": "refactored",
-              "label": "refactored",
-              "count": 2,
-              "text": "Refactored: migrate orphaned twin to typed handlers from the authoritative GSM spec; migrate handlers and generator template to typed results (S-B)"
             }
           ]
         },
@@ -442,31 +539,13 @@
           ]
         },
         {
-          "name": "Cognitive system (AI)",
-          "commits": 11,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "GeniusCognitiveSystem",
-              "commits": 11,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "fixed",
-            "test work",
-            "updated"
-          ]
-        },
-        {
           "name": "SDK & developer tools",
-          "commits": 8,
+          "commits": 15,
           "automated": 0,
           "repos": [
             {
               "name": "openapi-cpp-scaffolding",
-              "commits": 7,
+              "commits": 14,
               "automated": 0
             },
             {
@@ -479,7 +558,26 @@
             "added",
             "fixed",
             "refactored",
+            "docs",
             "build/release"
+          ]
+        },
+        {
+          "name": "Cognitive system (AI)",
+          "commits": 12,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "GeniusCognitiveSystem",
+              "commits": 12,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "added",
+            "fixed",
+            "test work",
+            "updated"
           ]
         },
         {
@@ -498,10 +596,10 @@
           ]
         }
       ],
-      "headline": "42 commits across 6 repos in 4 domains: Blockchain & network (added, fixed), Cognitive system (AI) (added, fixed), SDK & developer tools (added, fixed) +1 more. 48 automated commits (rlp_enodes).",
-      "commits": 42,
+      "headline": "50 commits across 6 repos in 4 domains: Blockchain & network (added, fixed), SDK & developer tools (added, fixed), Cognitive system (AI) (added, fixed) +1 more. 48 automated commits (rlp_enodes).",
+      "commits": 50,
       "automated": 48,
-      "summary": "Security verification features were added to the network component and a submodule received bug fixes, while the AI system introduced smaller mobile icons and layout improvements. The SDK added typed contracts and validation fixes, and a network service fixed backfill retry handling."
+      "summary": "Security verification was added to the network platform and submodule updates were applied, the SDK received a new build configuration and documentation, the AI interface got mobile layout tweaks and bug fixes, and a processing channel issue was resolved in the blockchain component."
     },
     {
       "date": "2026-12-18",
@@ -591,9 +689,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 48,
+          "commits": 28,
           "human": 0,
-          "automated": 48,
+          "automated": 28,
           "branches": [
             "main"
           ],
@@ -601,8 +699,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 48,
-              "text": "Automated updates (48 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 28,
+              "text": "Automated updates (28 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
@@ -632,7 +730,7 @@
         {
           "name": "Blockchain & network",
           "commits": 1,
-          "automated": 48,
+          "automated": 28,
           "repos": [
             {
               "name": "SuperGenius",
@@ -642,7 +740,7 @@
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 48
+              "automated": 28
             }
           ],
           "labels": [
@@ -665,10 +763,10 @@
           ]
         }
       ],
-      "headline": "9 commits across 3 repos in 3 domains: Cognitive system (AI) (added, fixed), Blockchain & network (updated), SDK & developer tools (docs). 48 automated commits (rlp_enodes).",
+      "headline": "9 commits across 3 repos in 3 domains: Cognitive system (AI) (added, fixed), Blockchain & network (updated), SDK & developer tools (docs). 28 automated commits (rlp_enodes).",
       "commits": 9,
-      "automated": 48,
-      "summary": "The AI system added tooltips for full names and fixed the copy‑to‑clipboard toast timing, with new UI screenshots. Network broadcast behavior was updated, and SDK documentation added memory evaluation findings."
+      "automated": 28,
+      "summary": "The AI system now shows full names on hover and improves copy‑to‑clipboard feedback, the blockchain broadcast logic was refined, and the SDK documentation addressed memory‑related issues."
     },
     {
       "date": "2026-12-17",
@@ -681,6 +779,8 @@
           "human": 2,
           "automated": 0,
           "branches": [
+            "develop",
+            "fix/88-roles-list-pagination",
             "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation",
             "qa/persona-walkthrough-fixset-merge"
           ],
@@ -730,25 +830,6 @@
               "text": "Added: stage subscriptions - FullNode listen at DB init, processing channel deferred to post-b…; demote no-op AddRoute re-add logging to trace (03 early-analysis)"
             }
           ]
-        },
-        {
-          "name": "rlp_enodes",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 4,
-          "human": 0,
-          "automated": 4,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 4,
-              "text": "Automated updates (4 commits), e.g. update Base bootstrap nodes [skip ci]"
-            }
-          ]
         }
       ],
       "releases": [],
@@ -758,7 +839,7 @@
         {
           "name": "Blockchain & network",
           "commits": 4,
-          "automated": 4,
+          "automated": 0,
           "repos": [
             {
               "name": "GeniusNetwork",
@@ -769,11 +850,6 @@
               "name": "SuperGenius",
               "commits": 2,
               "automated": 0
-            },
-            {
-              "name": "rlp_enodes",
-              "commits": 0,
-              "automated": 4
             }
           ],
           "labels": [
@@ -797,10 +873,10 @@
           ]
         }
       ],
-      "headline": "6 commits across 3 repos in 2 domains: Blockchain & network (docs, added), SDK & developer tools (updated). 4 automated commits (rlp_enodes).",
+      "headline": "6 commits across 3 repos in 2 domains: Blockchain & network (docs, added), SDK & developer tools (updated).",
       "commits": 6,
-      "automated": 4,
-      "summary": "The SDK merged identity security updates into storage handling and added related documentation, while the network component recorded build provenance. SuperGenius introduced stage subscription handling for full‑node initialization."
+      "automated": 0,
+      "summary": "The SDK merged new identity security handling, the network documented release build provenance, and the blockchain added subscription staging for node initialization."
     },
     {
       "date": "2026-12-16",
@@ -926,7 +1002,7 @@
       "headline": "18 commits across 2 repos in 2 domains: Blockchain & network (added, fixed), Dashboards & investor tools (test work, refactored). Released SuperGenius test_prioritizeroute.",
       "commits": 18,
       "automated": 0,
-      "summary": "The network component added a phase pattern map for research and recorded resolutions, while the dashboard added end‑to‑end testing documentation, renamed a variable, and adjusted probe behavior during payments."
+      "summary": "The network project launched a phase pattern map and recorded research findings, while the dashboard added end‑to‑end testing documentation and adjusted a funding variable."
     },
     {
       "date": "2026-12-15",
@@ -1186,7 +1262,7 @@
       "headline": "57 commits across 5 repos in 4 domains: Blockchain & network (added, fixed), Wallet & apps (fixed, build/release), Dashboards & investor tools (updated) +1 more. 4 automated commits (GeniusNetwork, GeniusWallet). 6 CI builds published (GeniusWallet ×6).",
       "commits": 57,
       "automated": 4,
-      "summary": "The network component recorded phase research and fixed operator issues, SuperGenius added blacklist timestamps and upgraded iOS components, the wallet fixed release upload errors and moved processing off the UI thread while enabling WalletConnect links, and the dashboard updated probe liveness with real authorized reads."
+      "summary": "The network introduced research pattern maps and fixed CI issues, the blockchain added blacklist handling and upgraded graphics, the wallet fixed release upload permissions and enabled WalletConnect links, and the dashboard improved its health probe."
     },
     {
       "date": "2026-12-14",
@@ -1326,96 +1402,7 @@
       "headline": "42 commits across 3 repos in 2 domains: Blockchain & network (added, test work), Dashboards & investor tools (fixed, updated). 4 automated commits (GeniusNetwork).",
       "commits": 42,
       "automated": 4,
-      "summary": "The dashboard refined its styling and updated user instructions for pairing, while the network component fixed gap‑closure plans and added real‑swarm testing documentation. SuperGenius added a global database accessor and performed extensive test work."
-    },
-    {
-      "date": "2026-12-13",
-      "repos": [
-        {
-          "name": "GeniusWallet",
-          "domain": "Wallet & apps",
-          "url": "https://github.com/GeniusVentures/GeniusWallet",
-          "commits": 2,
-          "human": 2,
-          "automated": 0,
-          "branches": [
-            "claude/gsd-dashboard-bridge-milestone-b6a5e7"
-          ],
-          "items": [
-            {
-              "type": "build",
-              "label": "build/release",
-              "count": 1,
-              "text": "Build/release: carry the real app version in the bridge user agent"
-            },
-            {
-              "type": "updated",
-              "label": "updated",
-              "count": 1,
-              "text": "Updated: send gnus_getEarnings jobsProcessed as a base-units string"
-            }
-          ]
-        },
-        {
-          "name": "gnus-dashboard",
-          "domain": "Dashboards & investor tools",
-          "url": "https://github.com/GeniusVentures/gnus-dashboard",
-          "commits": 1,
-          "human": 1,
-          "automated": 0,
-          "branches": [
-            "gsd/dashboard-v1"
-          ],
-          "items": [
-            {
-              "type": "updated",
-              "label": "updated",
-              "count": 1,
-              "text": "Updated: end a stored WalletConnect session the wallet dropped, in a fresh code"
-            }
-          ]
-        }
-      ],
-      "releases": [],
-      "ciBuilds": {},
-      "contributors": 1,
-      "domains": [
-        {
-          "name": "Wallet & apps",
-          "commits": 2,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "GeniusWallet",
-              "commits": 2,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "build/release",
-            "updated"
-          ]
-        },
-        {
-          "name": "Dashboards & investor tools",
-          "commits": 1,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "gnus-dashboard",
-              "commits": 1,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "updated"
-          ]
-        }
-      ],
-      "headline": "3 commits across 2 repos in 2 domains: Wallet & apps (build/release, updated), Dashboards & investor tools (updated).",
-      "commits": 3,
-      "automated": 0,
-      "summary": "The wallet app began including the real app version in its bridge user agent and updated earnings reporting. The dashboard added logic to end stored WalletConnect sessions."
+      "summary": "The dashboard clarified pairing instructions and fixed styling, the blockchain added a global database accessor and new tests, and the network refined gap‑closure plans with added fleet testing documentation."
     }
   ],
   "archiveWeek": {
@@ -1598,13 +1585,13 @@
       }
     ],
     "byType": {
-      "tests": 12,
-      "docs": 18,
       "fixed": 24,
-      "refactored": 4,
-      "build": 6,
+      "tests": 12,
       "updated": 22,
-      "added": 24
+      "refactored": 4,
+      "docs": 18,
+      "added": 24,
+      "build": 6
     },
     "headline": "110 commits by 3 contributors across 8 repos. Most active: openapi-cpp-scaffolding (36), gnus.github.io (27), GeniusCognitiveSystem (19).",
     "dataThrough": "2026-12-13",
@@ -1620,16 +1607,60 @@
       "thirdparty"
     ],
     "releaseItems": [],
-    "summary": "The previous week focused on strengthening developer tools with fixes to authentication handling, updated identity security checks, and added testing documentation. The engineering dashboard was expanded with a public digest view and additional repositories, while the cognitive system saw test enhancements, documentation updates, and bug fixes related to task handling. Across the platform, blockchain research added pattern maps, the wallet app updated version handling and build settings, and dashboard tools refined WalletConnect session handling and visual theming."
+    "summary": "The previous week focused on solidifying the SDK by removing duplicate entries and improving authentication utilities, while also adding a public engineering digest dashboard. The AI system performed extensive test work and fixed a missing enum, and the blockchain component introduced a pattern map and research documentation. Wallet and dashboard updates included version handling in the bridge and improvements to WalletConnect session management."
   },
   "builder": "v27",
   "prs": {
-    "prsOpened": 9,
-    "prsMerged": 8,
+    "prsOpened": 12,
+    "prsMerged": 10,
     "prsClosed": 2,
-    "issuesOpened": 6,
+    "issuesOpened": 7,
     "issuesClosed": 1,
     "items": [
+      {
+        "type": "pr",
+        "event": "opened",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 14,
+        "title": "Develop",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/14",
+        "author": "Super-Genius",
+        "draft": false,
+        "date": "2026-12-20T05:38:36Z"
+      },
+      {
+        "type": "pr",
+        "event": "merged",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 13,
+        "title": "Gsd/phase 23.3 durable payment lifecycle idempotency and reconciliation",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/13",
+        "author": "Super-Genius",
+        "draft": false,
+        "date": "2026-12-20T05:38:07Z"
+      },
+      {
+        "type": "issue",
+        "event": "opened",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 12,
+        "title": "CI: standalone cross-platform build lane for the dual-mode root entry",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/issues/12",
+        "author": "Super-Genius",
+        "draft": false,
+        "date": "2026-12-20T05:21:17Z"
+      },
+      {
+        "type": "pr",
+        "event": "merged",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 11,
+        "title": "Answer the RolePage pagination envelope from the roles list",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/11",
+        "author": "braianxde",
+        "draft": false,
+        "date": "2026-12-20T04:41:03Z"
+      },
       {
         "type": "issue",
         "event": "closed",
@@ -1829,13 +1860,13 @@
         "date": "2026-12-13T15:54:59Z"
       }
     ],
-    "openPrs": 29,
-    "openIssues": 215,
+    "openPrs": 30,
+    "openIssues": 216,
     "closedIssuesTotal": 394,
-    "mergedPrsTotal": 833
+    "mergedPrsTotal": 835
   },
   "readiness": {
-    "fetchedAt": "2026-12-19T22:34:50.386Z",
+    "fetchedAt": "2026-12-20T10:59:51.785Z",
     "staleDays": 60,
     "pages": [
       {
@@ -1910,8 +1941,8 @@
           }
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
-        "statusAgeDays": 72,
-        "editedAgeDays": 72,
+        "statusAgeDays": 73,
+        "editedAgeDays": 73,
         "stale": true,
         "targets": [
           {
@@ -2074,7 +2105,7 @@
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
         "statusAgeDays": null,
-        "editedAgeDays": 72,
+        "editedAgeDays": 73,
         "stale": true,
         "targets": [
           {
@@ -2136,7 +2167,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-20T02:40:15Z",
-        "idleDays": 213
+        "idleDays": 214
       },
       {
         "repo": "gnus-dao",
@@ -2146,7 +2177,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-31T05:32:24Z",
-        "idleDays": 202
+        "idleDays": 203
       },
       {
         "repo": "UnityGeniusSDK",
@@ -2166,7 +2197,7 @@
         "author": "Super-Genius",
         "draft": false,
         "updated": "2026-08-27T23:59:34Z",
-        "idleDays": 113
+        "idleDays": 114
       },
       {
         "repo": "MNN",
@@ -2211,10 +2242,10 @@
     ]
   },
   "ci": {
-    "total": 162,
-    "success": 132,
-    "failure": 30,
-    "rate": 81,
+    "total": 150,
+    "success": 125,
+    "failure": 25,
+    "rate": 83,
     "repos": [
       {
         "name": "rlp_enodes",
@@ -2226,19 +2257,11 @@
       },
       {
         "name": "GeniusWallet",
-        "total": 13,
-        "success": 6,
-        "failure": 7,
-        "rate": 46,
+        "total": 11,
+        "success": 5,
+        "failure": 6,
+        "rate": 45,
         "topFailing": "Codex Review Request"
-      },
-      {
-        "name": "gnus-dashboard",
-        "total": 34,
-        "success": 29,
-        "failure": 5,
-        "rate": 85,
-        "topFailing": "CI"
       },
       {
         "name": "SuperGenius",
@@ -2249,12 +2272,12 @@
         "topFailing": "SuperGenius Tag Build"
       },
       {
-        "name": "GeniusCognitiveSystem",
-        "total": 3,
-        "success": 0,
-        "failure": 3,
-        "rate": 0,
-        "topFailing": "Release Build CI"
+        "name": "gnus-dashboard",
+        "total": 30,
+        "success": 26,
+        "failure": 4,
+        "rate": 87,
+        "topFailing": "CI"
       },
       {
         "name": "GeniusSDK",
@@ -2266,8 +2289,8 @@
       },
       {
         "name": "gnus.github.io",
-        "total": 4,
-        "success": 4,
+        "total": 1,
+        "success": 1,
         "failure": 0,
         "rate": 100,
         "topFailing": null
@@ -2358,12 +2381,12 @@
     }
   ],
   "liquidity": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "networks": 4,
     "total": 4
   },
   "changes": {
-    "since": "2026-12-12",
+    "since": "2026-12-13",
     "readiness": {
       "items": [],
       "trackDeltas": []
@@ -2372,16 +2395,9 @@
       {
         "key": "openIssues",
         "label": "Open issues",
-        "from": 210,
-        "to": 215,
-        "delta": 5
-      },
-      {
-        "key": "openPrs",
-        "label": "Open PRs",
-        "from": 30,
-        "to": 29,
-        "delta": -1
+        "from": 215,
+        "to": 216,
+        "delta": 1
       },
       {
         "key": "closedIssues",
@@ -2394,8 +2410,8 @@
         "key": "mergedPrs",
         "label": "Merged PRs (total)",
         "from": 825,
-        "to": 833,
-        "delta": 8
+        "to": 835,
+        "delta": 10
       }
     ]
   },
@@ -2703,11 +2719,19 @@
       "openPrs": 29,
       "closedIssues": 394,
       "mergedPrs": 833
+    },
+    {
+      "date": "2026-12-20",
+      "commits": 186,
+      "openIssues": 216,
+      "openPrs": 30,
+      "closedIssues": 394,
+      "mergedPrs": 835
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
-  "telegramPosted": "2026-12-19",
-  "telegramLastHash": "d2ff96ea8832b83a790f3ba7b3227bb3e9e95ec6",
+  "telegramPosted": "2026-12-20",
+  "telegramLastHash": "060e6885ea731f419c7dd8268579e380193717ff",
   "telegramWarned": null
 }

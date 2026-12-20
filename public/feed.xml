@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 22:34:42 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:59:45 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Saturday 19 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 23:59:00 GMT</pubDate>
+      <description>Security verification was added to the network platform and submodule updates were applied, the SDK received a new build configuration and documentation, the AI interface got mobile layout tweaks and bug fixes, and a processing channel issue was resolved in the blockchain component. Repositories: GeniusNetwork, openapi-cpp-scaffolding, GeniusCognitiveSystem, SuperGenius, openapi-client-scaffold, gnus.github.io, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Friday 18 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-18</guid>
       <pubDate>Fri, 18 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The AI system added tooltips for full names and fixed the copy‑to‑clipboard toast timing, with new UI screenshots. Network broadcast behavior was updated, and SDK documentation added memory evaluation findings. Repositories: GeniusCognitiveSystem, SuperGenius, GeniusSDK, rlp_enodes.</description>
+      <description>The AI system now shows full names on hover and improves copy‑to‑clipboard feedback, the blockchain broadcast logic was refined, and the SDK documentation addressed memory‑related issues. Repositories: GeniusCognitiveSystem, SuperGenius, GeniusSDK, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 17 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-17</guid>
       <pubDate>Thu, 17 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK merged identity security updates into storage handling and added related documentation, while the network component recorded build provenance. SuperGenius introduced stage subscription handling for full‑node initialization. Repositories: openapi-cpp-scaffolding, GeniusNetwork, SuperGenius, rlp_enodes.</description>
+      <description>The SDK merged new identity security handling, the network documented release build provenance, and the blockchain added subscription staging for node initialization. Repositories: openapi-cpp-scaffolding, GeniusNetwork, SuperGenius.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 16 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The network component added a phase pattern map for research and recorded resolutions, while the dashboard added end‑to‑end testing documentation, renamed a variable, and adjusted probe behavior during payments. Repositories: GeniusNetwork, gnus-dashboard.</description>
+      <description>The network project launched a phase pattern map and recorded research findings, while the dashboard added end‑to‑end testing documentation and adjusted a funding variable. Repositories: GeniusNetwork, gnus-dashboard.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 15 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-15</guid>
       <pubDate>Tue, 15 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The network component recorded phase research and fixed operator issues, SuperGenius added blacklist timestamps and upgraded iOS components, the wallet fixed release upload errors and moved processing off the UI thread while enabling WalletConnect links, and the dashboard updated probe liveness with real authorized reads. Repositories: GeniusNetwork, SuperGenius, GeniusWallet, gnus-dashboard, GeniusSDK.</description>
+      <description>The network introduced research pattern maps and fixed CI issues, the blockchain added blacklist handling and upgraded graphics, the wallet fixed release upload permissions and enabled WalletConnect links, and the dashboard improved its health probe. Repositories: GeniusNetwork, SuperGenius, GeniusWallet, gnus-dashboard, GeniusSDK.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 14 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-14</guid>
       <pubDate>Mon, 14 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The dashboard refined its styling and updated user instructions for pairing, while the network component fixed gap‑closure plans and added real‑swarm testing documentation. SuperGenius added a global database accessor and performed extensive test work. Repositories: gnus-dashboard, SuperGenius, GeniusNetwork.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Sunday 13 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-13</guid>
-      <pubDate>Sun, 13 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The wallet app began including the real app version in its bridge user agent and updated earnings reporting. The dashboard added logic to end stored WalletConnect sessions. Repositories: GeniusWallet, gnus-dashboard.</description>
+      <description>The dashboard clarified pairing instructions and fixed styling, the blockchain added a global database accessor and new tests, and the network refined gap‑closure plans with added fleet testing documentation. Repositories: gnus-dashboard, SuperGenius, GeniusNetwork.</description>
     </item>
   </channel>
 </rss>
