@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 13:24:25 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:53:27 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Monday 21 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 23:59:00 GMT</pubDate>
+      <description>A bug in a data‑processing script was fixed in the blockchain component. The API scaffolding was updated to incorporate pagination fixes for roles and users. Repositories: SuperGenius, openapi-cpp-scaffolding, rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Sunday 20 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-20</guid>
       <pubDate>Sun, 20 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The GeniusCognitiveSystem received fixes to its merge base, UI updates for drawer titles, and test improvements for room selection; openapi-cpp-scaffolding fixed Boost component issues and updated pagination handling; rlp_enodes had further automated updates. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, rlp_enodes.</description>
+      <description>The cognitive system received a merge fix, visual updates to match the palette, and additional mobile layout tests. The API scaffolding was corrected to pin required Boost components and to improve pagination handling. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding, rlp_enodes.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 19 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 23:59:00 GMT</pubDate>
-      <description>GeniusNetwork added security verification, corrected a digest issue, and upgraded its SuperGenius submodule; openapi-cpp-scaffolding introduced a new standalone code generation build and refined handler implementations; GeniusCognitiveSystem added a mobile layout with a room rail and fixed related UI behavior; SuperGenius fixed processing‑channel retry logic. Repositories: GeniusNetwork, openapi-cpp-scaffolding, GeniusCognitiveSystem, SuperGenius, openapi-client-scaffold, gnus.github.io, rlp_enodes.</description>
+      <description>The blockchain platform introduced new security threat verification, corrected a digest stamp issue, and upgraded its submodule with several fixes. The SDK added a standalone code‑generation flow, fixed bootstrap steps, refactored handlers, and added documentation, while the cognitive system added a mobile drawer layout, fixed naming issues, expanded testing, and updated screenshots. Repositories: GeniusNetwork, openapi-cpp-scaffolding, GeniusCognitiveSystem, SuperGenius, gnus.github.io, openapi-client-scaffold.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 18 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-18</guid>
       <pubDate>Fri, 18 Dec 2026 23:59:00 GMT</pubDate>
-      <description>GeniusCognitiveSystem added tooltips for long names, fixed the invite‑copy notification timing, and expanded test coverage; SuperGenius updated its broadcast gating logic; GeniusSDK added documentation on memory evaluation findings. Repositories: GeniusCognitiveSystem, SuperGenius, GeniusSDK.</description>
+      <description>The cognitive system added tooltips for truncated names, fixed a copy‑to‑clipboard notification timing, and expanded test coverage. Documentation was added about memory evaluation in the SDK, and a broadcast update was made in the blockchain component. Repositories: GeniusCognitiveSystem, GeniusSDK, SuperGenius.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 17 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-17</guid>
       <pubDate>Thu, 17 Dec 2026 23:59:00 GMT</pubDate>
-      <description>openapi-cpp-scaffolding merged identity security updates into storage handling; GeniusNetwork documented release build provenance for its live‑session binary; SuperGenius added stage subscriptions for FullNode initialization and deferred processing. Repositories: openapi-cpp-scaffolding, GeniusNetwork, SuperGenius.</description>
+      <description>Stage subscriptions were added to allow full nodes to listen at database initialization and defer processing. The API scaffolding incorporated identity security updates and storage handling changes, and documentation was added for release build provenance in the network component. Repositories: SuperGenius, openapi-cpp-scaffolding, GeniusNetwork.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 16 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 23:59:00 GMT</pubDate>
-      <description>GeniusNetwork introduced a phase pattern map, recorded research resolutions, and updated baseline proof data; the gnus-dashboard added end‑to‑end testing documentation, renamed a variable for secret handling, and changed probe behavior during submissions. Repositories: GeniusNetwork, gnus-dashboard.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Tuesday 15 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-15</guid>
-      <pubDate>Tue, 15 Dec 2026 23:59:00 GMT</pubDate>
-      <description>GeniusNetwork added a pattern map and fixed CI issues while recording test and release steps; SuperGenius added blacklist timestamp handling, upgraded its iOS component, and improved its testing and release token usage; GeniusWallet fixed release upload permissions, removed an unnecessary review workflow, and enabled WalletConnect pairing; the dashboard updated its liveness probe to use real authorized reads. Repositories: GeniusNetwork, SuperGenius, GeniusWallet, gnus-dashboard, GeniusSDK.</description>
+      <description>The network component introduced a new phase pattern map, fixed research resolution tracking, and documented planning milestones. The dashboard added end‑to‑end testing documentation, renamed a variable for secret handling, and adjusted probe behavior during submissions. Repositories: GeniusNetwork, gnus-dashboard.</description>
     </item>
   </channel>
 </rss>
