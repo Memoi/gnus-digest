@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T12:53:27.525Z",
+  "checkedAt": "2026-12-23T12:34:18.889Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -129,7 +129,7 @@
       "url": "https://github.com/GeniusVentures/SuperGenius",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-22T03:49:05Z",
+      "pushedAt": "2026-12-23T05:14:51Z",
       "updatedAt": "2026-11-20T12:27:44Z",
       "defaultBranch": "main",
       "openIssues": 43,
@@ -148,15 +148,15 @@
       "url": "https://github.com/GeniusVentures/GeniusSDK",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-22T09:17:39Z",
+      "pushedAt": "2026-12-23T05:22:33Z",
       "updatedAt": "2026-09-30T18:57:08Z",
       "defaultBranch": "main",
       "openIssues": 3,
       "latestRelease": {
-        "tag": "iOS-arm64-simulator-develop-Release",
-        "name": "iOS develop Release build",
-        "publishedAt": "2026-12-22T09:11:26Z",
-        "url": "https://github.com/GeniusVentures/GeniusSDK/releases/tag/iOS-arm64-simulator-develop-Release",
+        "tag": "iOS-arm64-simulator-develop-Debug",
+        "name": "iOS develop Debug build",
+        "publishedAt": "2026-12-23T05:19:27Z",
+        "url": "https://github.com/GeniusVentures/GeniusSDK/releases/tag/iOS-arm64-simulator-develop-Debug",
         "prerelease": true
       },
       "error": null
@@ -180,10 +180,10 @@
       "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-20T17:46:54Z",
+      "pushedAt": "2026-12-22T21:41:00Z",
       "updatedAt": "2026-10-09T03:58:51Z",
       "defaultBranch": "main",
-      "openIssues": 8,
+      "openIssues": 12,
       "latestRelease": {
         "tag": "Windows-develop-Release",
         "name": "Windows develop Release build",
@@ -212,14 +212,14 @@
       "url": "https://github.com/GeniusVentures/GeniusWallet",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-15T19:42:58Z",
+      "pushedAt": "2026-12-22T20:34:04Z",
       "updatedAt": "2026-11-14T10:51:10Z",
       "defaultBranch": "main",
       "openIssues": 23,
       "latestRelease": {
         "tag": "Linux-aarch64-develop-Release",
         "name": "Linux develop Release build",
-        "publishedAt": "2026-12-15T19:42:59Z",
+        "publishedAt": "2026-12-22T20:34:05Z",
         "url": "https://github.com/GeniusVentures/GeniusWallet/releases/tag/Linux-aarch64-develop-Release",
         "prerelease": true
       },
