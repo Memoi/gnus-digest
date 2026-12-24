@@ -8,15 +8,15 @@
     "SuperGenius@test_prioritizeroute"
   ],
   "milestones": {
-    "SuperGenius|TestNet": {
-      "percent": 100,
-      "open": 0,
-      "closed": 2
-    },
     "GNUS-NEO-SWARM|ELM Vulkan Implementation": {
       "percent": 100,
       "open": 0,
       "closed": 1
+    },
+    "SuperGenius|TestNet": {
+      "percent": 100,
+      "open": 0,
+      "closed": 2
     },
     "libp2p|PrivateNetworks": {
       "percent": 100,
