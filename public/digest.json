@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-25T12:29:02.969Z",
+  "generatedAt": "2026-12-26T11:50:11.239Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-12-21",
     "to": "2026-12-27",
     "commits": 46,
-    "automated": 107,
+    "automated": 108,
     "repos": 7,
     "contributors": 3,
     "contributorList": [
@@ -90,7 +90,7 @@
           "openapi-cpp-scaffolding: Build/release: regenerate the identity twin with the request schema check; regenerate the plugin header after the generator change",
           "openapi-cpp-scaffolding: Updated: the wrapper generation step depends on its generator script; the plugin generator keeps its handler stubs protected for derived classes"
         ],
-        "summary": "The SDK received fixes for PIN sign‑in, role handling and pagination, added new POS role constants, and introduced a standalone build‑tree code generator with dual‑mode CMake support."
+        "summary": "Merged PIN sign‑in changes into the admin identity flow, updated role scope wording, and regenerated identity and plugin components with the new request schema check."
       },
       {
         "name": "Cognitive system (AI)",
@@ -112,7 +112,7 @@
           "GeniusCognitiveSystem: Test work: assert the leave write is persisted; drop the D-CRDT-01 probes; link fmt::fmt into test_gcs_ffi",
           "GeniusCognitiveSystem: Docs: record the Dart native-port leg and the SuperGenius full-tree result; D-CRDT-01 record — ruling verbatim, provenance, root-cause trace,…"
         ],
-        "summary": "Added persistence tests, removed diagnostic probes, linked a formatting library, and documented the Dart native‑port and SuperGenius full‑tree result."
+        "summary": "Added tests to verify data persistence, removed certain probes, linked a formatting library, and documented new native‑port and tree result details."
       },
       {
         "name": "Blockchain & network",
@@ -135,7 +135,7 @@
           "SuperGenius: Fixed: bound retries of unpayable tasks; skip completed tasks before locking",
           "SuperGenius: Fixed: jq issue"
         ],
-        "summary": "Adopted shared GeniusDevAgent rules, fixed task retry logic for unpayable tasks, skipped completed tasks before locking, and corrected a jq issue."
+        "summary": "Adopted shared GeniusDevAgent rules, fixed task retry logic for unpayable jobs, and corrected a jq processing issue."
       },
       {
         "name": "Wallet & apps",
@@ -151,12 +151,12 @@
         "highlights": [
           "GeniusWallet: Fixed: provide Vulkan::Headers via find_package(VulkanHeaders); use static libMoltenVK.a on Apple and skip find_package(Vulkan)"
         ],
-        "summary": "Fixed Vulkan header provisioning and switched to static MoltenVK libraries on Apple platforms."
+        "summary": "Adjusted Vulkan header handling and switched to a static Vulkan library on Apple platforms, skipping the standard Vulkan package lookup."
       },
       {
         "name": "Other",
         "commits": 1,
-        "automated": 4,
+        "automated": 5,
         "repos": [
           {
             "name": "cmaketemplate",
@@ -166,13 +166,13 @@
           {
             "name": "gnus.github.io",
             "commits": 0,
-            "automated": 4
+            "automated": 5
           }
         ],
         "highlights": [
           "cmaketemplate: Fixed: point OSX/iOS Vulkan at static libMoltenVK.a instead of removed xcframework"
         ],
-        "summary": "Corrected the Vulkan static library reference for OSX/iOS builds."
+        "summary": "Redirected macOS/iOS Vulkan linking to use the static libMoltenVK.a library instead of the removed xcframework."
       }
     ],
     "byType": {
@@ -183,13 +183,91 @@
       "added": 1,
       "docs": 2
     },
-    "headline": "46 commits by 3 contributors across 7 repos. Most active: openapi-cpp-scaffolding (28), openapi-client-scaffold (5), GeniusCognitiveSystem (4). Plus 107 automated commits. 38 CI builds published.",
-    "dataThrough": "2026-12-25",
+    "headline": "46 commits by 3 contributors across 7 repos. Most active: openapi-cpp-scaffolding (28), openapi-client-scaffold (5), GeniusCognitiveSystem (4). Plus 108 automated commits. 38 CI builds published.",
+    "dataThrough": "2026-12-26",
     "complete": false,
     "newcomers": [],
-    "summary": "This week the SDK and developer tools received extensive updates, including merging PIN sign‑in changes, adding new role constants, improving pagination helpers, and introducing a standalone build‑tree code generator with dual‑mode CMake support. The Cognitive system added persistence tests, removed diagnostic probes and added documentation for the Dart native‑port and SuperGenius full‑tree result. Blockchain and network components adopted shared agent rules, fixed task retry handling and a jq issue, while the Wallet app switched to static MoltenVK libraries on Apple devices."
+    "summary": "The SDK and developer tools were updated with fixes to the PIN sign‑in flow, request schema checks, and regenerated identity components. The cognitive system added tests for data persistence, removed some probes, and documented new native‑port details. The blockchain network and wallet received shared agent rule adoption, task‑retry fixes, a jq fix, and Vulkan static library adjustments for Apple platforms, while a miscellaneous fix redirected Vulkan linking on macOS/iOS."
   },
   "days": [
+    {
+      "date": "2026-12-26",
+      "repos": [
+        {
+          "name": "rlp_enodes",
+          "domain": "Blockchain & network",
+          "url": "https://github.com/GeniusVentures/rlp_enodes",
+          "commits": 25,
+          "human": 0,
+          "automated": 25,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 25,
+              "text": "Automated updates (25 commits), e.g. update Base bootstrap nodes [skip ci]"
+            }
+          ]
+        },
+        {
+          "name": "gnus.github.io",
+          "domain": "Other",
+          "url": "https://github.com/GeniusVentures/gnus.github.io",
+          "commits": 1,
+          "human": 0,
+          "automated": 1,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 1,
+              "text": "Automated updates (1 commit), e.g. refresh engineering dashboard"
+            }
+          ]
+        }
+      ],
+      "releases": [],
+      "ciBuilds": {},
+      "contributors": 0,
+      "domains": [
+        {
+          "name": "Blockchain & network",
+          "commits": 0,
+          "automated": 25,
+          "repos": [
+            {
+              "name": "rlp_enodes",
+              "commits": 0,
+              "automated": 25
+            }
+          ],
+          "labels": []
+        },
+        {
+          "name": "Other",
+          "commits": 0,
+          "automated": 1,
+          "repos": [
+            {
+              "name": "gnus.github.io",
+              "commits": 0,
+              "automated": 1
+            }
+          ],
+          "labels": []
+        }
+      ],
+      "headline": "26 automated commits (rlp_enodes, gnus.github.io).",
+      "commits": 0,
+      "automated": 26,
+      "summary": "No manual changes were made; only automated tasks ran for the network node utilities and the website."
+    },
     {
       "date": "2026-12-25",
       "repos": [
@@ -255,9 +333,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 25,
+          "commits": 45,
           "human": 0,
-          "automated": 25,
+          "automated": 45,
           "branches": [
             "main"
           ],
@@ -265,8 +343,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 25,
-              "text": "Automated updates (25 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 45,
+              "text": "Automated updates (45 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -320,12 +398,12 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 25,
+          "automated": 45,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 25
+              "automated": 45
             }
           ],
           "labels": []
@@ -344,10 +422,10 @@
           "labels": []
         }
       ],
-      "headline": "11 commits across 2 repos in 1 domain: SDK & developer tools (fixed, test work). 26 automated commits (rlp_enodes, gnus.github.io).",
+      "headline": "11 commits across 2 repos in 1 domain: SDK & developer tools (fixed, test work). 46 automated commits (rlp_enodes, gnus.github.io).",
       "commits": 11,
-      "automated": 26,
-      "summary": "The SDK scaffolding merged PIN sign‑in changes, updated test wording, regenerated the identity twin and plugin header, and adjusted the wrapper generation step."
+      "automated": 46,
+      "summary": "The C++ SDK scaffolding was updated to merge PIN sign‑in changes, adjust role scope wording, and regenerate identity components, while the client scaffold incorporated the same PIN sign‑in contract fix. No other manual changes were made, and the network node utilities and website only ran automated tasks."
     },
     {
       "date": "2026-12-24",
@@ -448,9 +526,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 48,
+          "commits": 30,
           "human": 0,
-          "automated": 48,
+          "automated": 30,
           "branches": [
             "main"
           ],
@@ -458,8 +536,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 48,
-              "text": "Automated updates (48 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 30,
+              "text": "Automated updates (30 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -529,12 +607,12 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 48,
+          "automated": 30,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 48
+              "automated": 30
             }
           ],
           "labels": []
@@ -553,10 +631,10 @@
           "labels": []
         }
       ],
-      "headline": "25 commits across 3 repos in 2 domains: SDK & developer tools (added, fixed), Cognitive system (AI) (test work, docs). 49 automated commits (rlp_enodes, gnus.github.io).",
+      "headline": "25 commits across 3 repos in 2 domains: SDK & developer tools (added, fixed), Cognitive system (AI) (test work, docs). 31 automated commits (rlp_enodes, gnus.github.io).",
       "commits": 25,
-      "automated": 49,
-      "summary": "New POS role constants were added and PIN sign‑in review issues were fixed in the SDK, with the identity twin regenerated; the Cognitive system added a test to ensure leave writes persist and documented the Dart native‑port and SuperGenius full‑tree result."
+      "automated": 31,
+      "summary": "The SDK added new POS role definitions, fixed PIN sign‑in review issues, and regenerated identity files, while the client scaffold mirrored the updated PIN sign‑in and email contracts. The cognitive system added persistence tests and documentation updates, and the network node tools only performed automated actions."
     },
     {
       "date": "2026-12-23",
@@ -596,25 +674,6 @@
               "label": "build/release",
               "count": 1,
               "text": "Build/release: adopt shared GeniusDevAgent rules"
-            }
-          ]
-        },
-        {
-          "name": "rlp_enodes",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 27,
-          "human": 0,
-          "automated": 27,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 27,
-              "text": "Automated updates (27 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -664,19 +723,14 @@
       "contributors": 1,
       "domains": [
         {
-          "name": "Blockchain & network",
+          "name": "SDK & developer tools",
           "commits": 1,
-          "automated": 27,
+          "automated": 0,
           "repos": [
             {
-              "name": "SuperGenius",
+              "name": "GeniusSDK",
               "commits": 1,
               "automated": 0
-            },
-            {
-              "name": "rlp_enodes",
-              "commits": 0,
-              "automated": 27
             }
           ],
           "labels": [
@@ -684,12 +738,12 @@
           ]
         },
         {
-          "name": "SDK & developer tools",
+          "name": "Blockchain & network",
           "commits": 1,
           "automated": 0,
           "repos": [
             {
-              "name": "GeniusSDK",
+              "name": "SuperGenius",
               "commits": 1,
               "automated": 0
             }
@@ -725,10 +779,10 @@
           "labels": []
         }
       ],
-      "headline": "2 commits across 2 repos in 2 domains: Blockchain & network (build/release), SDK & developer tools (build/release). 30 automated commits (rlp_enodes, GNUS-NEO-SWARM, gnus.github.io). 16 CI builds published (GeniusSDK ×16).",
+      "headline": "2 commits across 2 repos in 2 domains: SDK & developer tools (build/release), Blockchain & network (build/release). 3 automated commits (GNUS-NEO-SWARM, gnus.github.io). 16 CI builds published (GeniusSDK ×16).",
       "commits": 2,
-      "automated": 30,
-      "summary": "Both the SDK and the SuperGenius blockchain component adopted shared GeniusDevAgent build rules."
+      "automated": 3,
+      "summary": "Both the SDK and the blockchain core adopted shared GeniusDevAgent rules. No other manual work occurred, and the swarm component and website only had automated activity."
     },
     {
       "date": "2026-12-22",
@@ -944,7 +998,7 @@
       "headline": "6 commits across 4 repos in 4 domains: SDK & developer tools (fixed, updated), Wallet & apps (fixed), Other (fixed) +1 more. 2 automated commits (gnus.github.io, GeniusCognitiveSystem). 22 CI builds published (SuperGenius ×16, GeniusWallet ×6).",
       "commits": 6,
       "automated": 2,
-      "summary": "The SDK switched to static MoltenVK libraries on Apple and merged recent updates; the Wallet app fixed Vulkan header provisioning and also moved to static MoltenVK; the blockchain fixed retry logic for unpayable tasks and skipped completed tasks; the Other template corrected the Vulkan static library path for OSX/iOS."
+      "summary": "The SDK and wallet were adjusted to use static Vulkan libraries on Apple platforms, and the blockchain core improved task retry handling. Additionally, the build template was corrected to point macOS/iOS Vulkan to the static library."
     },
     {
       "date": "2026-12-21",
@@ -1033,7 +1087,7 @@
       "headline": "2 commits across 2 repos in 2 domains: SDK & developer tools (updated), Blockchain & network (fixed).",
       "commits": 2,
       "automated": 0,
-      "summary": "The SDK incorporated a QA fixset for pagination handling; the blockchain fixed a jq processing issue."
+      "summary": "The SDK incorporated pagination fixes for roles and users, and the blockchain component resolved a jq processing issue."
     },
     {
       "date": "2026-12-20",
@@ -1160,288 +1214,7 @@
       "headline": "9 commits across 2 repos in 2 domains: Cognitive system (AI) (fixed, upgraded), SDK & developer tools (fixed, updated). 3 automated commits (GeniusCognitiveSystem).",
       "commits": 9,
       "automated": 3,
-      "summary": "The Cognitive system merged base changes, upgraded the UI palette, and added tests for room selection with updated mobile drawer screenshots; the SDK pinned Boost components, updated pagination helpers, and improved role page handling."
-    },
-    {
-      "date": "2026-12-19",
-      "repos": [
-        {
-          "name": "GeniusNetwork",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/GeniusNetwork",
-          "commits": 19,
-          "human": 19,
-          "automated": 0,
-          "branches": [
-            "dev_persisprocresults"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 1,
-              "text": "Added: add/update security threat verification"
-            },
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 2,
-              "text": "Fixed: correct covered_digest stamp (drop self-referential VERIFICATION.md from covered list); disposition CR-01/CR-02 as fixed (review remediation)"
-            },
-            {
-              "type": "upgraded",
-              "label": "upgraded",
-              "count": 2,
-              "text": "Upgraded: SuperGenius submodule - review fixes (ec513b851..1440813ae); SuperGenius submodule - live-session fixes (02afc635f..ec513b851)"
-            },
-            {
-              "type": "tests",
-              "label": "test work",
-              "count": 2,
-              "text": "Test work: complete UAT - 2 passed, 0 issues; persist human verification items as UAT"
-            },
-            {
-              "type": "docs",
-              "label": "docs",
-              "count": 12,
-              "text": "Docs: complete dagsync-reliability phase 03 - milestone v2.4 phases complete (UAT 2/2, securi…; canonicalize verification status to passed (UAT 2/2, operator-confirmed) (+10 more)"
-            }
-          ]
-        },
-        {
-          "name": "openapi-cpp-scaffolding",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
-          "commits": 14,
-          "human": 14,
-          "automated": 0,
-          "branches": [
-            "develop",
-            "fix/admin-identity",
-            "fix/pos-role-permissions",
-            "fix/server-pin-login",
-            "fix/server-spec-values",
-            "fix/tenancy-status",
-            "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 4,
-              "text": "Added: standalone build-tree codegen redirect and configure-time pre-generation; dual-mode root CMakeLists with standalone bootstrap (PROJECT_IS_TOP_LEVEL) (+2 more)"
-            },
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 7,
-              "text": "Fixed: close recheck residuals in standalone bootstrap (review W-1/W-2); permit build-tree default in generated-root source guard (+5 more)"
-            },
-            {
-              "type": "refactored",
-              "label": "refactored",
-              "count": 2,
-              "text": "Refactored: migrate orphaned twin to typed handlers from the authoritative GSM spec; migrate handlers and generator template to typed results (S-B)"
-            },
-            {
-              "type": "docs",
-              "label": "docs",
-              "count": 1,
-              "text": "Docs: document verified standalone build commands and dual-mode entry"
-            }
-          ]
-        },
-        {
-          "name": "GeniusCognitiveSystem",
-          "domain": "Cognitive system (AI)",
-          "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
-          "commits": 12,
-          "human": 12,
-          "automated": 0,
-          "branches": [
-            "evidence/gcs-29-room-rail",
-            "fix/gcs-29-room-rail-names",
-            "gsd/phase-04.1-room-session-service",
-            "fix/gcs-mobile-shell-drawer",
-            "fix/31-composer-send-behavior"
-          ],
-          "items": [
-            {
-              "type": "added",
-              "label": "added",
-              "count": 2,
-              "text": "Added: mobile layout with room rail in a drawer; smaller rail icons on mobile"
-            },
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 6,
-              "text": "Fixed: gcs-29 space name fix shots; dispose drawer forms on unmount, not at route pop (+4 more)"
-            },
-            {
-              "type": "tests",
-              "label": "test work",
-              "count": 2,
-              "text": "Test work: visible seeded flow, no debug banner, caret shot in composer PR shots; whole-app PR shots for issue #31 with real SDK fonts"
-            },
-            {
-              "type": "updated",
-              "label": "updated",
-              "count": 2,
-              "text": "Updated: gcs-29 mobile rail icon shots; GCS #29 real-shell before/after renders"
-            }
-          ]
-        },
-        {
-          "name": "SuperGenius",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/SuperGenius",
-          "commits": 3,
-          "human": 3,
-          "automated": 0,
-          "branches": [
-            "dev_prioritizeroute",
-            "dev_processloop",
-            "develop"
-          ],
-          "items": [
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 3,
-              "text": "Fixed: processing-channel head backfill retries until accepted (CR-02 review fix); broadcaster no-address branch reports failure (CR-01 review fix) (+1 more)"
-            }
-          ]
-        },
-        {
-          "name": "openapi-client-scaffold",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-client-scaffold",
-          "commits": 1,
-          "human": 1,
-          "automated": 0,
-          "branches": [
-            "fix/admin-identity",
-            "fix/server-pin-login",
-            "gsd/phase-23.2-identity-security-hardening"
-          ],
-          "items": [
-            {
-              "type": "build",
-              "label": "build/release",
-              "count": 1,
-              "text": "Build/release: mirror 400 validation error declaration from the authoritative contract"
-            }
-          ]
-        },
-        {
-          "name": "gnus.github.io",
-          "domain": "Other",
-          "url": "https://github.com/GeniusVentures/gnus.github.io",
-          "commits": 1,
-          "human": 0,
-          "automated": 1,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 1,
-              "text": "Automated updates (1 commit), e.g. refresh engineering dashboard"
-            }
-          ]
-        }
-      ],
-      "releases": [],
-      "ciBuilds": {},
-      "contributors": 3,
-      "domains": [
-        {
-          "name": "Blockchain & network",
-          "commits": 22,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "GeniusNetwork",
-              "commits": 19,
-              "automated": 0
-            },
-            {
-              "name": "SuperGenius",
-              "commits": 3,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "fixed",
-            "upgraded",
-            "test work",
-            "docs"
-          ]
-        },
-        {
-          "name": "SDK & developer tools",
-          "commits": 15,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "openapi-cpp-scaffolding",
-              "commits": 14,
-              "automated": 0
-            },
-            {
-              "name": "openapi-client-scaffold",
-              "commits": 1,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "fixed",
-            "refactored",
-            "docs",
-            "build/release"
-          ]
-        },
-        {
-          "name": "Cognitive system (AI)",
-          "commits": 12,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "GeniusCognitiveSystem",
-              "commits": 12,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "added",
-            "fixed",
-            "test work",
-            "updated"
-          ]
-        },
-        {
-          "name": "Other",
-          "commits": 0,
-          "automated": 1,
-          "repos": [
-            {
-              "name": "gnus.github.io",
-              "commits": 0,
-              "automated": 1
-            }
-          ],
-          "labels": []
-        }
-      ],
-      "headline": "49 commits across 5 repos in 3 domains: Blockchain & network (added, fixed), SDK & developer tools (added, fixed), Cognitive system (AI) (added, fixed). 1 automated commit (gnus.github.io).",
-      "commits": 49,
-      "automated": 1,
-      "summary": "The blockchain added security threat verification, corrected a digest stamp, and upgraded the SuperGenius submodule; the SDK introduced a standalone build‑tree code generator, dual‑mode CMake, fixed bootstrap issues, and added documentation; the Cognitive system added a mobile layout with a room rail, fixed space name handling, and expanded tests and visual updates; the blockchain also fixed processing‑channel retry behavior."
+      "summary": "The cognitive system merged a base update, refreshed its UI drawer styling, and added tests for room selection, while the SDK tightened Boost component pinning and refined pagination handling."
     }
   ],
   "archiveWeek": {
@@ -1665,12 +1438,12 @@
         "prerelease": false
       }
     ],
-    "summary": "The previous week focused on strengthening the blockchain and network layer with new security threat verification, fixing digest stamps, and updating the SuperGenius submodule with several fixes. SDK and developer tools added comprehensive Boost component pinning, enhanced pagination, and introduced a standalone build‑tree code generator with dual‑mode CMake configuration. Wallet and apps addressed release upload errors, updated the processing dashboard bridge, and added WalletConnect pairing support, while the Cognitive system merged base changes, refreshed UI palette, and expanded mobile drawer tests."
+    "summary": "The blockchain network received security verification features, corrected digest handling, and an updated SuperGenius submodule with several fixes. The SDK and developer tools added extensive Boost component pinning, improved pagination handling, and introduced a standalone code generation workflow with dual‑mode CMake support. The cognitive system and wallet apps were refined with merged fixes, UI scaffold upgrades, enhanced testing for room selection, and new WalletConnect linking, while dashboard tools added testing documentation and adjusted probe behavior."
   },
   "builder": "v27",
   "prs": {
-    "prsOpened": 10,
-    "prsMerged": 8,
+    "prsOpened": 7,
+    "prsMerged": 7,
     "prsClosed": 0,
     "issuesOpened": 11,
     "issuesClosed": 1,
@@ -1916,17 +1689,6 @@
         "author": "Super-Genius",
         "draft": false,
         "date": "2026-12-19T19:59:54Z"
-      },
-      {
-        "type": "pr",
-        "event": "merged",
-        "repo": "GeniusCognitiveSystem",
-        "number": 34,
-        "title": "Chat invites: show copy success only after the clipboard write succeeds",
-        "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem/pull/34",
-        "author": "braianxde",
-        "draft": false,
-        "date": "2026-12-18T16:23:22Z"
       }
     ],
     "openPrs": 30,
@@ -1935,16 +1697,267 @@
     "mergedPrsTotal": 839
   },
   "readiness": {
-    "fetchedAt": "2026-12-25T12:29:10.478Z",
+    "fetchedAt": "2026-12-26T11:50:17.943Z",
     "staleDays": 60,
     "pages": [
       {
         "key": "release-status",
-        "error": "raw fetch 503"
+        "url": "https://docs.gnus.ai/about-gnus.ai/release-status/",
+        "source": "about-gnus.ai/release-status.md",
+        "statusDate": "October 8, 2026",
+        "tracks": [
+          {
+            "kind": "table",
+            "name": "Current status",
+            "summary": "",
+            "items": [
+              {
+                "label": "SuperGenius mainnet implementation",
+                "statusText": "Complete",
+                "status": "done",
+                "detail": "The core mainnet implementation is finished, as confirmed by project leadership. This is not a claim of a public launch, third-party security certification, or performance at production scale."
+              },
+              {
+                "label": "SuperGenius public mainnet",
+                "statusText": "Not launched",
+                "status": "todo",
+                "detail": "Public activation is intentionally held until initial AI applications and integrations are ready."
+              },
+              {
+                "label": "Genius Cognitive System (GCS)",
+                "statusText": "Application and integration work in progress",
+                "status": "progress",
+                "detail": "GCS supplies the cognitive architecture: Semantic Core, Expert Language Models (ELMs), routing, governed memory (GAML), and verification. A documented subsystem does not by itself establish deployment status."
+              },
+              {
+                "label": "Genius AI Boss and other launch applications",
+                "statusText": "Launch preparation in progress",
+                "status": "progress",
+                "detail": "Application readiness and integration are prerequisites for the coordinated public launch."
+              },
+              {
+                "label": "GNUS token contracts on EVM networks",
+                "statusText": "Separate from SuperGenius mainnet activation",
+                "status": "other",
+                "detail": "Deployed EVM contracts must not be confused with activation of the native SuperGenius public mainnet. See Contracts."
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "heading": "GNUS.ai Platform Status",
+            "lines": [
+              "Status date: October 8, 2026",
+              "This page distinguishes completed software implementation from public network activation and the applications being prepared for launch. It is the current release-status reference for docs.gnus.ai."
+            ]
+          },
+          {
+            "heading": "Why mainnet has not launched",
+            "lines": [
+              "The original Q2 2026 public-launch target passed. That date is not an outstanding deadline for finishing the mainnet implementation. GNUS.ai chose to coordinate public activation with GCS, Genius AI Boss, and other applications so the network can launch with useful workloads rather than as infrastructure alone.",
+              "No revised public-launch date is announced here. Integration, validation, deployment operations, and application readiness remain distinct from mainnet code completion."
+            ]
+          },
+          {
+            "heading": "What “complete” does and does not establish",
+            "lines": [
+              "Implementation complete means the mainnet code has reached the project's stated implementation milestone.",
+              "Publicly launched means that the native public mainnet has been activated for its intended users. This has not happened.",
+              "Audited, benchmarked, and production-proven require separate evidence: audit reports with scope and dates, measured performance on named hardware, cross-device verification tests, and actual deployment results. Implementation completion alone does not establish these.",
+              "For technical readers, distinguish three responsibilities:",
+              "GCS determines what cognitive work to perform, which experts or tools to use, what memory and policy apply, and how answers are checked.",
+              "GNUS / SuperGenius supplies the optional distributed execution, peer networking, processing, trust, and settlement infrastructure."
+            ]
+          }
+        ],
+        "lastEdited": "2026-10-08T20:38:00Z",
+        "statusAgeDays": 79,
+        "editedAgeDays": 79,
+        "stale": true,
+        "targets": [
+          {
+            "label": "Q2 2026",
+            "labels": [
+              "Q2 2026"
+            ],
+            "passed": true,
+            "fromStatus": false,
+            "line": "The original Q2 2026 public-launch target passed. That date is not an outstanding deadline for finishing the mainnet implementation. GNUS.ai chose to coordinate public activation with GCS, Genius AI Boss, and other applications so the network can launch with useful workloads rather than as infrastructure alone."
+          }
+        ]
       },
       {
         "key": "public-roadmap",
-        "error": "raw fetch 503"
+        "url": "https://docs.gnus.ai/about-gnus.ai/public-roadmap/",
+        "source": "about-gnus.ai/public-roadmap.md",
+        "statusDate": "",
+        "tracks": [
+          {
+            "kind": "track",
+            "name": "Upcoming public-launch gates",
+            "summary": "These are readiness areas, not completed milestones or dated commitments:",
+            "done": 0,
+            "progress": 0,
+            "todo": 5,
+            "total": 5,
+            "percent": 0,
+            "items": [
+              {
+                "status": "todo",
+                "label": "Complete and validate launch-critical GCS integration and workflows.",
+                "target": ""
+              },
+              {
+                "status": "todo",
+                "label": "Prepare Genius AI Boss and the initial application set for deployment.",
+                "target": ""
+              },
+              {
+                "status": "todo",
+                "label": "Complete the required end-to-end checks for application, network, verification, and settlement paths.",
+                "target": ""
+              },
+              {
+                "status": "todo",
+                "label": "Confirm onboarding, operations, documentation, and support readiness.",
+                "target": ""
+              },
+              {
+                "status": "todo",
+                "label": "Announce and execute public mainnet activation.",
+                "target": ""
+              }
+            ],
+            "note": ""
+          },
+          {
+            "kind": "track",
+            "name": "Historical milestones",
+            "summary": "Historical entries summarize earlier published project milestones. Their checkmarks do not by themselves establish independent audit coverage, current app count, production capacity, or public mainnet status.",
+            "done": 15,
+            "progress": 0,
+            "todo": 1,
+            "total": 16,
+            "percent": 94,
+            "items": [
+              {
+                "status": "done",
+                "label": "As of October 2026 — SuperGenius mainnet implementation complete; public activation held for application readiness.",
+                "target": ""
+              },
+              {
+                "status": "todo",
+                "label": "Q2 2026 (original target) — Public SuperGenius mainnet launch. The date passed; the coordinated public release has not occurred.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q1 2026 — SuperGenius Blockchain Beta Phase 3.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q4 2025 — SuperGenius Blockchain Beta Phase 2 and Security Audits.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q2–Q3 2025 — SuperGenius Blockchain Beta Phase 1 and Security Audits.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q1–Q2 2025 — SuperGenius Blockchain Alpha Phases.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q4 2024 — Official Test Net Launch and release to the public; earlier roadmap reported 200+ games and other apps integrated.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "Q1 2024 — Customer portal complete; presale customers could redeem or buy GNUS tokens for AI/ML processing.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "October 2023 — App user interface development; app enters beta.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "August 2023 — App, mobile wallet, mobile SDK, and desktop app development.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "2021–2022 — COVID-19 pandemic and Russian/Ukrainian war affected development.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "June 2021 — Minimum viable product and original ICO planning.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "May 2021 — Ethereum decentralized application development.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "April 2021 — Hybrid fast/slow blockchain development begins.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "October 2020 — Work begins on the DAG fast blockchain.",
+                "target": ""
+              },
+              {
+                "status": "done",
+                "label": "January 2018 — Blockchain integration with AI processing, sample game, shaders, and SDK development begins.",
+                "target": ""
+              }
+            ],
+            "note": ""
+          }
+        ],
+        "notes": [
+          {
+            "heading": "Current release status — October 2026",
+            "lines": [
+              "SuperGenius mainnet implementation is complete; public mainnet has not launched. GNUS.ai is deliberately coordinating public activation with Genius Cognitive System (GCS), Genius AI Boss, and other initial applications. The original Q2 2026 public-launch target passed; it is not evidence that core mainnet implementation is unfinished. No replacement public-launch date has been announced.",
+              "See Platform Status for the distinction between implementation, public activation, and separate EVM token contracts."
+            ]
+          }
+        ],
+        "lastEdited": "2026-10-08T20:38:00Z",
+        "statusAgeDays": null,
+        "editedAgeDays": 79,
+        "stale": true,
+        "targets": [
+          {
+            "label": "Q2 2026",
+            "labels": [
+              "Q2 2026"
+            ],
+            "passed": true,
+            "fromStatus": false,
+            "line": "SuperGenius mainnet implementation is complete; public mainnet has not launched. GNUS.ai is deliberately coordinating public activation with Genius Cognitive System (GCS), Genius AI Boss, and other initial applications. The original Q2 2026 public-launch target passed; it is not evidence that core mainnet implementation is unfinished. No replacement public-launch date has been announced."
+          },
+          {
+            "label": "Q2 2026",
+            "labels": [
+              "Q2 2026"
+            ],
+            "passed": true,
+            "fromStatus": true,
+            "line": "Q2 2026 (original target) — Public SuperGenius mainnet launch. The date passed; the coordinated public release has not occurred."
+          }
+        ]
       }
     ]
   },
@@ -1965,7 +1978,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 476
+        "idleDays": 477
       },
       {
         "repo": "Banxa",
@@ -1975,7 +1988,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 461
+        "idleDays": 462
       },
       {
         "repo": "gnus-dao-website",
@@ -1985,7 +1998,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-20T02:40:15Z",
-        "idleDays": 219
+        "idleDays": 220
       },
       {
         "repo": "gnus-dao",
@@ -1995,7 +2008,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-31T05:32:24Z",
-        "idleDays": 208
+        "idleDays": 209
       },
       {
         "repo": "UnityGeniusSDK",
@@ -2005,7 +2018,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 162
+        "idleDays": 163
       },
       {
         "repo": "diamonds-devcontainer",
@@ -2015,7 +2028,7 @@
         "author": "Super-Genius",
         "draft": false,
         "updated": "2026-08-27T23:59:34Z",
-        "idleDays": 119
+        "idleDays": 120
       },
       {
         "repo": "MNN",
@@ -2025,7 +2038,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 112
+        "idleDays": 113
       },
       {
         "repo": "SuperGenius",
@@ -2035,7 +2048,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 97
+        "idleDays": 98
       },
       {
         "repo": "GeniusNetwork",
@@ -2045,7 +2058,7 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 85
+        "idleDays": 86
       },
       {
         "repo": "SGProcessingManager",
@@ -2055,31 +2068,23 @@
         "author": "github-actions",
         "draft": false,
         "updated": "2026-10-08T18:32:20Z",
-        "idleDays": 77
+        "idleDays": 78
       }
     ]
   },
   "ci": {
-    "total": 119,
-    "success": 99,
-    "failure": 20,
-    "rate": 83,
+    "total": 117,
+    "success": 98,
+    "failure": 19,
+    "rate": 84,
     "repos": [
       {
         "name": "rlp_enodes",
         "total": 100,
-        "success": 88,
-        "failure": 12,
-        "rate": 88,
+        "success": 87,
+        "failure": 13,
+        "rate": 87,
         "topFailing": "Update Bootstrap Node Lists"
-      },
-      {
-        "name": "GeniusSDK",
-        "total": 7,
-        "success": 3,
-        "failure": 4,
-        "rate": 43,
-        "topFailing": "Ceremony E2E CI"
       },
       {
         "name": "SuperGenius",
@@ -2088,6 +2093,14 @@
         "failure": 3,
         "rate": 25,
         "topFailing": "Release Build CI"
+      },
+      {
+        "name": "GeniusSDK",
+        "total": 4,
+        "success": 2,
+        "failure": 2,
+        "rate": 50,
+        "topFailing": "Ceremony E2E CI"
       },
       {
         "name": "GeniusWallet",
@@ -2099,8 +2112,8 @@
       },
       {
         "name": "gnus.github.io",
-        "total": 5,
-        "success": 5,
+        "total": 6,
+        "success": 6,
         "failure": 0,
         "rate": 100,
         "topFailing": null
@@ -2199,223 +2212,14 @@
     }
   ],
   "liquidity": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "networks": 4,
     "total": 4
   },
   "changes": {
-    "since": "2026-12-18",
+    "since": "2026-12-19",
     "readiness": {
-      "items": [
-        {
-          "type": "removed",
-          "page": "release-status",
-          "section": "Current status",
-          "label": "SuperGenius mainnet implementation",
-          "from": "Complete",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "release-status",
-          "section": "Current status",
-          "label": "SuperGenius public mainnet",
-          "from": "Not launched",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "release-status",
-          "section": "Current status",
-          "label": "Genius Cognitive System (GCS)",
-          "from": "Application and integration work in progress",
-          "fromStatus": "progress"
-        },
-        {
-          "type": "removed",
-          "page": "release-status",
-          "section": "Current status",
-          "label": "Genius AI Boss and other launch applications",
-          "from": "Launch preparation in progress",
-          "fromStatus": "progress"
-        },
-        {
-          "type": "removed",
-          "page": "release-status",
-          "section": "Current status",
-          "label": "GNUS token contracts on EVM networks",
-          "from": "Separate from SuperGenius mainnet activation",
-          "fromStatus": "other"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Upcoming public-launch gates",
-          "label": "Complete and validate launch-critical GCS integration and workflows.",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Upcoming public-launch gates",
-          "label": "Prepare Genius AI Boss and the initial application set for deployment.",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Upcoming public-launch gates",
-          "label": "Complete the required end-to-end checks for application, network, verification, and settlement paths",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Upcoming public-launch gates",
-          "label": "Confirm onboarding, operations, documentation, and support readiness.",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Upcoming public-launch gates",
-          "label": "Announce and execute public mainnet activation.",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "As of October 2026 — SuperGenius mainnet implementation complete; public activation held for applica",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q2 2026 (original target) — Public SuperGenius mainnet launch. The date passed; the coordinated publ",
-          "from": "todo",
-          "fromStatus": "todo"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q1 2026 — SuperGenius Blockchain Beta Phase 3.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q4 2025 — SuperGenius Blockchain Beta Phase 2 and Security Audits.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q2–Q3 2025 — SuperGenius Blockchain Beta Phase 1 and Security Audits.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q1–Q2 2025 — SuperGenius Blockchain Alpha Phases.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q4 2024 — Official Test Net Launch and release to the public; earlier roadmap reported 200+ games an",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "Q1 2024 — Customer portal complete; presale customers could redeem or buy GNUS tokens for AI/ML proc",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "October 2023 — App user interface development; app enters beta.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "August 2023 — App, mobile wallet, mobile SDK, and desktop app development.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "2021–2022 — COVID-19 pandemic and Russian/Ukrainian war affected development.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "June 2021 — Minimum viable product and original ICO planning.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "May 2021 — Ethereum decentralized application development.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "April 2021 — Hybrid fast/slow blockchain development begins.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "October 2020 — Work begins on the DAG fast blockchain.",
-          "from": "done",
-          "fromStatus": "done"
-        },
-        {
-          "type": "removed",
-          "page": "public-roadmap",
-          "section": "Historical milestones",
-          "label": "January 2018 — Blockchain integration with AI processing, sample game, shaders, and SDK development ",
-          "from": "done",
-          "fromStatus": "done"
-        }
-      ],
+      "items": [],
       "trackDeltas": []
     },
     "metrics": [
@@ -2429,23 +2233,16 @@
       {
         "key": "openPrs",
         "label": "Open PRs",
-        "from": 28,
+        "from": 29,
         "to": 30,
-        "delta": 2
-      },
-      {
-        "key": "closedIssues",
-        "label": "Closed issues (total)",
-        "from": 393,
-        "to": 394,
         "delta": 1
       },
       {
         "key": "mergedPrs",
         "label": "Merged PRs (total)",
-        "from": 831,
+        "from": 833,
         "to": 839,
-        "delta": 8
+        "delta": 6
       }
     ]
   },
@@ -2801,11 +2598,19 @@
       "openPrs": 30,
       "closedIssues": 394,
       "mergedPrs": 839
+    },
+    {
+      "date": "2026-12-26",
+      "commits": 46,
+      "openIssues": 225,
+      "openPrs": 30,
+      "closedIssues": 394,
+      "mergedPrs": 839
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
-  "telegramPosted": "2026-12-25",
-  "telegramLastHash": "cd22732550b36cf550e8320ed37568c43c3446ed",
+  "telegramPosted": "2026-12-26",
+  "telegramLastHash": "c762b7b56a6f1d2e0fee211711feee850ba14be2",
   "telegramWarned": null
 }

@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:29:02 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:50:11 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Friday 25 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 23:59:00 GMT</pubDate>
+      <description>The C++ SDK scaffolding was updated to merge PIN sign‑in changes, adjust role scope wording, and regenerate identity components, while the client scaffold incorporated the same PIN sign‑in contract fix. No other manual changes were made, and the network node utilities and website only ran automated tasks. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, rlp_enodes, gnus.github.io.</description>
+    </item>
     <item>
       <title>GNUS digest — Thursday 24 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-24</guid>
       <pubDate>Thu, 24 Dec 2026 23:59:00 GMT</pubDate>
-      <description>New POS role constants were added and PIN sign‑in review issues were fixed in the SDK, with the identity twin regenerated; the Cognitive system added a test to ensure leave writes persist and documented the Dart native‑port and SuperGenius full‑tree result. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, GeniusCognitiveSystem, rlp_enodes, gnus.github.io.</description>
+      <description>The SDK added new POS role definitions, fixed PIN sign‑in review issues, and regenerated identity files, while the client scaffold mirrored the updated PIN sign‑in and email contracts. The cognitive system added persistence tests and documentation updates, and the network node tools only performed automated actions. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, GeniusCognitiveSystem, rlp_enodes, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 23 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-23</guid>
       <pubDate>Wed, 23 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Both the SDK and the SuperGenius blockchain component adopted shared GeniusDevAgent build rules. Repositories: GeniusSDK, SuperGenius, rlp_enodes, GNUS-NEO-SWARM, gnus.github.io.</description>
+      <description>Both the SDK and the blockchain core adopted shared GeniusDevAgent rules. No other manual work occurred, and the swarm component and website only had automated activity. Repositories: GeniusSDK, SuperGenius, GNUS-NEO-SWARM, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 22 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-22</guid>
       <pubDate>Tue, 22 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK switched to static MoltenVK libraries on Apple and merged recent updates; the Wallet app fixed Vulkan header provisioning and also moved to static MoltenVK; the blockchain fixed retry logic for unpayable tasks and skipped completed tasks; the Other template corrected the Vulkan static library path for OSX/iOS. Repositories: GeniusSDK, GeniusWallet, SuperGenius, cmaketemplate, gnus.github.io, GeniusCognitiveSystem.</description>
+      <description>The SDK and wallet were adjusted to use static Vulkan libraries on Apple platforms, and the blockchain core improved task retry handling. Additionally, the build template was corrected to point macOS/iOS Vulkan to the static library. Repositories: GeniusSDK, GeniusWallet, SuperGenius, cmaketemplate, gnus.github.io, GeniusCognitiveSystem.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 21 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-21</guid>
       <pubDate>Mon, 21 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK incorporated a QA fixset for pagination handling; the blockchain fixed a jq processing issue. Repositories: openapi-cpp-scaffolding, SuperGenius.</description>
+      <description>The SDK incorporated pagination fixes for roles and users, and the blockchain component resolved a jq processing issue. Repositories: openapi-cpp-scaffolding, SuperGenius.</description>
     </item>
     <item>
       <title>GNUS digest — Sunday 20 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-20</guid>
       <pubDate>Sun, 20 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The Cognitive system merged base changes, upgraded the UI palette, and added tests for room selection with updated mobile drawer screenshots; the SDK pinned Boost components, updated pagination helpers, and improved role page handling. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Saturday 19 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-19</guid>
-      <pubDate>Sat, 19 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The blockchain added security threat verification, corrected a digest stamp, and upgraded the SuperGenius submodule; the SDK introduced a standalone build‑tree code generator, dual‑mode CMake, fixed bootstrap issues, and added documentation; the Cognitive system added a mobile layout with a room rail, fixed space name handling, and expanded tests and visual updates; the blockchain also fixed processing‑channel retry behavior. Repositories: GeniusNetwork, openapi-cpp-scaffolding, GeniusCognitiveSystem, SuperGenius, openapi-client-scaffold, gnus.github.io.</description>
+      <description>The cognitive system merged a base update, refreshed its UI drawer styling, and added tests for room selection, while the SDK tightened Boost component pinning and refined pagination handling. Repositories: GeniusCognitiveSystem, openapi-cpp-scaffolding.</description>
     </item>
   </channel>
 </rss>
