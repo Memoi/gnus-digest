@@ -1,205 +1,113 @@
 {
-  "generatedAt": "2026-12-27T11:57:12.857Z",
+  "generatedAt": "2026-12-28T14:41:42.629Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
-    "from": "2026-12-21",
-    "to": "2026-12-27",
-    "commits": 46,
-    "automated": 108,
-    "repos": 7,
-    "contributors": 3,
+    "from": "2026-12-28",
+    "to": "2027-01-03",
+    "commits": 3,
+    "automated": 32,
+    "repos": 1,
+    "contributors": 1,
     "contributorList": [
       {
         "login": "braianxde",
-        "commits": 32,
+        "commits": 3,
         "repos": [
-          "openapi-client-scaffold",
-          "openapi-cpp-scaffolding"
-        ]
-      },
-      {
-        "login": "itsafuu",
-        "commits": 9,
-        "repos": [
-          "GeniusSDK",
-          "GeniusWallet",
-          "SuperGenius",
-          "cmaketemplate"
-        ]
-      },
-      {
-        "login": "Super-Genius",
-        "commits": 5,
-        "repos": [
-          "GeniusCognitiveSystem",
           "openapi-cpp-scaffolding"
         ]
       }
     ],
     "unlinkedCommits": 0,
     "releases": 0,
-    "ciBuilds": 38,
+    "ciBuilds": 0,
     "topRepos": [
       {
         "name": "openapi-cpp-scaffolding",
-        "commits": 28
-      },
-      {
-        "name": "openapi-client-scaffold",
-        "commits": 5
-      },
-      {
-        "name": "GeniusCognitiveSystem",
-        "commits": 4
-      },
-      {
-        "name": "GeniusSDK",
-        "commits": 3
-      },
-      {
-        "name": "SuperGenius",
         "commits": 3
       }
     ],
     "domains": [
       {
         "name": "SDK & developer tools",
-        "commits": 36,
+        "commits": 3,
         "automated": 0,
         "repos": [
           {
             "name": "openapi-cpp-scaffolding",
-            "commits": 28,
-            "automated": 0
-          },
-          {
-            "name": "openapi-client-scaffold",
-            "commits": 5,
-            "automated": 0
-          },
-          {
-            "name": "GeniusSDK",
             "commits": 3,
             "automated": 0
           }
         ],
         "highlights": [
-          "openapi-cpp-scaffolding: Fixed: merge the PIN sign-in and request schema check changes into fix/admin-identity; name the scope vocabulary when a created role sends an…",
-          "openapi-cpp-scaffolding: Test work: expect the new wording for a wrong role scope",
-          "openapi-cpp-scaffolding: Build/release: regenerate the identity twin with the request schema check; regenerate the plugin header after the generator change",
-          "openapi-cpp-scaffolding: Updated: the wrapper generation step depends on its generator script; the plugin generator keeps its handler stubs protected for derived classes"
+          "openapi-cpp-scaffolding: Fixed: the dummy login hash is no longer a global shared by the plugins; drop the change callbacks before the plugins are unloaded",
+          "openapi-cpp-scaffolding: Test work: the shutdown tests build on Windows and pass on macOS"
         ],
-        "summary": "The SDK merged PIN sign‑in and request schema changes, regenerated identity components, added new POS role capabilities, and improved pagination handling."
-      },
-      {
-        "name": "Cognitive system (AI)",
-        "commits": 4,
-        "automated": 3,
-        "repos": [
-          {
-            "name": "GeniusCognitiveSystem",
-            "commits": 4,
-            "automated": 1
-          },
-          {
-            "name": "GNUS-NEO-SWARM",
-            "commits": 0,
-            "automated": 2
-          }
-        ],
-        "highlights": [
-          "GeniusCognitiveSystem: Test work: assert the leave write is persisted; drop the D-CRDT-01 probes; link fmt::fmt into test_gcs_ffi",
-          "GeniusCognitiveSystem: Docs: record the Dart native-port leg and the SuperGenius full-tree result; D-CRDT-01 record — ruling verbatim, provenance, root-cause trace,…"
-        ],
-        "summary": "The cognitive system added tests to ensure leave writes persist, removed certain probes, linked a formatting library, and expanded documentation of native ports and results."
+        "summary": "The SDK tools removed a shared dummy login hash and stopped related change notifications, and shutdown tests were improved to compile on Windows and pass on macOS."
       },
       {
         "name": "Blockchain & network",
-        "commits": 3,
-        "automated": 100,
+        "commits": 0,
+        "automated": 32,
         "repos": [
-          {
-            "name": "SuperGenius",
-            "commits": 3,
-            "automated": 0
-          },
           {
             "name": "rlp_enodes",
             "commits": 0,
-            "automated": 100
+            "automated": 32
           }
         ],
-        "highlights": [
-          "SuperGenius: Build/release: adopt shared GeniusDevAgent rules",
-          "SuperGenius: Fixed: bound retries of unpayable tasks; skip completed tasks before locking",
-          "SuperGenius: Fixed: jq issue"
-        ],
-        "summary": "The blockchain network adopted shared agent rules, fixed retry logic for unpayable tasks, and corrected a jq issue."
-      },
-      {
-        "name": "Wallet & apps",
-        "commits": 2,
-        "automated": 0,
-        "repos": [
-          {
-            "name": "GeniusWallet",
-            "commits": 2,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "GeniusWallet: Fixed: provide Vulkan::Headers via find_package(VulkanHeaders); use static libMoltenVK.a on Apple and skip find_package(Vulkan)"
-        ],
-        "summary": "The wallet switched to static Vulkan libraries on Apple platforms and adjusted header provisioning."
-      },
-      {
-        "name": "Other",
-        "commits": 1,
-        "automated": 5,
-        "repos": [
-          {
-            "name": "cmaketemplate",
-            "commits": 1,
-            "automated": 0
-          },
-          {
-            "name": "gnus.github.io",
-            "commits": 0,
-            "automated": 5
-          }
-        ],
-        "highlights": [
-          "cmaketemplate: Fixed: point OSX/iOS Vulkan at static libMoltenVK.a instead of removed xcframework"
-        ],
-        "summary": "The miscellaneous template was updated to reference the static Vulkan library for macOS/iOS instead of a removed framework."
+        "highlights": [],
+        "summary": "The network code only received routine automated updates without visible changes."
       }
     ],
     "byType": {
-      "fixed": 27,
-      "tests": 4,
-      "build": 8,
-      "updated": 4,
-      "added": 1,
-      "docs": 2
+      "fixed": 2,
+      "tests": 1
     },
-    "headline": "46 commits by 3 contributors across 7 repos. Most active: openapi-cpp-scaffolding (28), openapi-client-scaffold (5), GeniusCognitiveSystem (4). Plus 108 automated commits. 38 CI builds published.",
-    "dataThrough": "2026-12-27",
+    "headline": "3 commits by 1 contributor across 1 repo. Most active: openapi-cpp-scaffolding (3). Plus 32 automated commits.",
+    "dataThrough": "2026-12-28",
     "complete": false,
     "newcomers": [],
-    "summary": "This week the SDK and developer tools received extensive updates, including merging PIN sign‑in changes, regenerating identity components, adding new POS role capabilities, and improving pagination handling. The cognitive system added persistence tests, removed some diagnostic probes, linked a formatting library, and expanded its documentation. The blockchain network adopted shared agent rules, fixed task‑retry logic and a jq issue, while the wallet switched to static Vulkan libraries for Apple platforms and a miscellaneous template was corrected for macOS/iOS Vulkan linking."
+    "summary": "This week the SDK tools were updated to stop sharing a dummy login hash between components and to remove related change notifications. Shutdown tests were improved so they now compile on Windows and pass on macOS. The network code only received routine automated updates without visible changes."
   },
   "days": [
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "repos": [
+        {
+          "name": "openapi-cpp-scaffolding",
+          "domain": "SDK & developer tools",
+          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
+          "commits": 3,
+          "human": 3,
+          "automated": 0,
+          "branches": [
+            "fix/clean-shutdown",
+            "fix/clean-shutdown-tests",
+            "fix/tenancy-status"
+          ],
+          "items": [
+            {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 2,
+              "text": "Fixed: the dummy login hash is no longer a global shared by the plugins; drop the change callbacks before the plugins are unloaded"
+            },
+            {
+              "type": "tests",
+              "label": "test work",
+              "count": 1,
+              "text": "Test work: the shutdown tests build on Windows and pass on macOS"
+            }
+          ]
+        },
         {
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 26,
+          "commits": 32,
           "human": 0,
-          "automated": 26,
+          "automated": 32,
           "branches": [
             "main"
           ],
@@ -207,37 +115,53 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 26,
-              "text": "Automated updates (26 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 32,
+              "text": "Automated updates (32 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         }
       ],
       "releases": [],
       "ciBuilds": {},
-      "contributors": 0,
+      "contributors": 1,
       "domains": [
+        {
+          "name": "SDK & developer tools",
+          "commits": 3,
+          "automated": 0,
+          "repos": [
+            {
+              "name": "openapi-cpp-scaffolding",
+              "commits": 3,
+              "automated": 0
+            }
+          ],
+          "labels": [
+            "fixed",
+            "test work"
+          ]
+        },
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 26,
+          "automated": 32,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 26
+              "automated": 32
             }
           ],
           "labels": []
         }
       ],
-      "headline": "26 automated commits (rlp_enodes).",
-      "commits": 0,
-      "automated": 26,
-      "summary": "No manual updates were recorded; only automated processes ran for the blockchain network repository."
+      "headline": "3 commits across 1 repo in 1 domain: SDK & developer tools (fixed, test work). 32 automated commits (rlp_enodes).",
+      "commits": 3,
+      "automated": 32,
+      "summary": "The SDK tools removed a shared dummy login hash and stopped related change notifications, and shutdown tests were made to compile on Windows and succeed on macOS."
     },
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "repos": [
         {
           "name": "rlp_enodes",
@@ -255,6 +179,52 @@
               "label": "automated updates",
               "count": 47,
               "text": "Automated updates (47 commits), e.g. update Base bootstrap nodes [skip ci]"
+            }
+          ]
+        }
+      ],
+      "releases": [],
+      "ciBuilds": {},
+      "contributors": 0,
+      "domains": [
+        {
+          "name": "Blockchain & network",
+          "commits": 0,
+          "automated": 47,
+          "repos": [
+            {
+              "name": "rlp_enodes",
+              "commits": 0,
+              "automated": 47
+            }
+          ],
+          "labels": []
+        }
+      ],
+      "headline": "47 automated commits (rlp_enodes).",
+      "commits": 0,
+      "automated": 47,
+      "summary": "No visible changes were made; only routine automated updates occurred."
+    },
+    {
+      "date": "2026-12-26",
+      "repos": [
+        {
+          "name": "rlp_enodes",
+          "domain": "Blockchain & network",
+          "url": "https://github.com/GeniusVentures/rlp_enodes",
+          "commits": 21,
+          "human": 0,
+          "automated": 21,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 21,
+              "text": "Automated updates (21 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -285,12 +255,12 @@
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 47,
+          "automated": 21,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 47
+              "automated": 21
             }
           ],
           "labels": []
@@ -309,10 +279,10 @@
           "labels": []
         }
       ],
-      "headline": "48 automated commits (rlp_enodes, gnus.github.io).",
+      "headline": "22 automated commits (rlp_enodes, gnus.github.io).",
       "commits": 0,
-      "automated": 48,
-      "summary": "No manual changes were made; automated tasks ran for the blockchain network component and the website repository."
+      "automated": 22,
+      "summary": "No manual changes were recorded; only background automated updates ran for the network code and the website."
     },
     {
       "date": "2026-12-25",
@@ -326,6 +296,8 @@
           "automated": 0,
           "branches": [
             "fix/admin-identity",
+            "fix/clean-shutdown",
+            "fix/clean-shutdown-tests",
             "fix/tenancy-status",
             "fix/server-pin-login"
           ],
@@ -372,25 +344,6 @@
               "label": "fixed",
               "count": 1,
               "text": "Fixed: merge the PIN sign-in contract into fix/admin-identity"
-            }
-          ]
-        },
-        {
-          "name": "rlp_enodes",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 27,
-          "human": 0,
-          "automated": 27,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 27,
-              "text": "Automated updates (27 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -442,19 +395,6 @@
           ]
         },
         {
-          "name": "Blockchain & network",
-          "commits": 0,
-          "automated": 27,
-          "repos": [
-            {
-              "name": "rlp_enodes",
-              "commits": 0,
-              "automated": 27
-            }
-          ],
-          "labels": []
-        },
-        {
           "name": "Other",
           "commits": 0,
           "automated": 1,
@@ -468,10 +408,10 @@
           "labels": []
         }
       ],
-      "headline": "11 commits across 2 repos in 1 domain: SDK & developer tools (fixed, test work). 28 automated commits (rlp_enodes, gnus.github.io).",
+      "headline": "11 commits across 2 repos in 1 domain: SDK & developer tools (fixed, test work). 1 automated commit (gnus.github.io).",
       "commits": 11,
-      "automated": 28,
-      "summary": "The SDK tools merged PIN sign‑in and request schema updates, refreshed the identity twin, and adjusted test wording, while the client scaffold also merged the PIN sign‑in contract. No other manual changes were noted."
+      "automated": 1,
+      "summary": "The SDK merged PIN sign‑in updates with request schema checks, refreshed identity generation, and adjusted the wrapper generation process; the client scaffold incorporated the PIN sign‑in contract changes; the website received a minor automated update."
     },
     {
       "date": "2026-12-24",
@@ -485,6 +425,8 @@
           "automated": 0,
           "branches": [
             "fix/admin-identity",
+            "fix/clean-shutdown",
+            "fix/clean-shutdown-tests",
             "fix/server-pin-login",
             "fix/tenancy-status",
             "fix/server-spec-values",
@@ -648,7 +590,7 @@
       "headline": "25 commits across 3 repos in 2 domains: SDK & developer tools (added, fixed), Cognitive system (AI) (test work, docs). 1 automated commit (gnus.github.io).",
       "commits": 25,
       "automated": 1,
-      "summary": "The SDK added new POS role capabilities, fixed PIN sign‑in review findings, and regenerated identity data; the client scaffold mirrored several contracts, and the cognitive system added persistence tests and documentation updates."
+      "summary": "The SDK added new POS role definitions and constants, fixed PIN sign‑in issues, and regenerated identity components; the client scaffold mirrored the PIN sign‑in and other contracts; the cognitive system added persistence tests and documentation updates."
     },
     {
       "date": "2026-12-23",
@@ -796,7 +738,7 @@
       "headline": "2 commits across 2 repos in 2 domains: SDK & developer tools (build/release), Blockchain & network (build/release). 3 automated commits (GNUS-NEO-SWARM, gnus.github.io). 16 CI builds published (GeniusSDK ×16).",
       "commits": 2,
       "automated": 3,
-      "summary": "Build rules were updated for both the SDK and the blockchain network component; no other manual changes occurred."
+      "summary": "Both the SDK and the blockchain code adopted shared GeniusDevAgent rules; no other visible changes were made."
     },
     {
       "date": "2026-12-22",
@@ -1012,329 +954,233 @@
       "headline": "6 commits across 4 repos in 4 domains: SDK & developer tools (fixed, updated), Wallet & apps (fixed), Other (fixed) +1 more. 2 automated commits (gnus.github.io, GeniusCognitiveSystem). 22 CI builds published (SuperGenius ×16, GeniusWallet ×6).",
       "commits": 6,
       "automated": 2,
-      "summary": "The SDK and wallet both switched to a static Vulkan library on Apple platforms, the blockchain component fixed task‑retry handling, and the CMake template was corrected for macOS/iOS Vulkan linking."
-    },
-    {
-      "date": "2026-12-21",
-      "repos": [
-        {
-          "name": "openapi-cpp-scaffolding",
-          "domain": "SDK & developer tools",
-          "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding",
-          "commits": 1,
-          "human": 1,
-          "automated": 0,
-          "branches": [
-            "fix/admin-identity",
-            "fix/pos-role-permissions",
-            "fix/server-pin-login",
-            "fix/server-spec-values",
-            "fix/tenancy-status",
-            "gsd/phase-23.3-durable-payment-lifecycle-idempotency-and-reconciliation"
-          ],
-          "items": [
-            {
-              "type": "updated",
-              "label": "updated",
-              "count": 1,
-              "text": "Updated: merge QA fixset (roles/users list pagination) into the typed handler line"
-            }
-          ]
-        },
-        {
-          "name": "SuperGenius",
-          "domain": "Blockchain & network",
-          "url": "https://github.com/GeniusVentures/SuperGenius",
-          "commits": 1,
-          "human": 1,
-          "automated": 0,
-          "branches": [
-            "dev_prioritizeroute",
-            "dev_processloop",
-            "develop"
-          ],
-          "items": [
-            {
-              "type": "fixed",
-              "label": "fixed",
-              "count": 1,
-              "text": "Fixed: jq issue"
-            }
-          ]
-        }
-      ],
-      "releases": [],
-      "ciBuilds": {},
-      "contributors": 2,
-      "domains": [
-        {
-          "name": "SDK & developer tools",
-          "commits": 1,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "openapi-cpp-scaffolding",
-              "commits": 1,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "updated"
-          ]
-        },
-        {
-          "name": "Blockchain & network",
-          "commits": 1,
-          "automated": 0,
-          "repos": [
-            {
-              "name": "SuperGenius",
-              "commits": 1,
-              "automated": 0
-            }
-          ],
-          "labels": [
-            "fixed"
-          ]
-        }
-      ],
-      "headline": "2 commits across 2 repos in 2 domains: SDK & developer tools (updated), Blockchain & network (fixed).",
-      "commits": 2,
-      "automated": 0,
-      "summary": "The SDK incorporated pagination fixes for role and user lists, and the blockchain component fixed a jq processing issue."
+      "summary": "The SDK and wallet were changed to use a static Vulkan library on Apple devices and to link required Metal frameworks, and the blockchain code improved handling of task retries and skipped completed tasks. A template was also corrected to point to the static Vulkan library."
     }
   ],
   "archiveWeek": {
-    "from": "2026-12-14",
-    "to": "2026-12-20",
-    "commits": 191,
-    "automated": 12,
-    "repos": 9,
+    "from": "2026-12-21",
+    "to": "2026-12-27",
+    "commits": 46,
+    "automated": 76,
+    "repos": 7,
     "contributors": 3,
     "contributorList": [
       {
-        "login": "itsafuu",
-        "commits": 110,
-        "repos": [
-          "GeniusNetwork",
-          "GeniusSDK",
-          "SuperGenius",
-          "thirdparty"
-        ]
-      },
-      {
         "login": "braianxde",
-        "commits": 64,
+        "commits": 32,
         "repos": [
-          "GeniusCognitiveSystem",
-          "GeniusWallet",
-          "gnus-dashboard",
+          "openapi-client-scaffold",
           "openapi-cpp-scaffolding"
         ]
       },
       {
-        "login": "Super-Genius",
-        "commits": 17,
+        "login": "itsafuu",
+        "commits": 9,
         "repos": [
-          "openapi-client-scaffold",
+          "GeniusSDK",
+          "GeniusWallet",
+          "SuperGenius",
+          "cmaketemplate"
+        ]
+      },
+      {
+        "login": "Super-Genius",
+        "commits": 5,
+        "repos": [
+          "GeniusCognitiveSystem",
           "openapi-cpp-scaffolding"
         ]
       }
     ],
     "unlinkedCommits": 0,
-    "releases": 1,
-    "ciBuilds": 0,
+    "releases": 0,
+    "ciBuilds": 38,
     "topRepos": [
       {
-        "name": "GeniusNetwork",
-        "commits": 69
-      },
-      {
-        "name": "SuperGenius",
-        "commits": 38
-      },
-      {
-        "name": "gnus-dashboard",
+        "name": "openapi-cpp-scaffolding",
         "commits": 28
       },
       {
-        "name": "GeniusCognitiveSystem",
-        "commits": 24
+        "name": "openapi-client-scaffold",
+        "commits": 5
       },
       {
-        "name": "openapi-cpp-scaffolding",
-        "commits": 20
+        "name": "GeniusCognitiveSystem",
+        "commits": 4
+      },
+      {
+        "name": "GeniusSDK",
+        "commits": 3
+      },
+      {
+        "name": "SuperGenius",
+        "commits": 3
       }
     ],
     "domains": [
       {
-        "name": "Blockchain & network",
-        "commits": 107,
-        "automated": 7,
-        "repos": [
-          {
-            "name": "GeniusNetwork",
-            "commits": 69,
-            "automated": 7
-          },
-          {
-            "name": "SuperGenius",
-            "commits": 38,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "GeniusNetwork: Added: add/update security threat verification",
-          "GeniusNetwork: Fixed: correct covered_digest stamp (drop self-referential VERIFICATION.md from covered list); disposition CR-01/CR-02 as fixed (review remediation)",
-          "GeniusNetwork: Upgraded: SuperGenius submodule - review fixes (ec513b851..1440813ae); SuperGenius submodule - live-session fixes (02afc635f..ec513b851)",
-          "GeniusNetwork: Test work: complete UAT - 2 passed, 0 issues; persist human verification items as UAT"
-        ]
-      },
-      {
-        "name": "Dashboards & investor tools",
-        "commits": 28,
-        "automated": 0,
-        "repos": [
-          {
-            "name": "gnus-dashboard",
-            "commits": 28,
-            "automated": 0
-          }
-        ],
-        "highlights": [
-          "gnus-dashboard: Test work: document how to test the dashboard end to end",
-          "gnus-dashboard: Refactored: rename the fork-funding shell variable so the secret gate passes",
-          "gnus-dashboard: Updated: drop the documented mid-payment drop: the probe now stands down during a submit; stand the liveness probe down while the page itself has a…",
-          "gnus-dashboard: Updated: probe liveness with a real authorised read, since a revoked wallet still answers pings; ping the wallet every 30 s while connected and re-pair…"
-        ]
-      },
-      {
-        "name": "Cognitive system (AI)",
-        "commits": 24,
-        "automated": 3,
-        "repos": [
-          {
-            "name": "GeniusCognitiveSystem",
-            "commits": 24,
-            "automated": 3
-          }
-        ],
-        "highlights": [
-          "GeniusCognitiveSystem: Fixed: merge base gsd/phase-04.1-room-session-service into fix/gcs-29-room-rail-names",
-          "GeniusCognitiveSystem: Upgraded: scaffold to develop so drawer title and close icon follow the palette",
-          "GeniusCognitiveSystem: Test work: select rooms through one helper so the tests hold on the mobile drawer layout; cover owner and super-admin space rows at 200/280px, 2x…",
-          "GeniusCognitiveSystem: Updated: mobile shell drawer before/after real-app shots"
-        ]
-      },
-      {
         "name": "SDK & developer tools",
-        "commits": 24,
+        "commits": 36,
         "automated": 0,
         "repos": [
           {
             "name": "openapi-cpp-scaffolding",
-            "commits": 20,
-            "automated": 0
-          },
-          {
-            "name": "GeniusSDK",
-            "commits": 2,
+            "commits": 28,
             "automated": 0
           },
           {
             "name": "openapi-client-scaffold",
-            "commits": 1,
+            "commits": 5,
             "automated": 0
           },
           {
-            "name": "thirdparty",
-            "commits": 1,
+            "name": "GeniusSDK",
+            "commits": 3,
             "automated": 0
           }
         ],
         "highlights": [
-          "openapi-cpp-scaffolding: Fixed: pin every hinted Boost component including headers (PR-gate W-2 closure); boundary-regex dotdot rejection and resolved-path provenance…",
-          "openapi-cpp-scaffolding: Updated: answer the RolePage pagination envelope from roles_list; factor the users list pagination into shared helpers",
-          "openapi-cpp-scaffolding: Added: standalone build-tree codegen redirect and configure-time pre-generation; dual-mode root CMakeLists with standalone bootstrap…",
-          "openapi-cpp-scaffolding: Fixed: close recheck residuals in standalone bootstrap (review W-1/W-2); permit build-tree default in generated-root source guard (+5 more)"
+          "openapi-cpp-scaffolding: Fixed: merge the PIN sign-in and request schema check changes into fix/admin-identity; name the scope vocabulary when a created role sends an…",
+          "openapi-cpp-scaffolding: Test work: expect the new wording for a wrong role scope",
+          "openapi-cpp-scaffolding: Build/release: regenerate the identity twin with the request schema check; regenerate the plugin header after the generator change",
+          "openapi-cpp-scaffolding: Updated: the wrapper generation step depends on its generator script; the plugin generator keeps its handler stubs protected for derived classes"
+        ]
+      },
+      {
+        "name": "Cognitive system (AI)",
+        "commits": 4,
+        "automated": 3,
+        "repos": [
+          {
+            "name": "GeniusCognitiveSystem",
+            "commits": 4,
+            "automated": 1
+          },
+          {
+            "name": "GNUS-NEO-SWARM",
+            "commits": 0,
+            "automated": 2
+          }
+        ],
+        "highlights": [
+          "GeniusCognitiveSystem: Test work: assert the leave write is persisted; drop the D-CRDT-01 probes; link fmt::fmt into test_gcs_ffi",
+          "GeniusCognitiveSystem: Docs: record the Dart native-port leg and the SuperGenius full-tree result; D-CRDT-01 record — ruling verbatim, provenance, root-cause trace,…"
+        ]
+      },
+      {
+        "name": "Blockchain & network",
+        "commits": 3,
+        "automated": 68,
+        "repos": [
+          {
+            "name": "SuperGenius",
+            "commits": 3,
+            "automated": 0
+          },
+          {
+            "name": "rlp_enodes",
+            "commits": 0,
+            "automated": 68
+          }
+        ],
+        "highlights": [
+          "SuperGenius: Build/release: adopt shared GeniusDevAgent rules",
+          "SuperGenius: Fixed: bound retries of unpayable tasks; skip completed tasks before locking",
+          "SuperGenius: Fixed: jq issue"
         ]
       },
       {
         "name": "Wallet & apps",
-        "commits": 8,
-        "automated": 1,
+        "commits": 2,
+        "automated": 0,
         "repos": [
           {
             "name": "GeniusWallet",
-            "commits": 8,
-            "automated": 1
+            "commits": 2,
+            "automated": 0
           }
         ],
         "highlights": [
-          "GeniusWallet: Fixed: develop release upload 403 and macOS Sentry install; use the workflow token for release steps and fix the macOS Sentry formula",
-          "GeniusWallet: Build/release: remove the Codex review request workflow",
-          "GeniusWallet: Updated: processing dashboard bridge: gnus_* handler and job submission off the UI thread; start a WalletConnect pairing from geniuswallet://wc links (+2…"
+          "GeniusWallet: Fixed: provide Vulkan::Headers via find_package(VulkanHeaders); use static libMoltenVK.a on Apple and skip find_package(Vulkan)"
         ]
       },
       {
         "name": "Other",
-        "commits": 0,
-        "automated": 1,
+        "commits": 1,
+        "automated": 5,
         "repos": [
+          {
+            "name": "cmaketemplate",
+            "commits": 1,
+            "automated": 0
+          },
           {
             "name": "gnus.github.io",
             "commits": 0,
-            "automated": 1
+            "automated": 5
           }
         ],
-        "highlights": []
+        "highlights": [
+          "cmaketemplate: Fixed: point OSX/iOS Vulkan at static libMoltenVK.a instead of removed xcframework"
+        ]
       }
     ],
     "byType": {
-      "fixed": 32,
-      "updated": 43,
-      "added": 26,
-      "refactored": 3,
-      "docs": 47,
-      "build": 10,
-      "tests": 25,
-      "upgraded": 5
+      "fixed": 27,
+      "tests": 4,
+      "build": 8,
+      "updated": 4,
+      "added": 1,
+      "docs": 2
     },
-    "headline": "191 commits by 3 contributors across 9 repos. Most active: GeniusNetwork (69), SuperGenius (38), gnus-dashboard (28). Plus 12 automated commits. 1 release published.",
-    "dataThrough": "2026-12-20",
+    "headline": "46 commits by 3 contributors across 7 repos. Most active: openapi-cpp-scaffolding (28), openapi-client-scaffold (5), GeniusCognitiveSystem (4). Plus 76 automated commits. 38 CI builds published.",
+    "dataThrough": "2026-12-27",
     "complete": true,
     "repoNames": [
+      "GNUS-NEO-SWARM",
       "GeniusCognitiveSystem",
-      "GeniusNetwork",
       "GeniusSDK",
       "GeniusWallet",
       "SuperGenius",
-      "gnus-dashboard",
+      "cmaketemplate",
       "gnus.github.io",
       "openapi-client-scaffold",
       "openapi-cpp-scaffolding",
-      "thirdparty"
+      "rlp_enodes"
     ],
-    "releaseItems": [
-      {
-        "repo": "SuperGenius",
-        "name": "test_prioritizeroute build artifacts",
-        "tag": "test_prioritizeroute",
-        "url": "https://github.com/GeniusVentures/SuperGenius/releases/tag/test_prioritizeroute",
-        "date": "2026-12-15T23:40:45Z",
-        "prerelease": false
-      }
-    ],
-    "summary": "In the previous week the blockchain network added security‑threat verification, corrected a digest stamp issue, and upgraded the SuperGenius submodule with several fixes. Dashboard tools were updated with new testing documentation, variable renaming, and changes to probe behavior during page submissions. The cognitive system merged a base fix, upgraded its UI scaffold palette, and added helper tests, while the SDK fixed Boost component handling, updated pagination helpers, and introduced a standalone code‑generation build, and the wallet addressed release upload errors, removed a review workflow, and enhanced WalletConnect linking."
+    "releaseItems": [],
+    "summary": "The SDK and developer tools received several fixes, including merging PIN sign‑in changes, updating request schema checks, and regenerating identity components. The cognitive system added tests to ensure data persistence, removed some diagnostic probes, and expanded documentation for Dart ports and tree results. The blockchain platform and wallet were refined with shared agent rules, improved task handling, and corrected Vulkan library references, while a miscellaneous template was updated to use a static Vulkan library on Apple platforms."
   },
   "builder": "v27",
   "prs": {
     "prsOpened": 4,
-    "prsMerged": 4,
+    "prsMerged": 3,
     "prsClosed": 0,
     "issuesOpened": 9,
     "issuesClosed": 0,
     "items": [
+      {
+        "type": "pr",
+        "event": "opened",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 20,
+        "title": "The shutdown tests build on Windows and pass on macOS",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/20",
+        "author": "braianxde",
+        "draft": false,
+        "date": "2026-12-28T13:53:06Z"
+      },
+      {
+        "type": "pr",
+        "event": "merged",
+        "repo": "openapi-cpp-scaffolding",
+        "number": 19,
+        "title": "A normal server stop no longer crashes while the plugins are unloaded",
+        "url": "https://github.com/GeniusVentures/openapi-cpp-scaffolding/pull/19",
+        "author": "braianxde",
+        "draft": false,
+        "date": "2026-12-28T12:34:03Z"
+      },
       {
         "type": "issue",
         "event": "opened",
@@ -1466,48 +1312,15 @@
         "author": "itsafuu",
         "draft": false,
         "date": "2026-12-21T18:56:47Z"
-      },
-      {
-        "type": "pr",
-        "event": "opened",
-        "repo": "GeniusWallet",
-        "number": 302,
-        "title": "Replace dead Zcash explorer in transaction links",
-        "url": "https://github.com/GeniusVentures/GeniusWallet/pull/302",
-        "author": "Kenbak",
-        "draft": false,
-        "date": "2026-12-21T00:39:55Z"
-      },
-      {
-        "type": "pr",
-        "event": "merged",
-        "repo": "GeniusCognitiveSystem",
-        "number": 36,
-        "title": "fix(rail): reveal full names of truncated rooms and spaces (#29)",
-        "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem/pull/36",
-        "author": "braianxde",
-        "draft": false,
-        "date": "2026-12-20T14:49:57Z"
-      },
-      {
-        "type": "pr",
-        "event": "merged",
-        "repo": "GeniusCognitiveSystem",
-        "number": 38,
-        "title": "feat(shell): mobile layout with the room rail in a drawer",
-        "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem/pull/38",
-        "author": "braianxde",
-        "draft": false,
-        "date": "2026-12-20T14:45:30Z"
       }
     ],
-    "openPrs": 30,
+    "openPrs": 31,
     "openIssues": 225,
     "closedIssuesTotal": 394,
-    "mergedPrsTotal": 839
+    "mergedPrsTotal": 840
   },
   "readiness": {
-    "fetchedAt": "2026-12-27T11:57:20.218Z",
+    "fetchedAt": "2026-12-28T14:41:50.196Z",
     "staleDays": 60,
     "pages": [
       {
@@ -1582,8 +1395,8 @@
           }
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
-        "statusAgeDays": 80,
-        "editedAgeDays": 80,
+        "statusAgeDays": 81,
+        "editedAgeDays": 81,
         "stale": true,
         "targets": [
           {
@@ -1746,7 +1559,7 @@
         ],
         "lastEdited": "2026-10-08T20:38:00Z",
         "statusAgeDays": null,
-        "editedAgeDays": 80,
+        "editedAgeDays": 81,
         "stale": true,
         "targets": [
           {
@@ -1788,7 +1601,7 @@
         "author": "kingofthebongo2008",
         "draft": false,
         "updated": "2025-09-04T13:06:39Z",
-        "idleDays": 478
+        "idleDays": 480
       },
       {
         "repo": "Banxa",
@@ -1798,7 +1611,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 463
+        "idleDays": 464
       },
       {
         "repo": "gnus-dao-website",
@@ -1808,7 +1621,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-20T02:40:15Z",
-        "idleDays": 221
+        "idleDays": 222
       },
       {
         "repo": "gnus-dao",
@@ -1818,7 +1631,7 @@
         "author": "Subaskar-S",
         "draft": false,
         "updated": "2026-05-31T05:32:24Z",
-        "idleDays": 210
+        "idleDays": 211
       },
       {
         "repo": "UnityGeniusSDK",
@@ -1828,7 +1641,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 164
+        "idleDays": 165
       },
       {
         "repo": "diamonds-devcontainer",
@@ -1838,7 +1651,7 @@
         "author": "Super-Genius",
         "draft": false,
         "updated": "2026-08-27T23:59:34Z",
-        "idleDays": 121
+        "idleDays": 122
       },
       {
         "repo": "MNN",
@@ -1848,7 +1661,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 114
+        "idleDays": 115
       },
       {
         "repo": "SuperGenius",
@@ -1858,7 +1671,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 99
+        "idleDays": 100
       },
       {
         "repo": "GeniusNetwork",
@@ -1868,7 +1681,7 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 87
+        "idleDays": 88
       },
       {
         "repo": "SGProcessingManager",
@@ -1878,22 +1691,22 @@
         "author": "github-actions",
         "draft": false,
         "updated": "2026-10-08T18:32:20Z",
-        "idleDays": 79
+        "idleDays": 80
       }
     ]
   },
   "ci": {
     "total": 116,
-    "success": 100,
-    "failure": 16,
-    "rate": 86,
+    "success": 99,
+    "failure": 17,
+    "rate": 85,
     "repos": [
       {
         "name": "rlp_enodes",
         "total": 100,
-        "success": 90,
-        "failure": 10,
-        "rate": 90,
+        "success": 89,
+        "failure": 11,
+        "rate": 89,
         "topFailing": "Update Bootstrap Node Lists"
       },
       {
@@ -2022,12 +1835,12 @@
     }
   ],
   "liquidity": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "networks": 4,
     "total": 4
   },
   "changes": {
-    "since": "2026-12-20",
+    "since": "2026-12-21",
     "readiness": {
       "items": [],
       "trackDeltas": []
@@ -2041,11 +1854,18 @@
         "delta": 9
       },
       {
+        "key": "openPrs",
+        "label": "Open PRs",
+        "from": 30,
+        "to": 31,
+        "delta": 1
+      },
+      {
         "key": "mergedPrs",
         "label": "Merged PRs (total)",
-        "from": 835,
-        "to": 839,
-        "delta": 4
+        "from": 837,
+        "to": 840,
+        "delta": 3
       }
     ]
   },
@@ -2417,11 +2237,19 @@
       "openPrs": 30,
       "closedIssues": 394,
       "mergedPrs": 839
+    },
+    {
+      "date": "2026-12-28",
+      "commits": 3,
+      "openIssues": 225,
+      "openPrs": 31,
+      "closedIssues": 394,
+      "mergedPrs": 840
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
   "ai": "openai/gpt-oss-120b",
-  "telegramPosted": "2026-12-27",
-  "telegramLastHash": "b5bac943f6e21c1150dfc08634949e4682c23c45",
+  "telegramPosted": "2026-12-28",
+  "telegramLastHash": "6eb111d1902d9204835df3ed2dc7165581882fc1",
   "telegramWarned": null
 }

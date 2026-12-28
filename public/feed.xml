@@ -5,49 +5,49 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 11:57:12 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:41:42 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GNUS digest — Sunday 27 December</title>
+      <link>https://gnus-digest.vercel.app/</link>
+      <guid isPermaLink="false">gnus-digest-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 23:59:00 GMT</pubDate>
+      <description>No visible changes were made; only routine automated updates occurred. Repositories: rlp_enodes.</description>
+    </item>
     <item>
       <title>GNUS digest — Saturday 26 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-26</guid>
       <pubDate>Sat, 26 Dec 2026 23:59:00 GMT</pubDate>
-      <description>No manual changes were made; automated tasks ran for the blockchain network component and the website repository. Repositories: rlp_enodes, gnus.github.io.</description>
+      <description>No manual changes were recorded; only background automated updates ran for the network code and the website. Repositories: rlp_enodes, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 25 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-25</guid>
       <pubDate>Fri, 25 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK tools merged PIN sign‑in and request schema updates, refreshed the identity twin, and adjusted test wording, while the client scaffold also merged the PIN sign‑in contract. No other manual changes were noted. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, rlp_enodes, gnus.github.io.</description>
+      <description>The SDK merged PIN sign‑in updates with request schema checks, refreshed identity generation, and adjusted the wrapper generation process; the client scaffold incorporated the PIN sign‑in contract changes; the website received a minor automated update. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Thursday 24 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-24</guid>
       <pubDate>Thu, 24 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK added new POS role capabilities, fixed PIN sign‑in review findings, and regenerated identity data; the client scaffold mirrored several contracts, and the cognitive system added persistence tests and documentation updates. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, GeniusCognitiveSystem, gnus.github.io.</description>
+      <description>The SDK added new POS role definitions and constants, fixed PIN sign‑in issues, and regenerated identity components; the client scaffold mirrored the PIN sign‑in and other contracts; the cognitive system added persistence tests and documentation updates. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, GeniusCognitiveSystem, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Wednesday 23 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-23</guid>
       <pubDate>Wed, 23 Dec 2026 23:59:00 GMT</pubDate>
-      <description>Build rules were updated for both the SDK and the blockchain network component; no other manual changes occurred. Repositories: GeniusSDK, SuperGenius, GNUS-NEO-SWARM, gnus.github.io.</description>
+      <description>Both the SDK and the blockchain code adopted shared GeniusDevAgent rules; no other visible changes were made. Repositories: GeniusSDK, SuperGenius, GNUS-NEO-SWARM, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 22 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-22</guid>
       <pubDate>Tue, 22 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK and wallet both switched to a static Vulkan library on Apple platforms, the blockchain component fixed task‑retry handling, and the CMake template was corrected for macOS/iOS Vulkan linking. Repositories: GeniusSDK, GeniusWallet, SuperGenius, cmaketemplate, gnus.github.io, GeniusCognitiveSystem.</description>
-    </item>
-    <item>
-      <title>GNUS digest — Monday 21 December</title>
-      <link>https://gnus-digest.vercel.app/</link>
-      <guid isPermaLink="false">gnus-digest-2026-12-21</guid>
-      <pubDate>Mon, 21 Dec 2026 23:59:00 GMT</pubDate>
-      <description>The SDK incorporated pagination fixes for role and user lists, and the blockchain component fixed a jq processing issue. Repositories: openapi-cpp-scaffolding, SuperGenius.</description>
+      <description>The SDK and wallet were changed to use a static Vulkan library on Apple devices and to link required Metal frameworks, and the blockchain code improved handling of task retries and skipped completed tasks. A template was also corrected to point to the static Vulkan library. Repositories: GeniusSDK, GeniusWallet, SuperGenius, cmaketemplate, gnus.github.io, GeniusCognitiveSystem.</description>
     </item>
   </channel>
 </rss>
