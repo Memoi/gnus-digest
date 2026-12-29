@@ -8,15 +8,15 @@
     "SuperGenius@test_prioritizeroute"
   ],
   "milestones": {
-    "GNUS-NEO-SWARM|ELM Vulkan Implementation": {
-      "percent": 100,
-      "open": 0,
-      "closed": 1
-    },
     "SuperGenius|TestNet": {
       "percent": 100,
       "open": 0,
       "closed": 2
+    },
+    "GNUS-NEO-SWARM|ELM Vulkan Implementation": {
+      "percent": 100,
+      "open": 0,
+      "closed": 1
     },
     "libp2p|PrivateNetworks": {
       "percent": 100,
@@ -38,6 +38,11 @@
       "open": 4,
       "closed": 3
     },
+    "SuperGenius|PrivateNetworks": {
+      "percent": 0,
+      "open": 1,
+      "closed": 0
+    },
     "GNUS-NEO-SWARM|POC-D2 | Curiosity-Driven Active Distillation": {
       "percent": 0,
       "open": 4,
@@ -46,11 +51,6 @@
     "GNUS-NEO-SWARM|POC-D3 | Embedding-Guided Knowledge Acquisition and Distillation": {
       "percent": 0,
       "open": 4,
-      "closed": 0
-    },
-    "SuperGenius|PrivateNetworks": {
-      "percent": 0,
-      "open": 1,
       "closed": 0
     },
     "SGProcessingManager|ELM-Integration": {
