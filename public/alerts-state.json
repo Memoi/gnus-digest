@@ -38,6 +38,16 @@
       "open": 4,
       "closed": 3
     },
+    "GNUS-NEO-SWARM|POC-D2 | Curiosity-Driven Active Distillation": {
+      "percent": 0,
+      "open": 4,
+      "closed": 0
+    },
+    "GNUS-NEO-SWARM|POC-D3 | Embedding-Guided Knowledge Acquisition and Distillation": {
+      "percent": 0,
+      "open": 4,
+      "closed": 0
+    },
     "SuperGenius|PrivateNetworks": {
       "percent": 0,
       "open": 1,
