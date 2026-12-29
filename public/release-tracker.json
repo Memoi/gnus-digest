@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-28T14:41:42.629Z",
+  "checkedAt": "2026-12-29T13:49:36.461Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -180,7 +180,7 @@
       "url": "https://github.com/GeniusVentures/GeniusCognitiveSystem",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-24T04:16:21Z",
+      "pushedAt": "2026-12-28T23:04:49Z",
       "updatedAt": "2026-10-09T03:58:51Z",
       "defaultBranch": "main",
       "openIssues": 12,
@@ -253,7 +253,7 @@
       "title": "GeniusVentures GitHub organisation",
       "url": "https://github.com/GeniusVentures",
       "sourceDate": "live repository metadata",
-      "lastModifiedAt": "2026-12-09T18:26:19Z"
+      "lastModifiedAt": "2026-12-28T22:40:31Z"
     },
     {
       "id": "deepDive",
