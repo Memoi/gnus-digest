@@ -11,13 +11,15 @@ const PAGE = String.raw`<!doctype html>
 <meta property="og:title" content="GNUS digest — archive — __TITLE__">
 <meta property="og:description" content="Weekly summaries of GeniusVentures GitHub activity.">
 <meta property="og:url" content="__CANONICAL__">
-<meta property="og:image" content="https://gnus-digest.vercel.app/og.png">
+<meta property="og:image" content="https://gnus-digest.vercel.app/og-v3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gnus-digest.vercel.app/og.png">
+<meta name="twitter:image" content="https://gnus-digest.vercel.app/og-v3.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="__BASE__site.css">
+
+<meta property="og:image:alt" content="GNUS Digest: Overview, Projects, Foundations, GNUS liquidity, GNUS holders, Mainnet release and Archive.">
 </head>
 <body class="archive-page">
 <main>
