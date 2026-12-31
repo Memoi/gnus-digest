@@ -463,7 +463,9 @@ export async function polishWithLLM(digest) {
     else { const d = digest.days.find(x => x.date === m[1]); if (d) { d.summary = m[2].trim(); gotDays++; } }
   }
   if (!gotWeek && !gotDays) throw new Error('unexpected model reply: ' + JSON.stringify(txt.slice(0, 120)));
-  if (digest.archiveWeek && !gotArchiveWeek) throw new Error('model reply is missing ARCHIVE_WEEK summary');
+  if (digest.archiveWeek && !gotArchiveWeek) {
+    console.warn('LLM warning: ARCHIVE_WEEK summary missing; preserving the previous archive summary or using the rule-based fallback.');
+  }
   return digest;
 }
 
