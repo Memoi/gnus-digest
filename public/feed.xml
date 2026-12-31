@@ -5,42 +5,42 @@
     <link>https://gnus-digest.vercel.app/</link>
     <description>Daily digest of the GeniusVentures GitHub activity, written from public commit messages.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:21:23 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:02:42 GMT</lastBuildDate>
     <atom:link href="https://gnus-digest.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GNUS digest — Wednesday 30 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-30</guid>
       <pubDate>Wed, 30 Dec 2026 23:59:00 GMT</pubDate>
-      <description>47 commits across 6 repos in 4 domains: Other (added, test work), Blockchain &amp; network (fixed, test work), Wallet &amp; apps (fixed, updated) +1 more. 49 automated commits (rlp_enodes, gnus.github.io). 6 CI builds published (GeniusWallet ×6). Repositories: GeniusDevAgent, SuperGenius, GeniusWallet, thirdparty, ipfs-lite-cpp, libp2p, rlp_enodes, gnus.github.io.</description>
+      <description>On December 30, GeniusDevAgent recorded an independent architecture review, added related tests, and merged a new worktree. SuperGenius improved peer connection handling and stopped CRDT intake when a node closes. GeniusWallet adjusted its macOS quit handling and window shutdown, and third‑party libraries were upgraded for macOS address fixes and graphsync shutdown. Repositories: GeniusDevAgent, SuperGenius, GeniusWallet, thirdparty, ipfs-lite-cpp, libp2p, rlp_enodes, gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Tuesday 29 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-29</guid>
       <pubDate>Tue, 29 Dec 2026 23:59:00 GMT</pubDate>
-      <description>8 commits across 2 repos in 2 domains: Blockchain &amp; network (fixed, test work), Cognitive system (AI) (added, fixed). 27 automated commits (GeniusCognitiveSystem, rlp_enodes, gnus.github.io, GNUS-NEO-SWARM, GeniusNetwork). Repositories: SuperGenius, GeniusCognitiveSystem, rlp_enodes, gnus.github.io, GNUS-NEO-SWARM, GeniusNetwork.</description>
+      <description>On December 29, SuperGenius added logic to skip jobs it cannot pay out, added tests for code‑review findings, and clarified documentation of a correction while updating the head‑key rule. GeniusCognitiveSystem introduced embedding‑guided distillation with TURF optimization, fixed a D‑CRDT issue, and recorded related CI results. Repositories: SuperGenius, GeniusCognitiveSystem, rlp_enodes, GNUS-NEO-SWARM, gnus.github.io, GeniusNetwork.</description>
     </item>
     <item>
       <title>GNUS digest — Monday 28 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-28</guid>
       <pubDate>Mon, 28 Dec 2026 23:59:00 GMT</pubDate>
-      <description>5 commits across 3 repos in 3 domains: SDK &amp; developer tools (fixed, test work), Cognitive system (AI) (docs), Other (updated). 8 automated commits (GNUS-NEO-SWARM). Repositories: openapi-cpp-scaffolding, GeniusDevAgent, GeniusCognitiveSystem, GNUS-NEO-SWARM.</description>
+      <description>On December 28, openapi‑cpp‑scaffolding removed a shared dummy login hash and added shutdown tests that pass on both Windows and macOS. GeniusDevAgent updated its guidelines for commit attribution and reporting. GeniusCognitiveSystem added documentation explaining conformal prediction and curiosity‑driven active distillation. Repositories: openapi-cpp-scaffolding, GeniusDevAgent, GeniusCognitiveSystem, GNUS-NEO-SWARM.</description>
     </item>
     <item>
       <title>GNUS digest — Saturday 26 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-26</guid>
       <pubDate>Sat, 26 Dec 2026 23:59:00 GMT</pubDate>
-      <description>1 automated commit (gnus.github.io). Repositories: gnus.github.io.</description>
+      <description>On December 26, the website repository ran an automated update with no visible code changes. Repositories: gnus.github.io.</description>
     </item>
     <item>
       <title>GNUS digest — Friday 25 December</title>
       <link>https://gnus-digest.vercel.app/</link>
       <guid isPermaLink="false">gnus-digest-2026-12-25</guid>
       <pubDate>Fri, 25 Dec 2026 23:59:00 GMT</pubDate>
-      <description>11 commits across 2 repos in 1 domain: SDK &amp; developer tools (fixed, test work). 1 automated commit (gnus.github.io). Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, gnus.github.io.</description>
+      <description>On December 25, openapi‑cpp‑scaffolding merged PIN sign‑in and request schema checks, added a test for role‑scope wording, and regenerated identity and plugin code. openapi‑client‑scaffold incorporated the same PIN sign‑in changes. The website repository performed an automated update. Repositories: openapi-cpp-scaffolding, openapi-client-scaffold, gnus.github.io.</description>
     </item>
   </channel>
 </rss>

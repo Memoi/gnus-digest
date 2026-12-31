@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-31T13:21:23.714Z",
+  "generatedAt": "2026-12-31T22:02:42.277Z",
   "org": "GeniusVentures",
   "timezone": "Europe/Zurich",
   "week": {
     "from": "2026-12-28",
     "to": "2027-01-03",
-    "commits": 83,
-    "automated": 115,
+    "commits": 86,
+    "automated": 116,
     "repos": 9,
     "contributors": 3,
     "contributorList": [
       {
         "login": "Super-Genius",
-        "commits": 60,
+        "commits": 61,
         "repos": [
+          "GNUS-NEO-SWARM",
           "GeniusCognitiveSystem",
           "GeniusDevAgent",
           "SuperGenius"
@@ -33,7 +34,7 @@
       },
       {
         "login": "shuki-zanyovka",
-        "commits": 1,
+        "commits": 3,
         "repos": [
           "GNUS-NEO-SWARM"
         ]
@@ -52,16 +53,16 @@
         "commits": 14
       },
       {
+        "name": "GNUS-NEO-SWARM",
+        "commits": 4
+      },
+      {
         "name": "GeniusWallet",
         "commits": 4
       },
       {
         "name": "GeniusCognitiveSystem",
         "commits": 4
-      },
-      {
-        "name": "openapi-cpp-scaffolding",
-        "commits": 3
       }
     ],
     "domains": [
@@ -91,7 +92,8 @@
           "GeniusDevAgent: Test work (6 commits), e.g. write the fixture's path as a git configuration accepts it; leave the environment as the isolation tests found it",
           "GeniusDevAgent: Build/release: run the pinned ruff on every change, and pin the debt baseline",
           "GeniusDevAgent: Refactored: clear what ruff reports on the files it now covers; adopt a pinned ruff and format the Python files this change touched"
-        ]
+        ],
+        "summary": "The Other domain saw GeniusDevAgent record and fix a Windows CI failure, expand its test suite, and adopt a pinned ruff linter with clearer reporting."
       },
       {
         "name": "Blockchain & network",
@@ -124,30 +126,32 @@
           "SuperGenius: Test work: leave the finality smoke test as it was; fix two data races that turn CI red",
           "SuperGenius: Updated: stop CRDT intake promptly when the node closes",
           "libp2p: Fixed: ask macOS for the source address of a route"
-        ]
+        ],
+        "summary": "SuperGenius improved peer connection handling by dialing new bootstrap addresses immediately, preserving known addresses, and stopping CRDT intake when a node closes, alongside related test fixes."
       },
       {
         "name": "Cognitive system (AI)",
-        "commits": 5,
-        "automated": 11,
+        "commits": 8,
+        "automated": 12,
         "repos": [
+          {
+            "name": "GNUS-NEO-SWARM",
+            "commits": 4,
+            "automated": 11
+          },
           {
             "name": "GeniusCognitiveSystem",
             "commits": 4,
             "automated": 1
-          },
-          {
-            "name": "GNUS-NEO-SWARM",
-            "commits": 1,
-            "automated": 10
           }
         ],
         "highlights": [
           "GNUS-NEO-SWARM: Added: configure POC-D1 teachers, student and trainer selection",
-          "GeniusCognitiveSystem: Added: embedding-guided distillation, TURF optimization and matched evaluation to GCS",
-          "GeniusCognitiveSystem: Fixed: D-CRDT-01 — SuperGenius fix reviewed, published as draft PR",
-          "GeniusCognitiveSystem: Docs: D-CRDT-01 — record PR #411 CI outcome and the local dependency artifact"
-        ]
+          "GNUS-NEO-SWARM: Fixed: close the money gate and credential findings for POC-D1-01 (security review); gate paid generation on the trainer and close review findings for…",
+          "GNUS-NEO-SWARM: Docs: register D1 tasks as GSD phases 4.1 through 4.6 and resume #116 at review",
+          "GeniusCognitiveSystem: Added: embedding-guided distillation, TURF optimization and matched evaluation to GCS"
+        ],
+        "summary": "GNUS‑NEO‑SWARM added configuration for POC‑D1 teachers and students, closed a money gate and credential findings, and documented the new D1 tasks."
       },
       {
         "name": "SDK & developer tools",
@@ -169,7 +173,8 @@
           "thirdparty: Upgraded: libp2p for the macOS source address fix; ipfs-lite-cpp for the graphsync shutdown fixes",
           "openapi-cpp-scaffolding: Fixed: the dummy login hash is no longer a global shared by the plugins; drop the change callbacks before the plugins are unloaded",
           "openapi-cpp-scaffolding: Test work: the shutdown tests build on Windows and pass on macOS"
-        ]
+        ],
+        "summary": "The SDK & developer tools domain upgraded libp2p and ipfs‑lite‑cpp for macOS fixes, and openapi‑cpp‑scaffolding removed a shared dummy login hash while adding cross‑platform shutdown tests."
       },
       {
         "name": "Wallet & apps",
@@ -185,26 +190,27 @@
         "highlights": [
           "GeniusWallet: Fixed: keep a second macOS quit from ending the app under the running node; shut the node down when the wallet is quit on macOS (+1 more)",
           "GeniusWallet: Updated: destroy the window before the Windows runner exits"
-        ]
+        ],
+        "summary": "GeniusWallet refined its macOS quit handling to keep the app running under a node and ensured the node shuts down on quit, and it now destroys the window before the Windows runner exits."
       }
     ],
     "byType": {
+      "added": 3,
+      "fixed": 20,
+      "docs": 10,
       "updated": 30,
-      "fixed": 18,
       "tests": 17,
       "build": 2,
       "refactored": 2,
-      "docs": 9,
-      "added": 3,
       "upgraded": 2
     },
-    "headline": "83 commits by 3 contributors across 9 repos. Most active: GeniusDevAgent (52), SuperGenius (14), GeniusWallet (4). Plus 115 automated commits. 6 CI builds published.",
+    "headline": "86 commits by 3 contributors across 9 repos. Most active: GeniusDevAgent (52), SuperGenius (14), GNUS-NEO-SWARM (4). Plus 116 automated commits. 6 CI builds published.",
     "dataThrough": "2026-12-31",
     "complete": false,
     "newcomers": [
       "shuki-zanyovka"
     ],
-    "summary": "This week the core"
+    "summary": "This week the project focused on stabilizing core components and improving documentation. Key fixes included resolving a Windows CI failure, enhancing peer bootstrap logic, and tightening wallet quit behavior, while new features such as teacher configuration for POC‑D1 and embedding‑guided distillation were added. Library upgrades and test enhancements were also delivered across several tools."
   },
   "days": [
     {
@@ -263,9 +269,9 @@
           "name": "GNUS-NEO-SWARM",
           "domain": "Cognitive system (AI)",
           "url": "https://github.com/GeniusVentures/GNUS-NEO-SWARM",
-          "commits": 2,
-          "human": 1,
-          "automated": 1,
+          "commits": 6,
+          "human": 4,
+          "automated": 2,
           "branches": [
             "poc-d1/01-config-teachers-student"
           ],
@@ -277,10 +283,22 @@
               "text": "Added: configure POC-D1 teachers, student and trainer selection"
             },
             {
+              "type": "fixed",
+              "label": "fixed",
+              "count": 2,
+              "text": "Fixed: close the money gate and credential findings for POC-D1-01 (security review); gate paid generation on the trainer and close review findings for POC-D1-01"
+            },
+            {
+              "type": "docs",
+              "label": "docs",
+              "count": 1,
+              "text": "Docs: register D1 tasks as GSD phases 4.1 through 4.6 and resume #116 at review"
+            },
+            {
               "type": "automated",
               "label": "automated updates",
-              "count": 1,
-              "text": "Automated updates (1 commit), e.g. record POC-D1-01 configuration, size estimate and readiness [ci skip]"
+              "count": 2,
+              "text": "Automated updates (2 commits), e.g. record phase 4.1 review, security and verification evidence for POC-D1-01 [ci skip]"
             }
           ]
         },
@@ -288,9 +306,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 29,
+          "commits": 46,
           "human": 0,
-          "automated": 29,
+          "automated": 46,
           "branches": [
             "main"
           ],
@@ -298,8 +316,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 29,
-              "text": "Automated updates (29 commits), e.g. update Base bootstrap nodes [skip ci]"
+              "count": 46,
+              "text": "Automated updates (46 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -354,36 +372,39 @@
         },
         {
           "name": "Cognitive system (AI)",
-          "commits": 1,
-          "automated": 1,
+          "commits": 4,
+          "automated": 2,
           "repos": [
             {
               "name": "GNUS-NEO-SWARM",
-              "commits": 1,
-              "automated": 1
+              "commits": 4,
+              "automated": 2
             }
           ],
           "labels": [
-            "added"
+            "added",
+            "fixed",
+            "docs"
           ]
         },
         {
           "name": "Blockchain & network",
           "commits": 0,
-          "automated": 29,
+          "automated": 46,
           "repos": [
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 29
+              "automated": 46
             }
           ],
           "labels": []
         }
       ],
-      "headline": "23 commits across 2 repos in 2 domains: Other (fixed, test work), Cognitive system (AI) (added). 31 automated commits (GNUS-NEO-SWARM, rlp_enodes, gnus.github.io).",
-      "commits": 23,
-      "automated": 31
+      "headline": "26 commits across 2 repos in 2 domains: Other (fixed, test work), Cognitive system (AI) (added, fixed). 49 automated commits (GNUS-NEO-SWARM, rlp_enodes, gnus.github.io).",
+      "commits": 26,
+      "automated": 49,
+      "summary": "On December 31, fixes were made to record and resolve a Windows CI failure in GeniusDevAgent, and its test suite and build process were updated with a pinned linter. The same day, GNUS‑NEO‑SWARM added configuration for POC‑D1 teachers, closed a security gate, and documented new D1 tasks."
     },
     {
       "date": "2026-12-30",
@@ -683,7 +704,8 @@
       ],
       "headline": "47 commits across 6 repos in 4 domains: Other (added, test work), Blockchain & network (fixed, test work), Wallet & apps (fixed, updated) +1 more. 49 automated commits (rlp_enodes, gnus.github.io). 6 CI builds published (GeniusWallet ×6).",
       "commits": 47,
-      "automated": 49
+      "automated": 49,
+      "summary": "On December 30, GeniusDevAgent recorded an independent architecture review, added related tests, and merged a new worktree. SuperGenius improved peer connection handling and stopped CRDT intake when a node closes. GeniusWallet adjusted its macOS quit handling and window shutdown, and third‑party libraries were upgraded for macOS address fixes and graphsync shutdown."
     },
     {
       "date": "2026-12-29",
@@ -769,9 +791,9 @@
           "name": "rlp_enodes",
           "domain": "Blockchain & network",
           "url": "https://github.com/GeniusVentures/rlp_enodes",
-          "commits": 23,
+          "commits": 6,
           "human": 0,
-          "automated": 23,
+          "automated": 6,
           "branches": [
             "main"
           ],
@@ -779,27 +801,8 @@
             {
               "type": "automated",
               "label": "automated updates",
-              "count": 23,
-              "text": "Automated updates (23 commits), e.g. update Base bootstrap nodes [skip ci]"
-            }
-          ]
-        },
-        {
-          "name": "gnus.github.io",
-          "domain": "Other",
-          "url": "https://github.com/GeniusVentures/gnus.github.io",
-          "commits": 1,
-          "human": 0,
-          "automated": 1,
-          "branches": [
-            "main"
-          ],
-          "items": [
-            {
-              "type": "automated",
-              "label": "automated updates",
-              "count": 1,
-              "text": "Automated updates (1 commit), e.g. refresh engineering dashboard"
+              "count": 6,
+              "text": "Automated updates (6 commits), e.g. update Base bootstrap nodes [skip ci]"
             }
           ]
         },
@@ -820,6 +823,25 @@
               "label": "automated updates",
               "count": 1,
               "text": "Automated updates (1 commit), e.g. plan POC-D3 embedding-guided distillation and TURF selection [ci skip]"
+            }
+          ]
+        },
+        {
+          "name": "gnus.github.io",
+          "domain": "Other",
+          "url": "https://github.com/GeniusVentures/gnus.github.io",
+          "commits": 1,
+          "human": 0,
+          "automated": 1,
+          "branches": [
+            "main"
+          ],
+          "items": [
+            {
+              "type": "automated",
+              "label": "automated updates",
+              "count": 1,
+              "text": "Automated updates (1 commit), e.g. refresh engineering dashboard"
             }
           ]
         },
@@ -850,7 +872,7 @@
         {
           "name": "Blockchain & network",
           "commits": 5,
-          "automated": 24,
+          "automated": 7,
           "repos": [
             {
               "name": "SuperGenius",
@@ -860,7 +882,7 @@
             {
               "name": "rlp_enodes",
               "commits": 0,
-              "automated": 23
+              "automated": 6
             },
             {
               "name": "GeniusNetwork",
@@ -911,9 +933,10 @@
           "labels": []
         }
       ],
-      "headline": "8 commits across 2 repos in 2 domains: Blockchain & network (fixed, test work), Cognitive system (AI) (added, fixed). 27 automated commits (GeniusCognitiveSystem, rlp_enodes, gnus.github.io, GNUS-NEO-SWARM, GeniusNetwork).",
+      "headline": "8 commits across 2 repos in 2 domains: Blockchain & network (fixed, test work), Cognitive system (AI) (added, fixed). 10 automated commits (GeniusCognitiveSystem, rlp_enodes, GNUS-NEO-SWARM, gnus.github.io, GeniusNetwork).",
       "commits": 8,
-      "automated": 27
+      "automated": 10,
+      "summary": "On December 29, SuperGenius added logic to skip jobs it cannot pay out, added tests for code‑review findings, and clarified documentation of a correction while updating the head‑key rule. GeniusCognitiveSystem introduced embedding‑guided distillation with TURF optimization, fixed a D‑CRDT issue, and recorded related CI results."
     },
     {
       "date": "2026-12-28",
@@ -1063,7 +1086,8 @@
       ],
       "headline": "5 commits across 3 repos in 3 domains: SDK & developer tools (fixed, test work), Cognitive system (AI) (docs), Other (updated). 8 automated commits (GNUS-NEO-SWARM).",
       "commits": 5,
-      "automated": 8
+      "automated": 8,
+      "summary": "On December 28, openapi‑cpp‑scaffolding removed a shared dummy login hash and added shutdown tests that pass on both Windows and macOS. GeniusDevAgent updated its guidelines for commit attribution and reporting. GeniusCognitiveSystem added documentation explaining conformal prediction and curiosity‑driven active distillation."
     },
     {
       "date": "2026-12-27",
@@ -1119,7 +1143,8 @@
       ],
       "headline": "1 automated commit (gnus.github.io).",
       "commits": 0,
-      "automated": 1
+      "automated": 1,
+      "summary": "On December 26, the website repository ran an automated update with no visible code changes."
     },
     {
       "date": "2026-12-25",
@@ -1247,7 +1272,8 @@
       ],
       "headline": "11 commits across 2 repos in 1 domain: SDK & developer tools (fixed, test work). 1 automated commit (gnus.github.io).",
       "commits": 11,
-      "automated": 1
+      "automated": 1,
+      "summary": "On December 25, openapi‑cpp‑scaffolding merged PIN sign‑in and request schema checks, added a test for role‑scope wording, and regenerated identity and plugin code. openapi‑client‑scaffold incorporated the same PIN sign‑in changes. The website repository performed an automated update."
     }
   ],
   "archiveWeek": {
@@ -1448,7 +1474,8 @@
       "openapi-client-scaffold",
       "openapi-cpp-scaffolding"
     ],
-    "releaseItems": []
+    "releaseItems": [],
+    "summary": "Last week the focus was on planning and infrastructure updates, with GeniusDevAgent adding new project plans and merging executor worktrees. The SDK area refined authentication handling by merging PIN sign‑in changes, updated test expectations, and regenerated identity and plugin code, while SuperGenius improved key handling for multi‑segment topics and added related tests. Additional work included documentation of native‑port details for the cognitive system and Vulkan header support for the wallet."
   },
   "builder": "v27",
   "prs": {
@@ -1850,7 +1877,7 @@
     "mergedPrsTotal": 868
   },
   "readiness": {
-    "fetchedAt": "2026-12-31T13:21:31.877Z",
+    "fetchedAt": "2026-12-31T22:02:49.851Z",
     "staleDays": 60,
     "pages": [
       {
@@ -2121,7 +2148,7 @@
   },
   "stalePrs": {
     "days": 14,
-    "count": 27,
+    "count": 26,
     "items": [
       {
         "repo": "SGInterCommunication",
@@ -2141,7 +2168,7 @@
         "author": "TechUp-24",
         "draft": false,
         "updated": "2025-09-19T17:52:35Z",
-        "idleDays": 467
+        "idleDays": 468
       },
       {
         "repo": "gnus-dao-website",
@@ -2171,7 +2198,7 @@
         "author": "henriqueaklein",
         "draft": false,
         "updated": "2026-07-15T14:53:50Z",
-        "idleDays": 168
+        "idleDays": 169
       },
       {
         "repo": "diamonds-devcontainer",
@@ -2191,7 +2218,7 @@
         "author": "itsafuu",
         "draft": true,
         "updated": "2026-09-03T20:52:22Z",
-        "idleDays": 118
+        "idleDays": 119
       },
       {
         "repo": "SuperGenius",
@@ -2201,7 +2228,7 @@
         "author": "EduMenges",
         "draft": false,
         "updated": "2026-09-18T16:19:54Z",
-        "idleDays": 103
+        "idleDays": 104
       },
       {
         "repo": "GeniusNetwork",
@@ -2211,7 +2238,7 @@
         "author": "Super-Genius",
         "draft": true,
         "updated": "2026-09-30T19:13:39Z",
-        "idleDays": 91
+        "idleDays": 92
       },
       {
         "repo": "SGProcessingManager",
@@ -2221,22 +2248,22 @@
         "author": "github-actions",
         "draft": false,
         "updated": "2026-10-08T18:32:20Z",
-        "idleDays": 83
+        "idleDays": 84
       }
     ]
   },
   "ci": {
     "total": 133,
-    "success": 111,
-    "failure": 22,
-    "rate": 83,
+    "success": 112,
+    "failure": 21,
+    "rate": 84,
     "repos": [
       {
         "name": "rlp_enodes",
         "total": 100,
-        "success": 90,
-        "failure": 10,
-        "rate": 90,
+        "success": 91,
+        "failure": 9,
+        "rate": 91,
         "topFailing": "Update Bootstrap Node Lists"
       },
       {
@@ -2820,7 +2847,7 @@
     },
     {
       "date": "2026-12-31",
-      "commits": 83,
+      "commits": 86,
       "openIssues": 249,
       "openPrs": 42,
       "closedIssues": 394,
@@ -2828,7 +2855,7 @@
     }
   ],
   "aiModel": "openai/gpt-oss-120b",
-  "aiError": "model reply is missing ARCHIVE_WEEK summary",
+  "ai": "openai/gpt-oss-120b",
   "telegramPosted": "2026-12-31",
   "telegramLastHash": "749165decfeb0a627455a34592d1f72bc6968d21",
   "telegramWarned": "2026-12-31"
