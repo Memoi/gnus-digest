@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T13:00:20.189Z",
+  "checkedAt": "2026-12-31T13:21:23.714Z",
   "organisation": "GeniusVentures",
   "publicLaunch": {
     "status": "not-launched",
@@ -129,10 +129,10 @@
       "url": "https://github.com/GeniusVentures/SuperGenius",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-29T23:09:02Z",
+      "pushedAt": "2026-12-30T21:59:47Z",
       "updatedAt": "2026-11-20T12:27:44Z",
       "defaultBranch": "main",
-      "openIssues": 46,
+      "openIssues": 49,
       "latestRelease": {
         "tag": "iOS-develop-Release",
         "name": "iOS develop Release build",
@@ -212,14 +212,14 @@
       "url": "https://github.com/GeniusVentures/GeniusWallet",
       "visibility": "public",
       "archived": false,
-      "pushedAt": "2026-12-30T01:21:59Z",
+      "pushedAt": "2026-12-30T20:06:45Z",
       "updatedAt": "2026-11-14T10:51:10Z",
       "defaultBranch": "main",
       "openIssues": 23,
       "latestRelease": {
         "tag": "Linux-aarch64-develop-Release",
         "name": "Linux develop Release build",
-        "publishedAt": "2026-12-30T01:22:00Z",
+        "publishedAt": "2026-12-30T19:49:59Z",
         "url": "https://github.com/GeniusVentures/GeniusWallet/releases/tag/Linux-aarch64-develop-Release",
         "prerelease": true
       },
