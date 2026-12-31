@@ -129,8 +129,9 @@ async function getCode(row) {
 
   const rpc = `https://rpc.routescan.io/evm/${chainId}/${key}`;
   const block = "0x" + BigInt(row.referenceBlock).toString(16);
+  const maxAttempts = 12;
 
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const response = await fetch(rpc, {
         method: "POST",
@@ -146,19 +147,66 @@ async function getCode(row) {
 
       const data = await response.json();
 
-      if (!response.ok || data.error || typeof data.result !== "string") {
-        throw new Error(JSON.stringify(data.error || data));
+      if (!response.ok) {
+        const error = new Error(
+          `HTTP ${response.status}: ${JSON.stringify(data)}`
+        );
+        error.retryable =
+          response.status === 408 ||
+          response.status === 429 ||
+          response.status >= 500;
+
+        const retryAfter = response.headers.get("retry-after");
+        if (retryAfter) {
+          const seconds = Number(retryAfter);
+          const dateDelay = Date.parse(retryAfter) - Date.now();
+          error.retryAfterMs = Number.isFinite(seconds)
+            ? Math.max(0, seconds * 1000)
+            : Math.max(0, dateDelay);
+        }
+
+        throw error;
+      }
+
+      if (data.error) {
+        const message = JSON.stringify(data.error);
+        const error = new Error(message);
+        error.retryable =
+          data.error.code === -32005 ||
+          /rate.?limit|too many requests|temporarily unavailable|timeout/i.test(message);
+        throw error;
+      }
+
+      if (typeof data.result !== "string") {
+        const error = new Error(`Invalid RPC result: ${JSON.stringify(data)}`);
+        error.retryable = false;
+        throw error;
       }
 
       return data.result.toLowerCase();
     } catch (error) {
-      if (attempt === 8) {
-        throw new Error(`${row.network} ${row.address}: ${error.message}`);
+      if (error.retryable === false || attempt === maxAttempts) {
+        throw new Error(
+          `${row.network} ${row.address}: ${error.message}`
+        );
       }
 
-      await new Promise(resolve =>
-        setTimeout(resolve, Math.min(1000 * 2 ** (attempt - 1), 20000))
+      const exponential = Math.min(
+        1000 * 2 ** (attempt - 1),
+        60000
       );
+      const jittered = Math.round(exponential * (0.75 + Math.random() * 0.5));
+      const delay = Math.min(
+        Math.max(jittered, error.retryAfterMs || 0),
+        60000
+      );
+
+      console.warn(
+        `[RPC retry] ${row.network} ${row.address}: ` +
+        `attempt ${attempt}/${maxAttempts}, waiting ${delay}ms — ${error.message}`
+      );
+
+      await new Promise(resolve => setTimeout(resolve, delay));
     }
   }
 }
@@ -219,7 +267,7 @@ async function worker() {
   }
 }
 
-await Promise.all(Array.from({ length: 4 }, () => worker()));
+await Promise.all(Array.from({ length: 2 }, () => worker()));
 
 results.sort((a, b) =>
   a.network.localeCompare(b.network) || Number(a.rank) - Number(b.rank)
